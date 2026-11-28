@@ -434,8 +434,8 @@
  "rumbiislandgrill": {
   "name": "Rumbi Island Grill",
   "site": "rumbi.com",
-  "t": "2026-11-28T05:41:09.550Z",
-  "n": 114,
+  "t": "2026-11-28T05:41:24.191Z",
+  "n": 127,
   "p": {
    "mahisaladproteinfullsize": "http://rumbi.com/wp-content/uploads/2025/05/rice-bowl-330x330.png",
    "jerkchickensaladproteinfullsize": "http://rumbi.com/wp-content/uploads/2026/03/web-hawaiian-chicken-1-300x300.png",
@@ -550,7 +550,20 @@
    "jalapenoranchdressingfullsize": "https://thumbnails.scriptwrapper.com/11527/pecgij0nrgnvup3grej7",
    "chocolatechipcookie": "https://assets.dm.rccl.com/is/image/RoyalCaribbeanCruises/royal/seaviews-migration-assets/chocolate-chip-cookies-wooden-plate.jpg?$1440x600$",
    "ranchdressingcabostyle": "http://rumbi.com/wp-content/uploads/2025/05/rice-bowl-330x330.png",
-   "jalepenoranchdressingcabostyle": "https://rumbi.com/wp-content/uploads/2025/05/Rumbi-fish-tacos-1024x1024.png"
+   "jalepenoranchdressingcabostyle": "https://rumbi.com/wp-content/uploads/2025/05/Rumbi-fish-tacos-1024x1024.png",
+   "mangopassionvinaigrettehalfsize": "http://rumbi.com/wp-content/uploads/2026/03/web-hawaiian-chicken-1-300x300.png",
+   "balsamicvinaigrettefullsize": "https://img.cdn4dd.com/p/fit=cover,width=1200,height=1200,format=auto,quality=90/media/photosV2/0ed97fa1-b8f0-4a72-aefb-e50703675e68-retina-large.jpg",
+   "kahukubbqsaucesaladfullsize": "http://rumbi.com/wp-content/uploads/2025/05/rumbi-bbq-salad-300x300.png",
+   "mangopassionvinaigrettefullsize": "http://rumbi.com/wp-content/uploads/2025/05/rice-bowl-330x330.png",
+   "rumbiorangesauce": "http://rumbi.com/wp-content/uploads/2025/05/Rumbi-kids-orange-bowl-300x300.png",
+   "islandmacbowlfullsize": "http://rumbi.com/wp-content/uploads/2025/05/rice-bowl-330x330.png",
+   "glutenfreeteriyakisauce": "https://lh3.googleusercontent.com/pAuA0ANJszJTwvalYh8hLqc1Kvd9hw9gUSfyXKpr1DplsuNAFjDabV84N2zXQZld87npQySM9fhVKFzVs7VvxFfXyxwCwHrxGP4=s1600",
+   "jamaicanjerksaucesaladfullsize": "https://rumbi.com/wp-content/uploads/2025/05/jerk-caesar-salad.png",
+   "whippedcream": "https://images.wegmans.com/is/image/wegmanscsprod/454765_PrimaryImage?v=1d3e848e23313c56848da3cb5a2694c0518f156b",
+   "balsamicvinaigrettehalfsize": "https://img.cdn4dd.com/p/fit=cover,width=1200,height=1200,format=auto,quality=70/media/photosV2/1f6a1718-7505-4bd2-9562-b11ae356fec1-retina-large.jpg",
+   "maraschinocherry": "http://rumbi.com/wp-content/uploads/2026/03/web-hawaiian-chicken-1-300x300.png",
+   "kahukubbqsaucesaladhalfsize": "http://rumbi.com/wp-content/uploads/2025/05/rumbi-bbq-salad-300x300.png",
+   "jamaicanjerksaucesaladhalfsize": "https://rumbi.com/wp-content/uploads/2025/05/jerk-caesar-salad.png"
   },
   "th": {
    "mahisaladproteinfullsize": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwi38OCf8MFlBLCUz8X-im4UT5EMiiVOf94Q5ISFqcKA&s=10",
@@ -666,7 +679,20 @@
    "jalapenoranchdressingfullsize": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzMJcpJO25aJi_f_BlPEzbjZvu5Fgs-ADfPw0q3rNeVQ&s=10",
    "chocolatechipcookie": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHDIVikdjHWdZ9eVWJpcRF1I19VYj8TVs4apW2ben_6w&s",
    "ranchdressingcabostyle": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVnwJz0goxIgaLNOwX_zkqA1nARvQue6HFyYVWrTk1GCfqVcQ&s",
-   "jalepenoranchdressingcabostyle": "https://ts3.mm.bing.net/th?id=OIP.6tWqKAohTzyfu3XzK2uV0wHaHa&pid=15.1"
+   "jalepenoranchdressingcabostyle": "https://ts3.mm.bing.net/th?id=OIP.6tWqKAohTzyfu3XzK2uV0wHaHa&pid=15.1",
+   "mangopassionvinaigrettehalfsize": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMiHibWfsDh-EYdB50wrggCIQhK97YYgjolYEUVPoNnA&s=10",
+   "balsamicvinaigrettefullsize": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNfj6f6XxwxgCawKq_O8aTDopRRFN9nofe0LuAsPvigQ&s=10",
+   "kahukubbqsaucesaladfullsize": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQr4HmYkXmft9Qs6nEfy10zE16MxhFQtG3FAR_z_twXaw&s=10",
+   "mangopassionvinaigrettefullsize": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwi38OCf8MFlBLCUz8X-im4UT5EMiiVOf94Q5ISFqcKA&s=10",
+   "rumbiorangesauce": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-FhQnmiMETEg8FhVitnMmYQzHgoogo4JjozkzfXaSyg&s=10",
+   "islandmacbowlfullsize": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwi38OCf8MFlBLCUz8X-im4UT5EMiiVOf94Q5ISFqcKA&s=10",
+   "glutenfreeteriyakisauce": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ--u9lQa5H-Zi8WxugYnsfvlTni5VDfLyhkDL4CgZhyQ&s=10",
+   "jamaicanjerksaucesaladfullsize": "https://ts3.mm.bing.net/th?id=OIP.0r6Egu_OOd5yMJk4SIbPwgHaHa&pid=15.1",
+   "whippedcream": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoe6MDweiY8smonbqYRDdxZ7kpjL1kh3SZYNUAfblVHA&s",
+   "balsamicvinaigrettehalfsize": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgPsYhR5qCs2ne0UyCf3Ead_96k8_XpKOYIAhfH7f8qw&s",
+   "maraschinocherry": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMiHibWfsDh-EYdB50wrggCIQhK97YYgjolYEUVPoNnA&s=10",
+   "kahukubbqsaucesaladhalfsize": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvuRZxt1-1JbEITLaNKrL_oSo-b6t-t_4tIYYTn3EM4RwcNuVM&s",
+   "jamaicanjerksaucesaladhalfsize": "https://ts3.mm.bing.net/th?id=OIP.0r6Egu_OOd5yMJk4SIbPwgHaHa&pid=15.1"
   },
   "miss": {
    "salmonproteinaddon": "2026-11-28T05:17:46.599Z",

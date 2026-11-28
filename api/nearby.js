@@ -25,7 +25,7 @@ module.exports = async (req, res) => {
       if (mi * 1609.34 > rad) continue;
       const k = e.tags.name.toLowerCase().replace(/[^a-z0-9]/g, "");
       const addr = gridFix([e.tags["addr:housenumber"], e.tags["addr:street"]].filter(Boolean).join(" "), y, x);
-      if (!seen.has(k) || seen.get(k).mi > mi) seen.set(k, { name: e.tags.name, web: e.tags.website || e.tags["contact:website"] || e.tags["brand:website"] || "", mi, addr, cuisine: e.tags.cuisine || "", cafe: e.tags.amenity === "cafe", la: y, lo: x });
+      if (!seen.has(k) || seen.get(k).mi > mi) seen.set(k, { name: e.tags.name, web: e.tags.website || e.tags["contact:website"] || e.tags["brand:website"] || "", mi, addr, cuisine: e.tags.cuisine || "", cafe: e.tags.amenity === "cafe", wd: e.tags["brand:wikidata"] || "", la: y, lo: x });
     }
     res.status(200).json({ items: [...seen.values()].sort((a, b) => a.mi - b.mi), source: "overpass" });
   } catch (e) {

@@ -434,7 +434,7 @@
  "rumbiislandgrill": {
   "name": "Rumbi Island Grill",
   "site": "rumbi.com",
-  "t": "2026-11-28T05:17:48.852Z",
+  "t": "2026-11-28T05:18:00.603Z",
   "n": 38,
   "p": {
    "mahisaladproteinfullsize": "http://rumbi.com/wp-content/uploads/2025/05/rice-bowl-330x330.png",
@@ -472,7 +472,7 @@
    "caribbeanchickenshrimpnoodles": "http://rumbi.com/wp-content/uploads/2025/05/chicken-and-shrimp-300x300.png",
    "jamaicanjerkcaesarsaladhalfsizenoproteinordressing": "http://rumbi.com/wp-content/uploads/2025/05/rumbi-bbq-salad-300x300.png",
    "tofufullsize": "http://rumbi.com/wp-content/uploads/2025/05/rice-bowl-330x330.png",
-   "jamaicanjerkcaesarsaladfullsizenoproteinordressing": "http://rumbi.com/wp-content/uploads/2025/05/rumbi-bbq-salad-300x300.png",
+   "jamaicanjerkcaesarsaladfullsizenoproteinordressing": "https://rumbi.com/wp-content/uploads/2025/05/jerk-caesar-salad.png",
    "caribbeanchickenshrimpbrownrice": "http://rumbi.com/wp-content/uploads/2025/05/chicken-and-shrimp-300x300.png",
    "tofufullproteinportionaddrice": "http://rumbi.com/wp-content/uploads/2025/05/rice-bowl-330x330.png"
   },
@@ -512,13 +512,22 @@
    "caribbeanchickenshrimpnoodles": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPMb5uQTg21ejFx5p-o4H6YCkqLHAX-128cT4iWWfpBQ&s=10",
    "jamaicanjerkcaesarsaladhalfsizenoproteinordressing": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQr4HmYkXmft9Qs6nEfy10zE16MxhFQtG3FAR_z_twXaw&s=10",
    "tofufullsize": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwi38OCf8MFlBLCUz8X-im4UT5EMiiVOf94Q5ISFqcKA&s=10",
-   "jamaicanjerkcaesarsaladfullsizenoproteinordressing": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQr4HmYkXmft9Qs6nEfy10zE16MxhFQtG3FAR_z_twXaw&s=10",
+   "jamaicanjerkcaesarsaladfullsizenoproteinordressing": "https://ts3.mm.bing.net/th?id=OIP.0r6Egu_OOd5yMJk4SIbPwgHaHa&pid=15.1",
    "caribbeanchickenshrimpbrownrice": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPMb5uQTg21ejFx5p-o4H6YCkqLHAX-128cT4iWWfpBQ&s=10",
-   "tofufullproteinportionaddrice": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVnwJz0goxIgaLNOwX_zkqA1nARvQue6HFyYVWrTk1GCfqVcQ&s"
+   "tofufullproteinportionaddrice": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwi38OCf8MFlBLCUz8X-im4UT5EMiiVOf94Q5ISFqcKA&s=10"
   },
   "miss": {
-   "salmonproteinaddon": "2026-11-28T05:17:42.880Z",
-   "steakfullproteinportionaddrice": "2026-11-28T05:17:45.207Z"
+   "salmonproteinaddon": "2026-11-28T05:17:46.599Z",
+   "steakfullproteinportionaddrice": "2026-11-28T05:17:50.798Z",
+   "jerkchickensaladproteinhalfsize": "2026-11-28T05:17:44.445Z",
+   "shrimphalfsize": "2026-11-28T05:17:44.446Z",
+   "mangochickenfullsize": "2026-11-28T05:17:44.447Z",
+   "mangochickenhalfsize": "2026-11-28T05:17:44.449Z",
+   "shrimpfullproteinportionaddrice": "2026-11-28T05:17:44.450Z",
+   "shrimpsaladproteinfullsize": "2026-11-28T05:17:44.450Z",
+   "mangochickensaladproteinfullsize": "2026-11-28T05:17:44.451Z",
+   "steakhalfsize": "2026-11-28T05:17:54.070Z",
+   "tofufullsize": "2026-11-28T05:18:00.474Z"
   },
   "src": "search"
  }

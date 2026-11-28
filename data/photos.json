@@ -1245,8 +1245,8 @@
  "mcdonalds": {
   "name": "McDonald's",
   "site": "mcdonalds.com",
-  "t": "2026-11-28T06:32:38.969Z",
-  "n": 40,
+  "t": "2026-11-28T06:32:45.064Z",
+  "n": 50,
   "p": {
    "doublecheeseburger": "https://s7d1.scene7.com/is/image/mcdonalds/DC_202302_0004-999_DoubleCheeseburgerv2_Alt_1564x1564:product-header-mobile?wid=1313&hei=1313&dpr=off",
    "sausageeggcheesemcgriddles": "https://s7d1.scene7.com/is/image/mcdonalds/DC_202603_9842_EVM_HB_SausageEggCheeseMcGriddle_1564x1564:product-header-mobile?wid=1313&hei=1313&dpr=off",
@@ -1287,7 +1287,17 @@
    "worldfamousfrieslarge": "https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-fries-medium:1-3-product-tile-desktop?wid=829&hei=515&dpr=off",
    "worldfamousfriessmall": "https://s7d1.scene7.com/is/image/mcdonalds/DC_202408_6050_SmallFrenchFries_Standing_1564x1564:product-header-mobile?wid=1313&hei=1313&dpr=off",
    "chocolatechipcookie": "https://s7d1.scene7.com/is/image/mcdonalds/DC_202601_4191_13CookiesTote_1564x1564:product-header-mobile?wid=1313&hei=1313&dpr=off",
-   "worldfamousfrieskids": "https://s7d1.scene7.com/is/image/mcdonalds/DC_201909_1858_KidsFries_1564x1564-1:product-header-mobile?wid=1313&hei=1313&dpr=off"
+   "worldfamousfrieskids": "https://s7d1.scene7.com/is/image/mcdonalds/DC_201909_1858_KidsFries_1564x1564-1:product-header-mobile?wid=1313&hei=1313&dpr=off",
+   "honeymustardsauce": "https://s7d1.scene7.com/is/image/mcdonalds/DC_Ingredient_Condiment_202203_08731-024__9088_HoneyMustard_1564x1564-1:product-header-mobile?wid=1313&hei=1313&dpr=off",
+   "sweetnsoursauce": "https://s7d1.scene7.com/is/image/mcdonaldsstage/DC_Ingredient_Condiment_202203_00409-120__0901_SweetNSour_1564x1564:product-header-mobile?wid=1313&hei=1313&dpr=off",
+   "cocacolalarge": "https://s7d1.scene7.com/is/image/mcdonaldsstage/coke-large-1:nutrition-calculator-tile?wid=822&hei=822&dpr=off",
+   "sweettealarge": "https://s7d1.scene7.com/is/image/mcdonalds/DC_202105_9540_SouthernStyleSweetTea_Glass_A1_1564x1564-1:product-header-mobile?wid=1313&hei=1313&dpr=off",
+   "sweetteamedium": "https://s7d1.scene7.com/is/image/mcdonalds/DC_202105_9540_SouthernStyleSweetTea_Glass_A1_1564x1564-1:product-header-mobile?wid=1313&hei=1313&dpr=off",
+   "tangybarbequesauce": "https://s7d1.scene7.com/is/image/mcdonaldsstage/DC_Ingredient_Condiment_202312_00408-144__0900_TangyBBQ_1564x1564:product-header-mobile?wid=1313&hei=1313&dpr=off",
+   "bakedapplepie": "https://s7d1.scene7.com/is/image/mcdonalds/DC_202004_0706_BakedApplePie_Broken_1564x1564-1:product-header-mobile?wid=1313&hei=1313&dpr=off",
+   "creamyranchsauce": "https://s7d1.scene7.com/is/image/mcdonaldsstage/DC_Ingredient_Condiment_202203_02861-036__0922_CreamyRanch_1564x1564:product-header-mobile?wid=1313&hei=1313&dpr=off",
+   "cocacolamedium": "https://s7d1.scene7.com/is/image/mcdonalds/DC_202402_0521_MediumCoke_ContourGlassv1_1564x1564:product-header-mobile?wid=1313&hei=1313&dpr=off",
+   "appleslices": "https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-FruitBag-832:product-header-mobile?wid=829&hei=476&dpr=off"
   },
   "th": {
    "doublecheeseburger": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpOaeEPQ8nJQZI8KHsA2G9w2OSDkF_27-d2iCUXQqmwg&s",
@@ -1329,7 +1339,17 @@
    "worldfamousfrieslarge": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQy5rxoKsZs9J3j7mTBeL60goCnQMwS0k4JFe_IQ6o5MQ&s=10",
    "worldfamousfriessmall": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRS9bgdN_7vaVcN_3gggjhNWnlFV4Ce395E8VRiUquM8Q&s",
    "chocolatechipcookie": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTO1tSnfQvJV-y2b4q5i5aRS_RKyZWHvPw7s6oHdfs0aw&s",
-   "worldfamousfrieskids": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFdJMo7VoRgCAkN4YLvn1Y5EMWFPaaRlyy-sUlgtUuIQ&s"
+   "worldfamousfrieskids": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFdJMo7VoRgCAkN4YLvn1Y5EMWFPaaRlyy-sUlgtUuIQ&s",
+   "honeymustardsauce": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBe4kc9Yr6YpL-zpIekya6KMDT59ennIvyWzDJv6cl_w&s=10",
+   "sweetnsoursauce": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfOYM4FfoMqlOSMvEywyXWyj4UWoZ0CexSlnggDcBx0Q&s=10",
+   "cocacolalarge": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuGaRIG2uN3y7VKnUsnEYGmJZM9f64hDw1gKDFGSx1Pg&s=10",
+   "sweettealarge": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7vpwcaII_BtxQrM8JTmE0mnluHyUDg3hgoGHpF7GZlQ&s=10",
+   "sweetteamedium": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7vpwcaII_BtxQrM8JTmE0mnluHyUDg3hgoGHpF7GZlQ&s=10",
+   "tangybarbequesauce": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPKKxaCi_Xjmi8eoWvB7w6nvJ9LMs6q7zcs6_e645rKw&s=10",
+   "bakedapplepie": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDK5jrwYn4NvpaaPMeet0VPZdI1kG0psXhuVtuljy39g&s",
+   "creamyranchsauce": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTI4NNM-S61RrmcD02j4OLa2yZl3ZMPa77LQQDivxlwBw&s=10",
+   "cocacolamedium": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGVPIb1Bw25Acz5-hhpIgrL0iaD7GsTMPd0FD6M5jy9Q&s=10",
+   "appleslices": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_Xea-96cDSu8xA6q5nvhNX33j9usYb1Ipd9q3T97bJg&s=10"
   },
   "miss": {},
   "src": "search"

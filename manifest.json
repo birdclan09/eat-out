@@ -1,0 +1,10 @@
+{
+  "name": "Eat Out",
+  "short_name": "Eat Out",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#161614",
+  "theme_color": "#161614",
+  "icons": [{ "src": "/icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }]
+}

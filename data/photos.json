@@ -612,8 +612,8 @@
  "chilis": {
   "name": "Chili's",
   "site": "chilis.com",
-  "t": "2026-11-28T05:19:35.513Z",
-  "n": 32,
+  "t": "2026-11-28T05:19:40.289Z",
+  "n": 41,
   "p": {
    "sizzlingfajitasfajitatrio": "https://olo-images-sandbox.imgix.net/73/7398eadbb34d458181b1ee3f0c3915e5.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=1200&h=800&fit=fill&fm=png32&bg=transparent&s=d14a77fa717021ceecaec29085ef3b76",
    "guiltlesssirloin6oz": "https://olo-images-live.imgix.net/db/db7942185b694ea8b26af5953e0eb321.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=1200&h=800&fit=fill&fm=png32&bg=transparent&s=9e2a0f7c540caa7850e86bb5148f4c9d",
@@ -646,7 +646,16 @@
    "mexicanrice": "https://www.chilipeppermadness.com/wp-content/uploads/2022/06/Mexican-Rice-Recipe1.jpg",
    "loadedbakedpotatocup": "https://www.budget101.com/wp-content/uploads/2019/08/b101-chilis-baked-soup.jpg",
    "southwesterneggrolls": "https://olo-images-live.imgix.net/4c/4cd7dfde450d477cb29b74491d194796.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=1200&h=800&fit=fill&fm=png32&bg=transparent&s=a4137ea29d32c1c785008c05f14cac9b",
-   "tdsouthwesterneggrolls": "https://olo-images-live.imgix.net/4c/4cd7dfde450d477cb29b74491d194796.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=1200&h=800&fit=fill&fm=png32&bg=transparent&s=a4137ea29d32c1c785008c05f14cac9b"
+   "tdsouthwesterneggrolls": "https://olo-images-live.imgix.net/4c/4cd7dfde450d477cb29b74491d194796.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=1200&h=800&fit=fill&fm=png32&bg=transparent&s=a4137ea29d32c1c785008c05f14cac9b",
+   "homestylefries": "https://frenchfrydiary.wordpress.com/wp-content/uploads/2010/10/b87c8-chilis3.jpg",
+   "freshguacamole": "https://storage.googleapis.com/chilis-menu-images/P102578_CHI_FRESH_GUACAMOLE_5.jpg",
+   "sidehomestylefries": "https://menuchilis.com/wp-content/uploads/2026/03/Chilis-sides-menu-2-1024x559.jpg",
+   "sidefries": "https://storage.googleapis.com/chilis-menu-images/P101953_CHI_TX_CHEESE_FRIES_3.jpg",
+   "sidesaladwithranch": "https://simmerandsage.com/wp-content/uploads/2024/03/Chilis-Ranch3-1024x1024.jpg",
+   "mashedpotatoes": "https://www.thefoodhussy.com/wp-content/uploads/2022/11/chilis-loaded-mashed-potatoes-4-500x500.jpg",
+   "skilletchocolatechipcookie": "https://storage.googleapis.com/chilis-menu-images/P113046_CHI_TOGO_SKLT_CHOC_COOKIE_3.jpg",
+   "ranch15oz": "https://pressureluckcooking.com/wp-content/uploads/2019/06/Chili-Ranch-Dressing-IG-scaled-735x735.jpg",
+   "moltenchocolatecake": "https://www.theslowroasteditalian.com/wp-content/uploads/2024/03/Chilis-Molten-Lava-Cake-SQUARE.jpg"
   },
   "th": {
    "sizzlingfajitasfajitatrio": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgbM-zaa1gAEE8jTXjKX02C6Kgm1SMJRHT_haFTsnSxA&s",
@@ -680,7 +689,16 @@
    "mexicanrice": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRO-cWuNSK2wQtchddegza2ZWUxP3crlknevnKwJx8aaw&s=10",
    "loadedbakedpotatocup": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRO_5BPxMM4MBaPLsNWYQlh9nWwEGzX86YaYkOnl08efA&s=10",
    "southwesterneggrolls": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9JRcRqAK50asUCJBGC6lNwntBccE-TgQJpoLtjoyZuw&s",
-   "tdsouthwesterneggrolls": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWO7qHYvrYORmH81reBoXJp4MtY3bhGovMNE-b7YfDaw&s"
+   "tdsouthwesterneggrolls": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWO7qHYvrYORmH81reBoXJp4MtY3bhGovMNE-b7YfDaw&s",
+   "homestylefries": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxU9_l5DiHvyIfbNUMWsoLCxxEh_bMEj950hYTbf4s4A&s=10",
+   "freshguacamole": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWyPfRkJ51JH8Q2Bsgl-6Z6FA0Fy4kdfXpdCjoCC5_rw&s=10",
+   "sidehomestylefries": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGYIVkTvAfBgJKQWhFt6bOJnNl7fhVblGqZEJeR2Xlbg&s=10",
+   "sidefries": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzI6Fg1D4D-vDlbSjY7aCsv0Og-CR6vCOkuQHvD55Hzw&s",
+   "sidesaladwithranch": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTn_tM9TaLG3-U-Hv2mesQIYPsloU6yrMWpAcKh_Pak2w&s=10",
+   "mashedpotatoes": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9gcGuYAcRjOR9pEsl03whZDHbyPsvDLVOeyWCB7sJpA&s=10",
+   "skilletchocolatechipcookie": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQr0YIiNZpK8rJ2sMHJa-RrCxeAMmY3CnD34hWPVSmWRg&s",
+   "ranch15oz": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7tRIAXrdn7Gmdzclsu54XgDHAbz_xZshBjIuBkaDfog&s=10",
+   "moltenchocolatecake": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNShndjcisn2WFlM_ifwgSy4PSENBK_Qj67Yb3ONYm7w&s=10"
   },
   "miss": {
    "steamedbroccoli": "2026-11-28T05:19:26.912Z",
@@ -690,7 +708,8 @@
    "crispycrispers": "2026-11-28T05:19:28.495Z",
    "baconranchchickenquesadilla": "2026-11-28T05:19:28.495Z",
    "whitecheddarmaccheese": "2026-11-28T05:19:28.496Z",
-   "quesadillachickenbaconranch": "2026-11-28T05:19:28.497Z"
+   "quesadillachickenbaconranch": "2026-11-28T05:19:28.497Z",
+   "bottomlesschipssalsa": "2026-11-28T05:19:39.207Z"
   },
   "src": "search"
  }

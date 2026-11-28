@@ -126,6 +126,17 @@ module.exports = async (req, res) => {
     if (req.method === "GET" && (req.query || {}).site) {
       const site = String(req.query.site).toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/^www\./, "");
       if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(site)) return res.status(400).json({ error: "Bad site." });
+      if (req.query.debug) {
+        const out = [];
+        for (const u of ["https://www." + site + "/menu", "https://www." + site]) {
+          const c = new AbortController(); setTimeout(() => c.abort(), 9000);
+          try { const r = await fetch(u, { signal: c.signal, redirect: "follow", headers: { "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1", Accept: "text/html,*/*" } });
+            const h = await r.text(); const i = h.search(/<img/i);
+            out.push({ u, status: r.status, type: r.headers.get("content-type"), len: h.length, imgs: (h.match(/<img/gi) || []).length, first: i >= 0 ? h.slice(i, i + 400) : h.slice(0, 300), ext: extract({ url: r.url || u, html: h }).length });
+          } catch (e) { out.push({ u, err: String(e.message) }); }
+        }
+        return res.status(200).json(out);
+      }
       const { cands, pages } = await crawl(["https://www." + site, "https://" + site], Date.now());
       res.setHeader("Cache-Control", cands.length ? "public, s-maxage=2592000, stale-while-revalidate=604800" : "public, s-maxage=86400");
       return res.status(200).json({ site, pages: pages.length, cands: cands.slice(0, 800).map(c => [c.label, c.url]) });

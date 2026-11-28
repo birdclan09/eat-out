@@ -113,8 +113,8 @@
  "carlsjr": {
   "name": "Carl's Jr.",
   "site": "carlsjr.com",
-  "t": "2026-11-28T05:11:37.608Z",
-  "n": 39,
+  "t": "2026-11-28T05:11:44.455Z",
+  "n": 48,
   "p": {
    "famousstarwithcheesetriple": "https://olo-images-live.imgix.net/74/742576f5343a4a6f963f5b8e8d7edaa6.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=459&h=291&fit=crop&fm=png32&s=1987ee0f9b4e9d177ae7570624a7e80b",
    "baconeggcheeseburrito": "https://olo-images-live.imgix.net/91/91f463147d3843c19c57b62e7d2d4530.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=459&h=291&fit=crop&fm=png32&s=f2320031d9a3dde511feb6a870c9f2b1",
@@ -154,7 +154,16 @@
    "sausageeggcheesebiscuit": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEibuGeVOa7kLTL7u3_3jeZrEQfB_gQugOd-oeU7NQYbMgN6n65Z0dy04S4yabDNGM7M3yYOtIdAg-B0Z6Wzddf_H1YakvBpshYFxoRJ4BM5d8fpOwXPVXjX5C3BS88K6PWJc1Wq-oM0gf6D/s1600/carls_jr_sausage_and_egg_biscuit_02.JPG",
    "chocolateshake": "https://tinyfrockshop.com/cdn/shop/products/mini-brands-foodies-carls-jr-milkshake_1000x.jpg?v=1664808816",
    "wafflefries": "https://www.carlsjr.ca/wp-content/uploads/elementor/thumbs/Crisscut-Fries-qi3a47ipp24xrdghkoeykzegwy2azuq387kgnw12t0.png",
-   "onionrings": "https://olo-images-live.imgix.net/0d/0d9496525af44f2083d08d878ccf853c.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=459&h=291&fit=crop&fm=png32&s=d102772d2f454fd2bd9a3d591aadf704"
+   "onionrings": "https://olo-images-live.imgix.net/0d/0d9496525af44f2083d08d878ccf853c.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=459&h=291&fit=crop&fm=png32&s=d102772d2f454fd2bd9a3d591aadf704",
+   "naturalcutfrieslarge": "https://www.carlsjr.ca/wp-content/uploads/elementor/thumbs/Regular-Natural-Cut-Fries-r3s4mt4hjejsp02ubhudr7ic52cpyamb18dcg79sok.png",
+   "hashroundsmedium": "https://olo-images-live.imgix.net/9f/9ffd1085316f426f8933fc12fd204aa9.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=459&h=291&fit=crop&fm=png32&s=6949e25e8d59aa3af7279e0a83e10c9e",
+   "chocolatecake": "https://olo-images-live.imgix.net/67/67db612e086140cd816481c10ed75405.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=459&h=291&fit=crop&fm=png32&s=9899f7721fb2ce52d55d4d75b53b9a06",
+   "chocolateychipcookie": "https://olo-images-live.imgix.net/81/81acdd581beb4d7bb93942dcb46b6412.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=459&h=291&fit=crop&fm=png32&s=06279c20c3453a7b8b8cd9ccf0aa67cc",
+   "naturalcutfriessmall": "https://www.carlsjr.ca/wp-content/uploads/elementor/thumbs/Regular-Natural-Cut-Fries-r3s4mt4hjejsp02ubhudr7ic52cpyamb18dcg79sok.png",
+   "hashroundssmall": "https://olo-images-live.imgix.net/9f/9ffd1085316f426f8933fc12fd204aa9.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=459&h=291&fit=crop&fm=png32&s=6949e25e8d59aa3af7279e0a83e10c9e",
+   "naturalcutfriesmedium": "https://www.carlsjr.ca/wp-content/uploads/elementor/thumbs/Regular-Natural-Cut-Fries-r3s4mt4hjejsp02ubhudr7ic52cpyamb18dcg79sok.png",
+   "hashroundslarge": "https://olo-images-live.imgix.net/9f/9ffd1085316f426f8933fc12fd204aa9.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=459&h=291&fit=crop&fm=png32&s=6949e25e8d59aa3af7279e0a83e10c9e",
+   "sweetenedicedtea20oz": "https://icedtealover.com/wp-content/uploads/2016/05/img_6418.jpg?w=225&h=300"
   },
   "th": {
    "famousstarwithcheesetriple": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTue63aLAUYMfqc2_DVVgm_UUDKe8rZmPC5na-XxKlwA&s",
@@ -195,10 +204,20 @@
    "sausageeggcheesebiscuit": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzqzXWpYcYXLb45rVVaj_HRnyxcA8gly0rEuIh-AfqcA&s=10",
    "chocolateshake": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1x30djEQcG4IbsxF1IKA4s8oscOutkbeMo25zAmClUw&s=10",
    "wafflefries": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoGB48q4VtqoKOVjlPn83JkeLhTd04iDVer19imaFQ-w&s=10",
-   "onionrings": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmmNAROQnp34rrT9ukJWXBQafoHUUFTXOS5vV5B89ojw&s"
+   "onionrings": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmmNAROQnp34rrT9ukJWXBQafoHUUFTXOS5vV5B89ojw&s",
+   "naturalcutfrieslarge": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVaJZwR74puESmuRjrlsxBJii246DqPeFmjOaVgUngCQ&s=10",
+   "hashroundsmedium": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTA3EAwqBDcoRJX3-SRagg5AUwdja4Uvw1RQUIqTpMpw&s",
+   "chocolatecake": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4W4sM0NkfwvvlbJeX4WhWzO6ifWDTFhkj-LAaWfe8sQ&s",
+   "chocolateychipcookie": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQK77S2f0tCZ0KJW_hZka0HlxqoLF8HJNAe--dz0wCWVA&s",
+   "naturalcutfriessmall": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVaJZwR74puESmuRjrlsxBJii246DqPeFmjOaVgUngCQ&s=10",
+   "hashroundssmall": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTA3EAwqBDcoRJX3-SRagg5AUwdja4Uvw1RQUIqTpMpw&s",
+   "naturalcutfriesmedium": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVaJZwR74puESmuRjrlsxBJii246DqPeFmjOaVgUngCQ&s=10",
+   "hashroundslarge": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTA3EAwqBDcoRJX3-SRagg5AUwdja4Uvw1RQUIqTpMpw&s",
+   "sweetenedicedtea20oz": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTRK2P5L3wzToEf-FFIwUGJY-IoV-Zd3I18E1Go_8C0g&s=10"
   },
   "miss": {
-   "cookiescreamshakemadewithoreocookiepieces": "2026-11-28T05:11:37.494Z"
+   "cookiescreamshakemadewithoreocookiepieces": "2026-11-28T05:11:37.494Z",
+   "buttermilkranchdippingsauce": "2026-11-28T05:11:44.346Z"
   },
   "src": "search"
  }

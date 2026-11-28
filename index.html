@@ -1129,22 +1129,17 @@ function ohState(str,now=new Date()){const P=ohParse(str);if(!P)return null;if(P
  const save=()=>{try{localStorage.setItem("eo_ph",JSON.stringify(PH))}catch(e){}};
  fetch("/api/photos").then(r=>r.ok?r.json():null).then(j=>{if(j&&j.photos){PH=j.photos;save();paint()}}).catch(()=>{});
  const busy=new Set();
- const paint=()=>document.querySelectorAll(".row[data-sid]:not([data-ph])").forEach(r=>{const i=SIDREG[r.dataset.sid];if(!i||!i.r)return;const rec=PH[k(i.r)],u=rec&&rec.p&&rec.p[k(i.n)];if(!u)return;r.dataset.ph=1;const fh=r.querySelector(".fh");if(!fh)return;const w=document.createElement("span");w.className="fpw";w.innerHTML=`<img class="fimg" src="${u.replace(/"/g,"&quot;")}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="const w=this.parentNode;w.replaceWith(w.querySelector('.fh'))">`;fh.replaceWith(w);w.appendChild(fh)});
+ const paint=()=>document.querySelectorAll(".row[data-sid]:not([data-ph])").forEach(r=>{const i=SIDREG[r.dataset.sid];if(!i||!i.r)return;const rec=PH[k(i.r)],u=rec&&rec.p&&rec.p[k(i.n)];if(!u)return;r.dataset.ph=1;const fh=r.querySelector(".fh");if(!fh)return;const w=document.createElement("span");w.className="fpw";const th=(rec.th||{})[k(i.n)]||"";w.innerHTML=`<img class="fimg" src="${u.replace(/"/g,"&quot;")}" data-t="${th.replace(/"/g,"&quot;")}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.t){this.src=this.dataset.t;this.dataset.t=''}else{const w=this.parentNode;w.replaceWith(w.querySelector('.fh'))}">`;fh.replaceWith(w);w.appendChild(fh)});
  const SZ=/^(small|medium|large|regular|kids?|mini|half|full|whole|\d+|pc|pcs|piece|pieces|oz|in|inch|cup|bowl|plate|order|side|combo|meal|the|and|with|w|a|of|or|on|to)$/;
  const tk=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[®™©]/g,"").split(/[^a-z0-9]+/).filter(t=>t&&!SZ.test(t)).map(t=>t.replace(/ies$/,"y").replace(/([^s])s$/,"$1"));
  const sc=(it,lb)=>{const A=[...new Set(tk(it))],B=new Set(tk(lb));if(!A.length||!B.size)return 0;const h=A.filter(t=>B.has(t)).length;if(!h)return 0;return h===B.size?.6+.4*h/A.length:h/A.length-(B.size-h)*.1};
  const match=(items,cands)=>{const p={};items.forEach(it=>{let best=null,bs=0;for(const c of cands){const v=sc(it,c[0]);if(v>bs){bs=v;best=c}}if(best&&bs>=.62)p[k(it)]=best[1]});return p};
  const post=(name,d,items)=>fetch("/api/photos",{method:"POST",headers:{"Content-Type":"application/json","x-edit-key":EK.get()},body:JSON.stringify({name,web:d,items,near:typeof HOME!=="undefined"&&HOME.label||""})}).then(r=>r.json()).then(j=>j&&j.rec);
- const pull=()=>{const name=typeof curName==="function"?curName():"";if(!name||!document.querySelector("#items .row[data-sid]"))return;const id=k(name),rec=PH[id];
-  if(busy.has(id)||(rec&&Date.now()-Date.parse(rec.t)<(rec.n?30:7)*864e5))return;
-  const items=[...new Set([...document.querySelectorAll("#items .row[data-sid]")].map(r=>SIDREG[r.dataset.sid]).filter(i=>i&&k(i.r)===id).map(i=>i.n))];if(!items.length)return;
-  const d=typeof domOf==="function"?domOf(name):"",ek=EK.get();if(!d&&!ek)return;busy.add(id);
-  const done=r=>{if(!r)return;PH[id]=r;save();paint();if(r.n&&typeof toast==="function")toast("Added "+r.n+" photo"+(r.n>1?"s":"")+" from "+(r.site||"the restaurant"))};
-  if(!d){post(name,d,items).then(done).catch(()=>{});return}
-  fetch("/api/photos?site="+encodeURIComponent(d)).then(r=>r.json()).then(j=>{const c=(j&&j.cands)||[],p=match(items,c),n=Object.keys(p).length;
-   const r={name,site:d,t:new Date().toISOString(),n,p};done(r);
-   // Names that didn't match plainly: if signed in, let the server's AI matcher try (it also saves for every device).
-   if(ek&&c.length&&n<items.length*.7)post(name,d,items).then(x=>{if(x&&x.n>n)done(x)}).catch(()=>{})}).catch(()=>{busy.delete(id)})};
+ const pull=()=>{const name=typeof curName==="function"?curName():"";if(!name||!document.querySelector("#items .row[data-sid]"))return;const id=k(name),rec=PH[id]||{},now=Date.now();
+  if(busy.has(id))return;
+  const items=[...new Set([...document.querySelectorAll("#items .row[data-sid]")].map(r=>SIDREG[r.dataset.sid]).filter(i=>i&&k(i.r)===id).map(i=>i.n))];
+  const need=items.filter(n=>!(rec.p||{})[k(n)]&&!((rec.miss||{})[k(n)]&&now-Date.parse(rec.miss[k(n)])<30*864e5));if(!need.length)return;busy.add(id);
+  fetch("/api/photos",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:"search",name,web:typeof domOf==="function"?domOf(name):"",items:need})}).then(r=>r.json()).then(j=>{const r=j&&j.rec;if(!r)return;const before=Object.keys(rec.p||{}).length;PH[id]=r;save();paint();const add=r.n-before;if(add>0&&typeof toast==="function")toast("Added "+add+" food photo"+(add>1?"s":""));if(j.searched>=40)busy.delete(id)}).catch(()=>{busy.delete(id)})};
  let tm=0;new MutationObserver(()=>{paint();clearTimeout(tm);tm=setTimeout(pull,1200)}).observe(document.body,{childList:true,subtree:true})})();
 </script><script>
 /* Line icons for buttons: <i data-ic="name"></i> */

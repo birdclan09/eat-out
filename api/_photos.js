@@ -91,6 +91,38 @@ async function crawl(starts, t0) {
   return { cands, pages, host };
 }
 
+// Image search (SERPER_KEY = Google Images via serper.dev, or BRAVE_KEY = Brave image search). Returns [{title, img, thumb, host}].
+async function imgSearch(q) {
+  const c = new AbortController(), tm = setTimeout(() => c.abort(), 8000);
+  try {
+    if (process.env.SERPER_KEY) {
+      const r = await fetch("https://google.serper.dev/images", { method: "POST", signal: c.signal, headers: { "X-API-KEY": process.env.SERPER_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ q, num: 10, gl: "us" }) });
+      const j = await r.json().catch(() => null);
+      return ((j && j.images) || []).map(x => ({ title: x.title || "", img: x.imageUrl, thumb: x.thumbnailUrl, host: String(x.domain || x.source || "").replace(/^www\./, ""), w: x.imageWidth, h: x.imageHeight }));
+    }
+    if (process.env.BRAVE_KEY) {
+      const r = await fetch("https://api.search.brave.com/res/v1/images/search?count=10&country=us&safesearch=strict&q=" + encodeURIComponent(q), { signal: c.signal, headers: { "X-Subscription-Token": process.env.BRAVE_KEY, Accept: "application/json" } });
+      const j = await r.json().catch(() => null);
+      return ((j && j.results) || []).map(x => { let host = ""; try { host = new URL(x.url).hostname.replace(/^www\./, ""); } catch (e) {} return { title: x.title || "", img: x.properties && x.properties.url, thumb: x.thumbnail && x.thumbnail.src, host }; });
+    }
+    return null;
+  } catch (e) { return []; } finally { clearTimeout(tm); }
+}
+const FILL = /^(menu|nutrition|calorie|calories|review|reviews|recipe|copycat|price|prices|order|online|delivery|new|official|restaurant|com|www|near|me|photo|image|jpg|png)$/;
+const STOCK = /(shutterstock|istockphoto|gettyimages|alamy|dreamstime|123rf|depositphotos|pinterest|facebook|instagram|tiktok|youtube|reddit|yelp|tripadvisor)/i;
+// Best picture for one item: words of the item in the title, the restaurant's own site, a real photo size; no stock-photo sites.
+function pickImg(list, item, rest, site) {
+  let best = null, bs = -1;
+  for (const x of list || []) {
+    if (!x.img || STOCK.test(x.host) || /\.svg|logo/i.test(x.img)) continue;
+    const rt = new Set(toks(rest)), tt = toks(x.title).filter(t => !rt.has(t) && !FILL.test(t));
+    let v = score(item, tt.join(" ")) + (site && x.host.endsWith(site) ? 0.5 : 0) + (toks(x.title + " " + x.host.replace(/\W/g, " ")).some(t => rt.has(t)) ? 0.2 : 0);
+    if (x.w && x.h && (x.w < 200 || x.h < 200 || x.w / x.h > 2.5 || x.h / x.w > 2.5)) v -= 0.5;
+    if (v > bs) { bs = v; best = x; }
+  }
+  return best && bs >= 0.35 ? { u: best.img, t: best.thumb || "" } : null;
+}
+
 async function aiMatch(names, cands) {
   if (!process.env.ANTHROPIC_API_KEY || !names.length || !cands.length) return {};
   const list = cands.slice(0, 400).map((c, i) => i + "|" + c.label).join("\n");
@@ -119,6 +151,38 @@ async function findSite(name, near) {
   return (t.match(/https?:\/\/[^\s)"'<>\]]+/g) || []).map(u => u.replace(/[.,;]+$/, "")).filter(u => !/(yelp|facebook|instagram|tripadvisor|doordash|ubereats|grubhub|google|wikipedia|toasttab)/i.test(u)).slice(0, 3);
 }
 
+// Public: find photos for a restaurant's menu items by image search. Each item is searched once; results (and misses) are saved for every device.
+async function searchMode(b, res) {
+  const name = String(b.name || "").trim().slice(0, 100), id = norm(name);
+  const items = [...new Set((Array.isArray(b.items) ? b.items : []).map(x => String(x || "").trim().slice(0, 120)).filter(Boolean))].slice(0, 400);
+  if (!id || !items.length) return res.status(400).json({ error: "Missing restaurant name or items." });
+  if (!process.env.SERPER_KEY && !process.env.BRAVE_KEY) return res.status(200).json({ rec: null, note: "No image search key (SERPER_KEY or BRAVE_KEY) is set." });
+  const site = String(b.web || "").toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/^www\./, "");
+  const { menus: all0 } = await readMenus(FILE);
+  const cur = all0[id] || { name, p: {}, miss: {} }, now = Date.now();
+  const todo = items.filter(it => { const k = norm(it); return !(cur.p || {})[k] && !((cur.miss || {})[k] && now - Date.parse(cur.miss[k]) < 30 * 864e5); }).slice(0, 40);
+  if (!todo.length) return res.status(200).json({ rec: cur, searched: 0 });
+  const found = {}, miss = {};
+  for (let i = 0; i < todo.length; i += 8) {
+    await Promise.all(todo.slice(i, i + 8).map(async it => {
+      const list = await imgSearch(`${name} ${it}`);
+      const pk = pickImg(list, it, name, site);
+      if (pk) found[norm(it)] = pk.u, found["~" + norm(it)] = pk.t; else miss[norm(it)] = new Date().toISOString();
+    }));
+  }
+  let rec = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const { menus: all, sha } = await readMenus(FILE);
+    const c = all[id] || { name, p: {}, miss: {} };
+    const p = Object.assign({}, c.p || {}), th = Object.assign({}, c.th || {});
+    for (const k in found) if (k[0] === "~") { if (found[k]) th[k.slice(1)] = found[k]; } else p[k] = found[k];
+    rec = { name: c.name || name, site: site || c.site || "", t: new Date().toISOString(), n: Object.keys(p).length, p, th, miss: Object.assign({}, c.miss || {}, miss), src: "search" };
+    all[id] = rec;
+    try { await writeMenus(all, sha, `Photos: ${name} (+${Object.keys(found).length / 2})`, FILE); break; } catch (e) { if (e.status === 409 && attempt === 0) continue; throw e; }
+  }
+  return res.status(200).json({ rec, searched: todo.length });
+}
+
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   if (!process.env.GITHUB_TOKEN && !(req.query || {}).site) return req.method === "GET" ? res.status(200).json({ photos: {} }) : res.status(501).json({ error: "GITHUB_TOKEN is not set on the server." });
@@ -126,23 +190,14 @@ module.exports = async (req, res) => {
     if (req.method === "GET" && (req.query || {}).site) {
       const site = String(req.query.site).toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/^www\./, "");
       if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(site)) return res.status(400).json({ error: "Bad site." });
-      if (req.query.debug) {
-        const out = [];
-        for (const u of ["https://www." + site + "/menu", "https://www." + site]) {
-          const c = new AbortController(); setTimeout(() => c.abort(), 9000);
-          try { const r = await fetch(u, { signal: c.signal, redirect: "follow", headers: { "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1", Accept: "text/html,*/*" } });
-            const h = await r.text(); const i = h.search(/<img/i);
-            out.push({ u, status: r.status, type: r.headers.get("content-type"), len: h.length, imgs: (h.match(/<img/gi) || []).length, first: i >= 0 ? h.slice(i, i + 400) : h.slice(0, 300), ext: extract({ url: r.url || u, html: h }).length });
-          } catch (e) { out.push({ u, err: String(e.message) }); }
-        }
-        return res.status(200).json(out);
-      }
       const { cands, pages } = await crawl(["https://www." + site, "https://" + site], Date.now());
       res.setHeader("Cache-Control", cands.length ? "public, s-maxage=2592000, stale-while-revalidate=604800" : "public, s-maxage=86400");
       return res.status(200).json({ site, pages: pages.length, cands: cands.slice(0, 800).map(c => [c.label, c.url]) });
     }
     if (req.method === "GET") { const { menus } = await readMenus(FILE); return res.status(200).json({ photos: menus }); }
     if (req.method !== "POST") return res.status(405).json({ error: "Use GET or POST." });
+    const b0 = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
+    if (b0.mode === "search") return searchMode(b0, res);
     if (!require("./_auth").ok(req)) return res.status(401).json({ error: "Wrong or missing edit key." });
     const b = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
     const name = String(b.name || "").trim().slice(0, 100), id = norm(name);
@@ -177,4 +232,4 @@ module.exports = async (req, res) => {
     return res.status(502).json({ error: String(e.message || e).slice(0, 200) });
   }
 };
-module.exports.extract = extract; module.exports.score = score;
+module.exports.extract = extract; module.exports.score = score; module.exports.pickImg = pickImg;

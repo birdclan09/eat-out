@@ -21,7 +21,7 @@ module.exports = async (req, res) => {
       const cats = (p.categories || []).filter(c => c.startsWith("catering."));
       const cafe = cats.some(c => c.startsWith("catering.cafe")) && !cats.some(c => /^catering\.(restaurant|fast_food)/.test(c));
       const cuisine = [(p.catering && p.catering.cuisine) || "", ...cats.map(c => c.split(".").slice(2).join(" "))].filter(Boolean).join(";");
-      if (!seen.has(k) || seen.get(k).mi > mi) seen.set(k, { name: p.name, mi, addr: gridFix(p.address_line2 ? p.address_line2.split(",")[0] : "", p.lat, p.lon), cuisine, cafe, web: p.website || raw.website || raw["contact:website"] || raw["brand:website"] || "", wd: raw["brand:wikidata"] || "", la: p.lat, lo: p.lon });
+      if (!seen.has(k) || seen.get(k).mi > mi) seen.set(k, { name: p.name, mi, addr: gridFix(p.address_line2 ? p.address_line2.split(",")[0] : "", p.lat, p.lon), cuisine, cafe, web: p.website || raw.website || raw["contact:website"] || raw["brand:website"] || "", wd: raw["brand:wikidata"] || "", hours: raw.opening_hours || p.opening_hours || "", la: p.lat, lo: p.lon });
     }
     res.status(200).json({ items: [...seen.values()].sort((a, b) => a.mi - b.mi), source: "geoapify" });
   } catch (e) {

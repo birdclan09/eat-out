@@ -143,12 +143,12 @@ body.brand .hrow{box-shadow:0 6px 18px #0004}.pl-hr>div{flex:1;min-width:0}.pl-h
 .pl-hr{display:block!important;padding:12px!important}.pl-hr .hh{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:0 4px}.pl-hr .hh svg{width:17px;height:17px;opacity:.8;flex:none}.pl-hr .hh b{font-size:15px;color:#fff;font-weight:800}.pl-hr .hh .pl-oh{margin:0 0 0 auto}
 .pl-ht .hw{margin:0!important;padding:9px 12px!important;border-radius:10px;font-variant-numeric:tabular-nums;font-size:15px}.pl-ht .hw+.hw{box-shadow:0 -1px 0 #ffffff12}.pl-ht .hw.td{box-shadow:none!important;background:#ffffff1c}.pl-ht .hw.td+.hw{box-shadow:none}.pl-ht .hw span{min-width:84px}.mu2{display:block;white-space:nowrap}#inf-t>.av{width:52px!important;height:52px!important;min-width:52px!important;font-size:24px!important}.pl-map{margin-bottom:12px}.hrow:has(#inf-t.open){display:grid!important;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:14px;row-gap:8px;align-items:center}
 .hrow:has(#inf-t.open) h1{display:contents!important}
-.hrow:has(#inf-t.open) h1>.av{grid-row:1/3;grid-column:1;border-radius:18px!important;width:76px!important;height:76px!important;min-width:76px!important;margin:0!important}
+.hrow:has(#inf-t.open) h1>.av{grid-row:1;grid-column:1;border-radius:18px!important;width:76px!important;height:76px!important;min-width:76px!important;margin:0!important}
 .hrow:has(#inf-t.open) h1>.av img{width:58px!important;height:58px!important}
-.hrow:has(#inf-t.open) .nm{grid-column:2/4;grid-row:1;white-space:normal;line-height:1.1;font-size:26px;font-weight:800;color:#fff;cursor:pointer}
+.hrow:has(#inf-t.open) .nm{grid-column:2;grid-row:1;white-space:normal;line-height:1.1;font-size:26px;font-weight:800;color:#fff;cursor:pointer}
 .hrow:has(#inf-t.open) .chv{display:none}
 .hrow:has(#inf-t.open) .hmenu{grid-column:2;grid-row:2;justify-self:start;margin:0!important}
-.hrow:has(#inf-t.open) .hmenu~*{grid-column:3;grid-row:2}.hrow #inf-t>.av{border-radius:18px!important;width:76px!important;height:76px!important;min-width:76px!important;margin-right:14px!important}.hrow #inf-t>.av img{width:58px!important;height:58px!important}.hrow h1{display:flex;align-items:center}</style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+.hrow:has(#inf-t.open) .hmenu~*{grid-column:3;grid-row:1}.hrow .hmenu{display:none!important}.hrow #inf-t>.av{border-radius:18px!important;width:76px!important;height:76px!important;min-width:76px!important;margin-right:14px!important}.hrow #inf-t>.av img{width:58px!important;height:58px!important}.hrow h1{display:flex;align-items:center}#mfab{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translate(-50%,24px);opacity:0;pointer-events:none;z-index:60;display:flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;border:1px solid #ffffff30;background:color-mix(in srgb,var(--brand,#2f5f9e) 55%,#1a1a1a);color:#fff;font:800 16px/1 inherit;font-family:inherit;box-shadow:0 8px 24px #0008;transition:opacity .2s,transform .2s}#mfab.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#mfab svg{width:20px;height:20px}.av.lg,.av{border-radius:12px!important}.av.lg img{border-radius:4px}.hb.rh{color:#e5484d!important}.rw>.hb.rh{order:-1;padding:6px 2px;margin-left:-6px}</style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head><body><div id="app"></div>
 <nav class="tabs" id="tabs">
 <button data-t="rest"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Restaurants</button>
@@ -866,6 +866,7 @@ const hrsWeek=str=>{str=String(str||"").trim();if(!str)return null;const W=[0,1,
  const tm=t=>{const m=String(t).trim().toLowerCase().match(/^(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)?$/);if(!m)return null;let h=+m[1],n=+(m[2]||0);if(m[3]){const pm=m[3][0]==="p";if(h===12)h=0;if(pm)h+=12}return h*60+n};
  const rg=v=>{v=v.trim();if(/closed/i.test(v))return[];if(/24 ?hours|00:00\s*[-–]\s*24:00/i.test(v))return[[0,1440]];const out=[];for(const part of v.split(/,\s*/)){const m=part.split(/\s*[-–—]\s*/);if(m.length!==2)return null;const ap=m[1].match(/[ap]\.?m\.?\s*$/i);if(ap&&!/[ap]\.?m\.?\s*$/i.test(m[0]))m[0]+=" "+ap[0];let a=tm(m[0]),b=tm(m[1]);if(a==null||b==null)return null;if(b<=a)b+=1440;out.push([a,b])}return out};
  if(/^24\/7$/.test(str))return W.map(()=>[[0,1440]]);
+ if(!/[a-z]{2}/i.test(str.replace(/[ap]\.?m\.?/gi,""))){const r=rg(str);if(r)return W.map(()=>r)}
  const segs=str.split(/\s*[;\n]\s*/).filter(Boolean);let ok=0;
  for(const g of segs){let m=g.match(/^(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\s*:\s*(.+)$/i);
   if(m){const r=rg(m[2]);if(!r)return null;W[DA.indexOf(m[1].slice(0,2).toLowerCase())]=r;ok++;continue}
@@ -1222,4 +1223,11 @@ function ohState(str,now=new Date()){const P=ohParse(str);if(!P)return null;if(P
   if(!img){set(getComputedStyle(av).backgroundColor);return}
   const go=()=>{const k=img.src;if(!C.has(k))C.set(k,pick(img));set(C.get(k)||null)};if(img.complete&&img.naturalWidth)go();else{img.addEventListener("load",go);img.addEventListener("error",()=>{h.dataset.br="";})}};
  new MutationObserver(run).observe(document.body,{childList:true,subtree:true})})();
-</script><script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))</script></body></html>
+</script><script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))
+/* Floating Menu button: shows while the restaurant details are open and the menu is still below the screen. */
+;(()=>{const b=document.createElement("button");b.id="mfab";b.type="button";b.innerHTML='<svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 8h7" stroke="#34d27b" stroke-width="2" stroke-linecap="round"/><path d="M8.5 12h7" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/><path d="M8.5 16h4.5" stroke="#f87171" stroke-width="2" stroke-linecap="round"/></svg>Menu';document.body.appendChild(b);let hold=0;
+ const tg=()=>document.querySelector("#inf-t.open")&&(document.querySelector("#inf-b~.sr")||document.querySelector("#iq"));
+ const up=()=>{if(Date.now()<hold){b.classList.remove("on");return}const t=tg();b.classList.toggle("on",!!t&&t.getBoundingClientRect().top>innerHeight-110)};
+ b.onclick=()=>{const t=tg();hold=Date.now()+1200;b.classList.remove("on");if(t){t.style.scrollMarginTop="12px";t.scrollIntoView({behavior:"smooth",block:"start"})}};
+ document.addEventListener("scroll",up,true);addEventListener("resize",up);setInterval(up,400)})();
+</script></body></html>

@@ -1,13 +1,18 @@
 // Finds a restaurant's OWN published nutrition guide. Web search often surfaces old copies (2017-2024, campus mirrors) and misses the
 // current PDF, so we find the official site, read the links on its pages, and rank the nutrition/allergen PDFs newest first.
 const AGG = /(yelp|facebook|instagram|tripadvisor|mynetdiary|bigoven|doordash|ubereats|grubhub|toasttab|toast\.app|opentable|tock|mapquest|aaa\.com|reddit|pinterest|tiktok|youtube|findmeglutenfree|restaurantguru|restaurantji|singleplatform|menuxp|nutritionix|fatsecret|calorieking|myfitnesspal|wikipedia|google|substack|medium\.com|bowlmacros|myfooddiary|syndigo|attribytes)/i;
-const STOP = /^(restaurant|kitchen|grill|house|cafe|steakhouse|japanese|southern|bistro|eatery|the)$/;
-const toks = name => String(name).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").split(/[^a-z0-9]+/).filter(t => t.length >= 4 && !STOP.test(t));
 
-// True when the URL's host looks like the restaurant's own site (its name is in the host) and isn't an aggregator.
+// The restaurant's name squeezed into one string: "Smoked Taco" -> "smokedtaco", "Café Zupas" -> "cafezupas", "In-N-Out" -> "innout".
+const squash = name => String(name).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, "and").replace(/^the\s+/, "").replace(/[^a-z0-9]/g, "");
+// True when the URL's host is the restaurant's own site and not an aggregator. A single shared word is NOT enough
+// ("taco" let tacodelmar.com pass for Smoked Taco). One label of the host must match the whole name, or one must be the
+// start of the other: rumbi.com for Rumbi Island Grill, cornerbakerycafe.com for Corner Bakery, jerseymikes.com for Jersey Mike's Subs.
 function isOwn(name, u) {
-  const t = toks(name); if (!t.length) return false;
-  try { const h = new URL(u).hostname.replace(/^www\./, "").toLowerCase(); return !AGG.test(h) && t.some(x => h.replace(/[^a-z0-9]/g, "").includes(x)); } catch (e) { return false; }
+  const n = squash(name); if (n.length < 3) return false;
+  let h; try { h = new URL(u).hostname.replace(/^www\./, "").toLowerCase(); } catch (e) { return false; }
+  if (AGG.test(h)) return false;
+  const labels = h.split(".").slice(0, -1).map(l => l.replace(/[^a-z0-9]/g, ""));
+  return labels.some(l => l === n || (n.length >= 5 && l.startsWith(n)) || (l.length >= 5 && n.startsWith(l)));
 }
 const isPdf = u => { try { return /\.pdf$/i.test(new URL(u).pathname); } catch (e) { return false; } };
 // WordPress-style /uploads/2025/08/ gives a year and month; anything else counts as old.

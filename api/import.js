@@ -71,7 +71,7 @@ async function ask(content, tools) {
   }
 }
 
-const { candidates } = require("./_find");
+const { candidates, isOwn } = require("./_find");
 const BLOCK = d => d.kind === "pdf" ? { type: "document", source: { type: "base64", media_type: "application/pdf", data: d.data } } : d.kind === "image" ? { type: "image", source: { type: "base64", media_type: d.mime, data: d.data } } : { type: "text", text: "SOURCE PAGE TEXT:\n" + d.text };
 // Step 1: a small web search only to locate the restaurant's official site / guide. Step 2: read its newest nutrition guide in full.
 async function findOfficial(name, near, emit, prompt) {
@@ -99,10 +99,8 @@ async function findOfficial(name, near, emit, prompt) {
 const AGG = /(yelp|facebook|instagram|tripadvisor|mynetdiary|bigoven|doordash|ubereats|grubhub|toasttab|toast\.app|opentable|tock|mapquest|aaa\.com|reddit|pinterest|tiktok|youtube|findmeglutenfree|restaurantguru|restaurantji|singleplatform|menuxp|nutritionix|fatsecret|calorieking|myfitnesspal|wikipedia|google|slugmag|utahstories|gastronomic|everyday\.vegas)/i;
 // Finds the restaurant's own host among the search results (its name appears in the host), then reads it and its nutrition/menu links.
 async function openOwnSite(name, urls) {
-  const toks = String(name).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/).filter(t => t.length >= 4 && !/^(restaurant|kitchen|grill|house|cafe|steakhouse|japanese|southern|bistro|eatery|the)$/.test(t));
-  if (!toks.length) return null;
   const own = [];
-  for (const u of urls) { try { const h = new URL(u).hostname.replace(/^www\./, ""); if (!AGG.test(h) && toks.some(t => h.replace(/[^a-z0-9]/g, "").includes(t)) && !own.includes(u)) own.push(u); } catch (e) { /* skip */ } }
+  for (const u of urls) { try { const h = new URL(u).hostname.replace(/^www\./, ""); if (!AGG.test(h) && isOwn(name, u) && !own.includes(u)) own.push(u); } catch (e) { /* skip */ } }
   const tried = new Set(); let calls = 0;
   for (const start of own.slice(0, 2)) {
     let d; try { d = await loadUrl(start); } catch (e) { continue; }

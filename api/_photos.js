@@ -118,6 +118,7 @@ function pickImg(list, item, rest, site) {
     const rt = new Set(toks(rest)), tt = toks(x.title).filter(t => !rt.has(t) && !FILL.test(t));
     let v = score(item, tt.join(" ")) + (site && x.host.endsWith(site) ? 0.5 : 0) + (toks(x.title + " " + x.host.replace(/\W/g, " ")).some(t => rt.has(t)) ? 0.2 : 0);
     if (x.w && x.h && (x.w < 200 || x.h < 200 || x.w / x.h > 2.5 || x.h / x.w > 2.5)) v -= 0.5;
+    if (x.w && x.h) { const m = Math.min(x.w, x.h); v += m < 400 ? -0.2 : Math.min(0.15, (m - 400) / 4000); } // prefer sharp, larger pictures
     if (v > bs) { bs = v; best = x; }
   }
   return best && bs >= 0.35 ? { u: best.img, t: best.thumb || "" } : null;

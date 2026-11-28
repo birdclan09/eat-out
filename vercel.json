@@ -27,19 +27,27 @@
     "api/login.js": {
       "maxDuration": 10
     },
-    "api/photos.js": {
+    "api/media.js": {
       "maxDuration": 60
-    },
-    "api/tile.js": {
-      "maxDuration": 10
-    },
-    "api/logo.js": {
-      "maxDuration": 15
     }
   },
   "git": {
     "deploymentEnabled": {
       "data": false
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/api/tile",
+      "destination": "/api/media?k=tile"
+    },
+    {
+      "source": "/api/logo",
+      "destination": "/api/media?k=logo"
+    },
+    {
+      "source": "/api/photos",
+      "destination": "/api/media?k=photos"
+    }
+  ]
 }

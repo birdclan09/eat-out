@@ -716,8 +716,8 @@
  "jambajuice": {
   "name": "Jamba Juice",
   "site": "jamba.com",
-  "t": "2026-11-28T05:27:14.865Z",
-  "n": 39,
+  "t": "2026-11-28T05:27:33.587Z",
+  "n": 50,
   "p": {
    "proteinberryworkoutwheysmoothiesmall": "https://ctfassets.gotofoods.com/zqt8tllj2cy0/7bNoVAApEdQadfbwANAyB0/176eb0cd21e5ca6b00ef15731e4e79f9/OH_Protein_Berry_Workout_Smoothie__Whey__W-_Protein_Callout_746x600.png",
    "pbbananaproteinwheysmoothiesmall": "https://www.jamba.com/_next/image?url=https:%2F%2Fctfassets.gotofoods.com%2Fzqt8tllj2cy0%2F5oebe1UHx281lQjiSErKI%2Fe909249c911e81ec410d63e84bb039f5%2FOH_PB___Banana_Smoothie__Whey__W-_Protein_Callout_746x600.png&w=1920&q=75",
@@ -757,7 +757,18 @@
    "strawberrieswildsmoothiesmall": "https://ctfassets.gotofoods.com/zqt8tllj2cy0/PnkcQcaDhR0PXgW6BJ3Lo/69bfcba9c4480c71b7717e7c04ca808e/JAM-strawberries-wild-thumbnail-544x544.png",
    "acaisuperantioxidantsmoothiesmall": "https://www.jamba.com/_next/image?url=https%3A%2F%2Fctfassets.gotofoods.com%2Fzqt8tllj2cy0%2FwaYVHHz0oKFh2Bt2OBymG%2F412fc5573dfc2949fa7032583ed61f5d%2F746x600_Acai_super-antioxidant_OH.png&w=1920&q=75",
    "peachperfectionsmoothielarge": "https://images.ctfassets.net/zqt8tllj2cy0/3C1bySU9L7QaO2SkjSZQd8/5df58f837b84331c1660e2d73e71be99/746x600_Peach_Perfection_OH.png",
-   "strawberrieswildsmoothiemedium": "https://m.media-amazon.com/images/I/81Gw+wJTWrL.jpg"
+   "strawberrieswildsmoothiemedium": "https://m.media-amazon.com/images/I/81Gw+wJTWrL.jpg",
+   "mangoagogosmoothiemedium": "https://images.squarespace-cdn.com/content/v1/5bff85572971146fb81d6d24/652a287a-0fca-4b27-b273-0bf2299ab4e4/Food+Story+%2852%29.png",
+   "whitegummismoothielarge": "https://makedrinks.org/wp-content/uploads/2023/06/jamba-juice-secret-menu-white-gummi-bear-smoothie.jpg",
+   "caribbeanpassionsmoothiesmall": "https://www.culinaryhill.com/wp-content/uploads/2024/02/Caribbean-Passion-Smoothie-Jamba-Juice-Copycat-Culinary-Hill-Ingredients.jpg",
+   "peachperfectionsmoothiemedium": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/jamba_juice_peach_perfection.jpg",
+   "orangegingercayenneshot": "https://images.ctfassets.net/zqt8tllj2cy0/4RCQSRKALkqZEtqBJhgpVV/176dc579e4ebeb2f2b58b7e918ac04e3/img_glc_shot_pdp_xxxhdpi.png",
+   "mangoagogosmoothielarge": "https://www.instacart.com/image-server/1200x1200/www.instacart.com/assets/domains/product-image/file/large_9d3bad1e-242f-470c-9929-07035af6e25a.jpg",
+   "caribbeanpassionsmoothiemedium": "https://www.culinaryhill.com/wp-content/uploads/2023/07/Caribbean-Passion-Smoothie-Culinary-Hill-LR-06.jpg",
+   "peachperfectionsmoothiesmall": "https://images.ctfassets.net/zqt8tllj2cy0/3C1bySU9L7QaO2SkjSZQd8/5df58f837b84331c1660e2d73e71be99/746x600_Peach_Perfection_OH.png",
+   "lemongingercayenneshot": "https://www.jamba.com/_next/image?url=https%3A%2F%2Fctfassets.gotofoods.com%2Fzqt8tllj2cy0%2F6bRfeSLm9JFkBM160giikz%2Fec5bb237f5dbc3a96cd8269954967ad9%2Frtd_ginger_solo_1500x1540_640dpi_xxxhdpi.png&w=1920&q=75",
+   "mangoagogosmoothiesmall": "https://www.instacart.com/image-server/1200x1200/www.instacart.com/assets/domains/product-image/file/large_9d3bad1e-242f-470c-9929-07035af6e25a.jpg",
+   "multivitaminsdailyvitaminzincboost": "https://www.jamba.com/_next/image?url=https%3A%2F%2Fctfassets.gotofoods.com%2Fzqt8tllj2cy0%2F7fwx5pMVtd7mCDmIFXOirY%2Fcc7f003e26e91fa275ed319dcae8e196%2Fimg_ocb_smoothie_pdp_xxxhdpi.png&w=1920&q=75"
   },
   "th": {
    "proteinberryworkoutwheysmoothiesmall": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0aOpvZQZUVul0gFiVYlvJzq7xBP48uEVpz8OCK6zoNg&s=10",
@@ -798,7 +809,18 @@
    "strawberrieswildsmoothiesmall": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6xK2Jw4_M_nAvvl1vIsaEqne8OCvl-qYW-sgphZm4cg&s",
    "acaisuperantioxidantsmoothiesmall": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5HTutdTU26h0bCRq9EiGPGGqdiWnmD5Ph8szxSHda3g&s=10",
    "peachperfectionsmoothielarge": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRLpIvI8Pm-9g6gQGELcCVmY_s3zx9ZbnjFiA1NFQGFg&s",
-   "strawberrieswildsmoothiemedium": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUXOJ0Sk0D2KKYVmhJC-YjKO7sj-USrSkjp0IsYdASTgIxd3zU&s"
+   "strawberrieswildsmoothiemedium": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUXOJ0Sk0D2KKYVmhJC-YjKO7sj-USrSkjp0IsYdASTgIxd3zU&s",
+   "mangoagogosmoothiemedium": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYpgblNB77Pc0pxUS1m6dLXntMswstmhpTfJCxWac47w&s=10",
+   "whitegummismoothielarge": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSV65PJj7bFLr9ziABWr4gGp3zNEvB3BoxTpGvQNqZsmg&s=10",
+   "caribbeanpassionsmoothiesmall": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1VhNq6w8CyZ5-zbwwXxuNTKKg3QHahNfkxKDgemU4rQ&s=10",
+   "peachperfectionsmoothiemedium": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpzA00gVyJlT1Ccz9Do2gaLlXk3xBHrVHGTGUKhKuR2A&s=10",
+   "orangegingercayenneshot": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXEl89f3sual19cGi-sC-t5sqZ0MfIfqoBRR4ZulHoBg&s",
+   "mangoagogosmoothielarge": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsJ5NoUOA9cVhGDcY_BUAZISqkhZhn_LcQ9tI5YwWCad2hIGtT&s",
+   "caribbeanpassionsmoothiemedium": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRf3EkM6RMZrJgHvN12_ZkWCV0cOQL5u_IENIYrwF3JxYvh0B4&s",
+   "peachperfectionsmoothiesmall": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_b7SKw4yGlURH_otuYykEJqOlMT_6hgBuX4a1YmPmbMEi9jE&s",
+   "lemongingercayenneshot": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTS4T-iWhvEn7oLfllQIi9VWYyBi7WKJS80az2NuZ-aOg&s=10",
+   "mangoagogosmoothiesmall": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsJ5NoUOA9cVhGDcY_BUAZISqkhZhn_LcQ9tI5YwWCad2hIGtT&s",
+   "multivitaminsdailyvitaminzincboost": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQk2MWIuC4aVoxLjU8N1c9aA6eLeklICuZshGr1MkWvjA&s"
   },
   "miss": {},
   "src": "search"

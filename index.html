@@ -356,8 +356,8 @@ const aliasOf=n=>{const k=norm(n);if(!k)return null;let h=null;for(const id in S
 const fixNear=j=>{if(j&&j.items)j.items.forEach(x=>{const a=aliasOf(x.name);if(a)x.name=a});return j};
 async function nearby(la,lo,rad){return fixNear(await nearby0(la,lo,rad))}
 async function nearby0(la,lo,rad){
- try{const r=await fetch(`/api/places?v=2&lat=${la}&lon=${lo}&r=${rad}`);if(r.ok){const j=await r.json();if(j.items)return j}}catch(e){}
- try{const r=await fetch(`/api/nearby?v=2&lat=${la}&lon=${lo}&r=${rad}`);const j=await r.json();if(r.ok&&j.items)return j;throw new Error(j.detail||j.error||r.status)}catch(e){try{return await nearbyOSM(la,lo,rad)}catch(e2){throw new Error(String(e.message||e).slice(0,160))}}}
+ try{const r=await fetch(`/api/places?v=3&lat=${la}&lon=${lo}&r=${rad}`);if(r.ok){const j=await r.json();if(j.items)return j}}catch(e){}
+ try{const r=await fetch(`/api/nearby?v=3&lat=${la}&lon=${lo}&r=${rad}`);const j=await r.json();if(r.ok&&j.items)return j;throw new Error(j.detail||j.error||r.status)}catch(e){try{return await nearbyOSM(la,lo,rad)}catch(e2){throw new Error(String(e.message||e).slice(0,160))}}}
 async function nearbyOSM(la,lo,rad){const dl=rad/111320,dn=rad/(111320*Math.cos(la*Math.PI/180));
  const q=`[out:json][timeout:25];(node["amenity"~"^(restaurant|fast_food)$"]["name"](${la-dl},${lo-dn},${la+dl},${lo+dn});way["amenity"~"^(restaurant|fast_food)$"]["name"](${la-dl},${lo-dn},${la+dl},${lo+dn}););out center 1000;`;
  const one=async u=>{const c=new AbortController(),tm=setTimeout(()=>c.abort(),30000);try{const r=await fetch(u+"?data="+encodeURIComponent(q),{signal:c.signal});if(!r.ok)throw new Error(String(r.status));return await r.json()}finally{clearTimeout(tm)}};
@@ -839,7 +839,7 @@ function render(){
   <div class="supbox" style="margin:0"><b>Account</b><div class="mu" style="margin-top:4px">Your favorites, meal and targets are saved on the server so every device matches. Real sign-in comes later.</div><div id="sy-msg" style="margin-top:10px;font-weight:600">${esc(syLabel())}</div>
   <input class="search" id="sy-key" type="password" autocomplete="off" autocapitalize="off" placeholder="Edit key (once per device)" style="margin-top:10px"><button class="pri" id="sy-go">Connect and sync</button></div><div class="supbox" style="margin:12px 0 0"><b>Preview</b><div class="mu" style="margin:4px 0 0">Plays the menu-search animation with made-up timing. It searches nothing and uses no API.</div><button class="pri" id="demo-go" style="margin-top:10px">Preview search animation</button></div>`}
  if(st.tab==="fav"){h=`<h1>Favorites</h1><div class="sub">Foods, restaurants and meals you've saved</div><div class="seg" id="fseg"><button data-k="foods">Foods</button><button data-k="rest">Restaurants</button><button data-k="meals">Meals</button><button data-k="added">Added</button></div><button class="frow" id="fsort" style="margin:0 0 10px"></button><div id="fl"></div>`}
- if(st.tab==="find"){h=`<h1>Search</h1><div class="sub">Search for a food or a restaurant</div><div class="sr"><input class="search" id="fq" placeholder="Chicken bowl, Five Guys, burrito…" value="${esc(st.iq)}" autocapitalize="off" autocorrect="off" enterkeyhint="search"><button class="sgo" id="fq-go">Search</button></div><div id="rr"></div><div id="pc"></div><div id="fr"></div><div id="wr"></div>`}
+ if(st.tab==="find"){h=`<h1>Search</h1><div class="sub">Find nearby restaurants by name or by food</div><div class="sr"><input class="search" id="fq" placeholder="Smoothie, Five Guys, burrito…" value="${esc(st.iq)}" autocapitalize="off" autocorrect="off" enterkeyhint="search"><button class="sgo" id="fq-go">Search</button></div><div id="rr"></div><div id="pc"></div><div id="fr"></div><div id="wr"></div>`}
  app.innerHTML=h;wire();supWire();favWire();infWire();window.scrollTo(0,0);
 }
 function wire(){
@@ -868,7 +868,7 @@ function wire(){
    let ord=new Map(),lockOrd=false,touching=false,pend=false;const kk=x=>norm(x.name)+"|"+x.la+"|"+x.lo;
    const draw=force=>{if(my!==st.run||!$("#rl"))return;if(touching&&!force){pend=true;return}pend=false;const have=new Set(Object.keys(R).map(k=>norm(R[k].n)));
     E=Object.keys(R).filter(k=>dist(R[k])*1609.34<=st.rad).map(k=>({k,name:R[k].n,mi:dist(R[k]),la:R[k].la,lo:R[k].lo,has:Math.max(1,ITEMS.filter(i=>i.k===k).length),sub:R[k].a,ok:1}));
-    if(st.near&&st.near.items)st.near.items.filter(x=>!have.has(norm(x.name))&&!dupOfBuiltIn(x)).forEach(x=>{const c=hasGet(x.name);E.push({name:x.name,mi:x.mi,la:x.la,lo:x.lo,has:c,sub:[x.addr||x.cuisine,c>0?"":c===0?"no menu found":"tap to look up menu"].filter(Boolean).join(" · "),ok:0})});
+    if(st.near&&st.near.items)st.near.items.filter(x=>!x.cafe&&!have.has(norm(x.name))&&!dupOfBuiltIn(x)).forEach(x=>{const c=hasGet(x.name);E.push({name:x.name,mi:x.mi,la:x.la,lo:x.lo,has:c,sub:[x.addr||x.cuisine,c>0?"":c===0?"no menu found":"tap to look up menu"].filter(Boolean).join(" · "),ok:0})});
     E.sort((a,b)=>isFavR(b.name)-isFavR(a.name)||a.mi-b.mi);if(lockOrd){const big=1e9;E.forEach((x,n)=>{if(!ord.has(kk(x)))ord.set(kk(x),big+n)});E.sort((a,b)=>ord.get(kk(a))-ord.get(kk(b)))}else{ord.clear();E.forEach((x,n)=>ord.set(kk(x),n))}EA=E.slice();if(st.menuOnly)E=E.filter(x=>x.has>0);if(st.favOnly)E=E.filter(x=>isFavR(x.name));
     const status=st.near&&st.near.err?'<div class="empty" style="padding:8px 0">'+esc(st.near.err)+'</div>':'';
     $("#rl").innerHTML=status+'<div class="mrow"><div class="mu">'+(!st.near?"Finding more restaurants…":st.menuOnly?E.length+" With Menus"+(EA.some(x=>x.has==null)?" · checking more…":""):E.length+" Restaurants · Number = Menu Items")+'</div><div style="display:flex;gap:6px;flex:none"><button class="mo'+(st.favOnly?" on":"")+'" id="fo">Favorites Only</button><button class="mo'+(st.menuOnly?" on":"")+'" id="mo">Menus Only</button></div></div>'+(st.menuOnly&&!E.length&&st.near&&!st.near.err?'<div class="empty" style="padding:14px 0">No menus found nearby yet.</div>':'')+E.map((x,n)=>`<div class="row" data-e="${n}"><div class="rw"><div><div class="t"><span class="nm">${isFavR(x.name)?"♥ ":""}${esc(x.name)}${x.has>0?' <span class="bd">'+x.has+'</span>':""}</span><span class="mu">${(Math.round(x.mi*10)/10)} mi</span></div><div class="mu">${esc(x.sub)}</div></div>${x.has===0?"":`<button class="selb${cmpHas(x)?" on":""}" data-s="${n}" aria-label="Add to compare">${cmpHas(x)?"✓":"+"}</button>`}</div></div>`).join("");
@@ -933,15 +933,27 @@ function wire(){
     el.querySelectorAll("[data-r]").forEach(r=>r.onclick=e=>{const x=RL[+r.dataset.r];if(e.target.closest("[data-u]")){toggleFavR(x.name);draw();return}openRest(x)})}};
    document.querySelectorAll("#fseg button").forEach(b=>b.onclick=()=>{st.fseg=b.dataset.k;draw()});draw()}
  if(st.tab==="find"){const hit=(s,q)=>q.split(/\s+/).every(w=>s.includes(w)),hd=t=>`<div class="sub" style="margin:16px 0 4px">${t}</div>`;
-   const rests=q=>{const seen=new Set(),out=[],add=o=>{const id=norm(o.name);if(seen.has(id))return;seen.add(id);out.push(o)};
-    Object.keys(R).forEach(k=>{if(hit((R[k].n+" "+R[k].a).toLowerCase(),q))add({name:R[k].n,k,mi:dist(R[k]),sub:ITEMS.filter(i=>i.k===k).length+" items · hand-checked"})});
-    if(st.near&&st.near.items)st.near.items.forEach(x=>{if(hit(x.name.toLowerCase(),q)&&!dupOfBuiltIn(x)){const c=hasGet(x.name);add({name:x.name,mi:x.mi,sub:c>0?c+" items":c===0?"no menu found":"tap to look up the menu"})}});
-    Object.keys(SUP).forEach(id=>{const m=SUP[id];if(hit(m.name.toLowerCase(),q))add({name:m.name,sub:m.items.length+" items added by you"})});
-    return out.sort((a,b)=>isFavR(b.name)-isFavR(a.name)||(a.mi==null?99:a.mi)-(b.mi==null?99:b.mi)).slice(0,6)};
+   const SYN={smoothie:["smoothie","juice","acai","açaí","jamba"],juice:["juice","smoothie"],acai:["acai","açaí","smoothie"],shake:["shake","milkshake","ice cream","ice_cream","frozen"],burger:["burger","hamburger"],taco:["taco","mexican","tex-mex","tex_mex"],burrito:["burrito","mexican","tex-mex","tex_mex"],mexican:["mexican","taco","burrito","tex-mex","tex_mex"],sushi:["sushi","japanese","poke"],poke:["poke","hawaiian","sushi"],chicken:["chicken","wings","fried_chicken"],wing:["wings","chicken"],sandwich:["sandwich","sub","deli","hoagie"],sub:["sandwich","sub","deli"],coffee:["coffee","coffee shop","coffee_shop","espresso"],breakfast:["breakfast","pancake","waffle","bagel","brunch","donut"],bagel:["bagel"],bbq:["bbq","barbecue"],barbecue:["bbq","barbecue"],steak:["steak","steak_house","steakhouse"],noodle:["noodle","ramen","pho","asian"],ramen:["ramen","noodle","japanese"],pho:["pho","vietnamese"],pasta:["pasta","italian"],italian:["italian","pasta","pizza"],gyro:["gyro","greek","mediterranean","kebab"],mediterranean:["mediterranean","greek","gyro","kebab"],greek:["greek","mediterranean","gyro"],seafood:["seafood","fish"],fish:["fish","seafood"],salad:["salad"],pizza:["pizza"],chinese:["chinese"],thai:["thai"],indian:["indian"],korean:["korean"],japanese:["japanese","sushi","ramen"],vietnamese:["vietnamese","pho"],hawaiian:["hawaiian","poke"],donut:["donut","doughnut"],dessert:["dessert","ice cream","ice_cream","frozen_yogurt","cookie"]};
+   const STOP=/^(and|with|the|a|an|near|me|food|place|places|restaurant|restaurants)$/;
+   const stem=w=>w.replace(/(es|s)$/,"").replace(/ie$/,"ie");
+   const kinds=w=>{const k=SYN[w]||SYN[w.replace(/s$/,"")]||SYN[w.replace(/es$/,"")];return k||[w.replace(/s$/,"")]};
+   const typeHit=(txt,q)=>{const ws=q.split(/\s+/).filter(w=>w&&!STOP.test(w));return ws.length>0&&ws.every(w=>kinds(w).some(k=>txt.includes(k)))};
+   const rests=q=>{const seen=new Map(),out=[],rad=st.rad/1609.34+0.5,add=o=>{const id=norm(o.name);if(seen.has(id)){const p=seen.get(id);if(o.why&&!p.why)p.why=o.why;if(o.mc)p.mc=o.mc;return}seen.set(id,o);out.push(o)};
+    // which restaurants have matching foods in menus loaded so far
+    const MC=new Map();ITEMS.concat(...MENU.values()).forEach(i=>{if(i.r&&hit((i.n+" "+i.c).toLowerCase(),q)){const k=norm(i.r);MC.set(k,(MC.get(k)||0)+1)}});
+    const mcOf=nm=>MC.get(norm(nm))||0;
+    Object.keys(R).forEach(k=>{const r=R[k],nm=(r.n+" "+r.a).toLowerCase(),mi=dist(r),c=mcOf(r.n),byName=hit(nm,q);
+     if(byName||c&&mi<=rad)add({name:r.n,k,mi,nameHit:byName,mc:c,sub:c?c+" matching item"+(c>1?"s":""):ITEMS.filter(i=>i.k===k).length+" items · hand-checked"})});
+    if(st.near&&st.near.items)st.near.items.forEach(x=>{if(dupOfBuiltIn(x))return;const nm=x.name.toLowerCase(),byName=hit(nm,q),c=mcOf(x.name),byType=!byName&&typeHit(nm+" "+(x.cuisine||"").toLowerCase().replace(/_/g," ")+" "+(x.cuisine||"").toLowerCase(),q);
+     if(!byName&&!c&&!byType)return;const h=hasGet(x.name),cu=(x.cuisine||"").split(";")[0].replace(/_/g," ");
+     add({name:x.name,mi:x.mi,nameHit:byName,mc:c,sub:c?c+" matching item"+(c>1?"s":""):[cu&&cu[0].toUpperCase()+cu.slice(1),h>0?h+" items":h===0?"no menu found":"tap for menu"].filter(Boolean).join(" · ")})});
+    Object.keys(SUP).forEach(id=>{const m=SUP[id],c=mcOf(m.name);if(hit(m.name.toLowerCase(),q)||c)add({name:m.name,nameHit:hit(m.name.toLowerCase(),q),mc:c,sub:c?c+" matching item"+(c>1?"s":""):m.items.length+" items added by you"})});
+    return out.sort((a,b)=>isFavR(b.name)-isFavR(a.name)||(b.nameHit?1:0)-(a.nameHit?1:0)||(a.mi==null?99:a.mi)-(b.mi==null?99:b.mi)).slice(0,25)};
    const draw=()=>{const q=st.iq;
     if(q.length<2){$("#rr").innerHTML="";$("#fr").innerHTML=crvH;return}
     const RL=rests(q);
-    $("#rr").innerHTML=(RL.length>1?hd("Restaurants"):"")+(RL.length>1?RL:[]).map((x,n)=>`<div class="row" data-r="${n}"${n===0?' data-top="1"':""}><div class="t"><span class="nm">${isFavR(x.name)?"♥ ":""}${esc(x.name)}</span><span class="mu">${x.mi!=null?(Math.round(x.mi*10)/10)+" mi":""}</span></div><div class="mu">${esc(x.sub)}</div></div>`).join("")+
+    const solo=RL.length===1&&RL[0].nameHit;
+    $("#rr").innerHTML=(solo?"":hd(RL.length?"Restaurants near you · "+RL.length:"Restaurants near you")+(RL.length?"":`<div class="empty" style="padding:8px 0">${st.near?"No nearby restaurant matched.":"Finding nearby restaurants…"}</div>`))+(solo?[]:RL).map((x,n)=>`<div class="row" data-r="${n}"${n===0?' data-top="1"':""}><div class="t"><span class="nm">${isFavR(x.name)?"♥ ":""}${esc(x.name)}</span><span class="mu">${x.mi!=null?(Math.round(x.mi*10)/10)+" mi":""}</span></div><div class="mu">${esc(x.sub)}</div></div>`).join("")+
      "";
     (st.pmx||[]).forEach(m=>{try{m.remove()}catch(e){}});st.pmx=[];
     $("#rr").querySelectorAll("[data-r]").forEach(r=>r.onclick=async()=>{const x=RL[+r.dataset.r],nx=r.nextElementSibling;if(nx&&nx.classList.contains("rx")){nx.remove();r.classList.remove("open");return}
@@ -949,8 +961,9 @@ function wire(){
      const noInfo=m=>{bx.innerHTML='<div class="supbox" style="margin:0"><div class="mu">'+m+'</div><div class="pbt" style="grid-template-columns:1fr"><button class="addb" id="pmenu">Restaurant Menu</button></div></div>';bx.querySelector("#pmenu").onclick=()=>openRest(x)};
      try{const j=await loadPlace(x.name);if(!bx.isConnected)return;if(!j.found)noInfo("No location details found for this one.");else showPlace(j,"",bx,"x")}catch(e){if(bx.isConnected)noInfo("Couldn't look up the location right now.")}});
     const all=ITEMS.concat(...MENU.values()),seenI=new Set(),L=all.filter(i=>{const k=norm(i.r+i.n+i.p+i.cal);if(seenI.has(k)||(!i.s&&HID.has(fkey(i))))return false;seenI.add(k);return hit((i.n+" "+i.r+" "+i.c).toLowerCase(),q)}).sort(byFav((a,b)=>b.ra-a.ra)).slice(0,40);
-    $("#fr").innerHTML=hd("Foods"+(L.length?" · favorites first, then best protein per calorie":""))+(L.length?L.map(i=>itemRow(i,true)).join(""):'<div class="empty" style="padding:8px 0">No food matched in the menus loaded so far.</div>')};
+    $("#fr").innerHTML=L.length?hd("Matching foods on menus you've opened")+L.map(i=>itemRow(i,true)).join(""):"";wrBtn()};
    let tm=null,seq=0;
+   const wrBtn=()=>{const box=$("#wr");if(!box)return;if(st.iq.length<3){box.innerHTML="";return}box.innerHTML='<div class="foot" style="margin-top:18px">Not finding it? <button class="rlink" id="wr-go" style="background:none;border:0;padding:0;font:inherit;color:var(--accent)">Search the nutrition database</button> (not tied to nearby places).</div>';$("#wr-go").onclick=()=>online(st.iq)};
    const n=v=>v==null?"–":Math.round(v*10)/10;
    const online=async(q)=>{const box=$("#wr"),my=++seq;
     if(q.length<3){box.innerHTML="";return}
@@ -981,8 +994,8 @@ function wire(){
     const bx=document.createElement("div");bx.className="rx";bx.innerHTML=ldH(f.r);row.insertAdjacentElement("afterend",bx);setTimeout(()=>bx.scrollIntoView({block:"nearest",behavior:"smooth"}),50);
     const noInfo=m=>{bx.innerHTML='<div class="supbox" style="margin:0"><div class="mu">'+m+'</div></div>'};
     try{const j=await loadPlace(f.r);if(!bx.isConnected)return;if(!j.found)noInfo("No location details found for "+esc(f.r)+".");else {showPlace(j,"",bx,"f");setTimeout(()=>bx.scrollIntoView({block:"nearest",behavior:"smooth"}),80)}}catch(er){if(bx.isConnected)noInfo("Couldn't look up the location for "+esc(f.r)+". "+esc(String(er.message||er).slice(0,120)))}});
-   draw();online(st.iq);placeLook();if(!st.near){nearby(HOME.la,HOME.lo,st.rad).then(j=>{if(!st.near)st.near=j;if(st.tab==="find")draw()}).catch(()=>{})}
-   $("#fq").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();clearTimeout(tm);st.iqRaw=e.target.value.trim();st.iq=st.iqRaw.toLowerCase();draw();online(st.iq);placeLook();e.target.blur()}};$("#fq-go").onclick=()=>{clearTimeout(tm);const v=$("#fq").value;st.iqRaw=v.trim();st.iq=st.iqRaw.toLowerCase();draw();online(st.iq);placeLook();$("#fq").blur()};$("#fq").oninput=e=>{st.iqRaw=e.target.value.trim();st.iq=st.iqRaw.toLowerCase();draw();clearTimeout(tm);tm=setTimeout(()=>{online(st.iq);placeLook()},500)}}
+   draw();placeLook();if(!st.near){nearby(HOME.la,HOME.lo,st.rad).then(j=>{if(!st.near)st.near=j;if(st.tab==="find")draw()}).catch(()=>{})}
+   $("#fq").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();clearTimeout(tm);st.iqRaw=e.target.value.trim();st.iq=st.iqRaw.toLowerCase();draw();placeLook();e.target.blur()}};$("#fq-go").onclick=()=>{clearTimeout(tm);const v=$("#fq").value;st.iqRaw=v.trim();st.iq=st.iqRaw.toLowerCase();draw();placeLook();$("#fq").blur()};$("#fq").oninput=e=>{st.iqRaw=e.target.value.trim();st.iq=st.iqRaw.toLowerCase();draw();clearTimeout(tm);tm=setTimeout(()=>{placeLook()},500)}}
 }
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{st.tab=b.dataset.t;st.view=null;st.web=null;st.cv=false;st.pick=null;st.iq="";st.rq="";st.cat="All";render()});
 mealUI();render();

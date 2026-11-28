@@ -6,7 +6,7 @@ module.exports = async (req, res) => {
   const la = +req.query.lat, lo = +req.query.lon, rad = Math.min(+req.query.r || 8047, 9000);
   if (!Number.isFinite(la) || !Number.isFinite(lo)) return res.status(400).json({ error: "Missing location." });
   const dl = rad / 111320, dn = rad / (111320 * Math.cos(la * Math.PI / 180)), bb = `${la - dl},${lo - dn},${la + dl},${lo + dn}`;
-  const q = `[out:json][timeout:8];(node["amenity"~"^(restaurant|fast_food)$"]["name"](${bb});way["amenity"~"^(restaurant|fast_food)$"]["name"](${bb}););out center 1000;`;
+  const q = `[out:json][timeout:8];(node["amenity"~"^(restaurant|fast_food|cafe)$"]["name"](${bb});way["amenity"~"^(restaurant|fast_food|cafe)$"]["name"](${bb}););out center 1000;`;
   const one = async u => {
     const c = new AbortController(), tm = setTimeout(() => c.abort(), 8500);
     try {
@@ -25,7 +25,7 @@ module.exports = async (req, res) => {
       if (mi * 1609.34 > rad) continue;
       const k = e.tags.name.toLowerCase().replace(/[^a-z0-9]/g, "");
       const addr = gridFix([e.tags["addr:housenumber"], e.tags["addr:street"]].filter(Boolean).join(" "), y, x);
-      if (!seen.has(k) || seen.get(k).mi > mi) seen.set(k, { name: e.tags.name, web: e.tags.website || e.tags["contact:website"] || e.tags["brand:website"] || "", mi, addr, cuisine: e.tags.cuisine || "", la: y, lo: x });
+      if (!seen.has(k) || seen.get(k).mi > mi) seen.set(k, { name: e.tags.name, web: e.tags.website || e.tags["contact:website"] || e.tags["brand:website"] || "", mi, addr, cuisine: e.tags.cuisine || "", cafe: e.tags.amenity === "cafe", la: y, lo: x });
     }
     res.status(200).json({ items: [...seen.values()].sort((a, b) => a.mi - b.mi), source: "overpass" });
   } catch (e) {

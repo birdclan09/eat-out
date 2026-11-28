@@ -26,6 +26,15 @@
     },
     "api/login.js": {
       "maxDuration": 10
+    },
+    "api/photos.js": {
+      "maxDuration": 60
+    },
+    "api/tile.js": {
+      "maxDuration": 10
+    },
+    "api/logo.js": {
+      "maxDuration": 15
     }
   },
   "git": {

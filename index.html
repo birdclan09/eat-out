@@ -128,7 +128,7 @@ body.brand .hrow{background:linear-gradient(135deg,color-mix(in srgb,var(--brand
 body.brand .hrow h1{color:#fff;font-size:26px}body.brand .hrow .chv{color:#ffffffb0}body.brand .hrow .av{box-shadow:none;border:2px solid #ffffffb0}
 body.brand .tc{background:linear-gradient(160deg,color-mix(in srgb,var(--brand) 45%,#121212),#1b1b19)}body.brand .tc .lb{color:#fff;opacity:.85}body.brand .tc .v{color:#fff}
 #items .row,#citems .row,#fr .row{margin-top:16px;border:1px solid #ffffff14}#items .row.open{border-color:#ffffff30;box-shadow:0 6px 20px #0006}@media(prefers-color-scheme:light){#items .row,#citems .row,#fr .row{border-color:#0000001a}#items .row.open{border-color:#00000030;box-shadow:0 6px 20px #0002}}.ppc .addm{margin-top:9px;display:block;flex:none;font-size:22px;font-weight:500}.mt4 span{white-space:nowrap}.hrow:has(#inf-t.open){border-radius:22px 22px 0 0;margin-bottom:0;box-shadow:none;background:linear-gradient(180deg,color-mix(in srgb,var(--brand,#2f5f9e) 60%,#0c0c0c) 0%,color-mix(in srgb,var(--brand,#2f5f9e) 25%,#141414) 100%)}
-#inf-b:not([hidden]){display:block;background:linear-gradient(180deg,color-mix(in srgb,var(--brand,#2f5f9e) 25%,#141414) 0%,#181818 100%);border-radius:0 0 22px 22px;padding:4px 14px 16px;margin:0 0 16px;box-shadow:0 10px 26px color-mix(in srgb,var(--brand,#2f5f9e) 22%,transparent);color:#fff}
+#inf-b:not([hidden]){display:block;background:linear-gradient(180deg,color-mix(in srgb,var(--brand,#2f5f9e) 25%,#141414) 0%,#181818 100%);border-radius:0 0 22px 22px;padding:4px 14px 16px;margin:0 0 16px;box-shadow:0 10px 24px #0005;color:#fff;overflow:hidden}
 #inf-b .sub{font-size:13px;color:#ffffffb0;margin:0 0 4px;padding:10px 12px;background:#ffffff0f;border-radius:12px}#inf-b>.mu{font-size:12.5px;color:#ffffff90;margin:6px 2px 0!important}
 #inf-b #inf-pc{margin-top:14px}
 .pl-top{display:flex;gap:12px;align-items:center}.pl-mi{flex:none;width:58px;height:58px;border-radius:16px;background:color-mix(in srgb,var(--brand,#2f5f9e) 70%,#000);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.pl-mi b{font-size:20px;color:#fff}.pl-mi span{font-size:11px;color:#ffffffb0;margin-top:3px}
@@ -139,7 +139,7 @@ body.brand .tc{background:linear-gradient(160deg,color-mix(in srgb,var(--brand) 
 .pl-hr{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:11px 12px;border-radius:14px;background:#ffffff0d;font-size:14px;color:#ffffffd0}.pl-hr>svg{flex:none;width:18px;height:18px;margin-top:1px;opacity:.8}.pl-hr a{color:#fff}.pl-oh{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;margin-bottom:4px}.pl-oh.g{background:#1f6f4a;color:#cfffe3}.pl-oh.y{background:#8a5a00;color:#ffefc2}.pl-oh.r{background:#8a2a2a;color:#ffd9d9}
 .pl-oth{font-size:13px;color:#ffffffa0;margin:14px 2px 6px}#inf-b .orow{border-color:#ffffff30;color:#fff;background:#ffffff08}#inf-b .orow .om{color:#ffffffb0}
 .pl-ft{font-size:11.5px;color:#ffffff70;margin:12px 2px 0}
-</style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+body.brand .hrow{box-shadow:0 6px 18px #0004}.pl-hr>div{flex:1;min-width:0}.pl-ht .hw{display:flex;justify-content:space-between;gap:10px;padding:5px 8px;margin:0 -8px;border-radius:8px}.pl-ht .hw span{color:#ffffffa0}.pl-ht .hw b{font-weight:600;color:#fff;text-align:right}.pl-ht .hw.td{background:#ffffff14}.pl-ht .hw.td span,.pl-ht .hw.td b{color:#fff;font-weight:800}</style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head><body><div id="app"></div>
 <nav class="tabs" id="tabs">
 <button data-t="rest"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Restaurants</button>
@@ -852,13 +852,31 @@ document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g
  new MutationObserver(()=>deco()).observe(document.body,{childList:true,subtree:true});})();
 const hdP=t=>`<div class="sub" style="margin:16px 0 4px">${t}</div>`,hitP=(s,q)=>q.split(/\s+/).every(w=>s.includes(w));
    const csA=a=>String(a).replace(/,\s*United States( of America)?$/i,"").replace(/\s+\d{5}(-\d{4})?$/,"").trim(),hvMi=(a,b,c,d)=>{const t=Math.PI/180;return Math.sqrt(((d-b)*t*Math.cos(a*t))**2+((c-a)*t)**2)*3958.8},dirUrl=p=>"https://maps.apple.com/?daddr="+p.la+","+p.lo+"&q="+encodeURIComponent(p.name);
+/* Opening hours → a tidy week (Mon first). Reads OpenStreetMap style ("Mo-Th,Su 06:00-22:00; Fr,Sa 06:00-24:00") and Google style ("Monday: 6:00 AM – 12:00 AM"). */
+const hrsWeek=str=>{str=String(str||"").trim();if(!str)return null;const W=[0,1,2,3,4,5,6].map(()=>null),DA=["mo","tu","we","th","fr","sa","su"];
+ const tm=t=>{const m=String(t).trim().toLowerCase().match(/^(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)?$/);if(!m)return null;let h=+m[1],n=+(m[2]||0);if(m[3]){const pm=m[3][0]==="p";if(h===12)h=0;if(pm)h+=12}return h*60+n};
+ const rg=v=>{v=v.trim();if(/closed/i.test(v))return[];if(/24 ?hours|00:00\s*[-–]\s*24:00/i.test(v))return[[0,1440]];const out=[];for(const part of v.split(/,\s*/)){const m=part.split(/\s*[-–—]\s*/);if(m.length!==2)return null;let a=tm(m[0]),b=tm(m[1]);if(a==null||b==null)return null;if(b<=a)b+=1440;out.push([a,b])}return out};
+ if(/^24\/7$/.test(str))return W.map(()=>[[0,1440]]);
+ const segs=str.split(/\s*[;\n]\s*/).filter(Boolean);let ok=0;
+ for(const g of segs){let m=g.match(/^(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\s*:\s*(.+)$/i);
+  if(m){const r=rg(m[2]);if(!r)return null;W[DA.indexOf(m[1].slice(0,2).toLowerCase())]=r;ok++;continue}
+  m=g.match(/^((?:mo|tu|we|th|fr|sa|su|ph)[a-z,\- ]*?)\s+(\d.*|off|closed)$/i);if(!m)return null;
+  const r=/^(off|closed)$/i.test(m[2])?[]:rg(m[2]);if(!r)return null;
+  for(const d of m[1].toLowerCase().split(/\s*,\s*/)){if(d==="ph")continue;const q=d.split("-");const a=DA.indexOf(q[0]),b=DA.indexOf(q[1]||q[0]);if(a<0||b<0)return null;for(let i=a;;i=(i+1)%7){W[i]=r;if(i===b)break}}ok++}
+ return ok?W:null};
+const hrsFmt=([a,b])=>{if(a===0&&b===1440)return"Open 24 hours";const f=x=>{x%=1440;const h=Math.floor(x/60),m=x%60,ap=h<12?"AM":"PM",h12=h%12||12;return h12+(m?":"+String(m).padStart(2,"0"):"")+" "+ap};return f(a)+" – "+f(b)};
+const hrsNow=(W,now=new Date())=>{const d=(now.getDay()+6)%7,t=now.getHours()*60+now.getMinutes();const chk=(day,off)=>{for(const [a,b] of W[day]||[]){if(t+off>=a&&t+off<b)return b-(t+off)}return null};
+ let left=chk(d,0);if(left==null)left=chk((d+6)%7,1440);if(left!=null)return left<=60?{cls:"y",t:"Closes in "+left+" min"}:{cls:"g",t:"Open now"};return{cls:"r",t:"Closed now"}};
+const hrsH=str=>{const W=hrsWeek(str);if(!W||W.every(x=>x==null))return null;const N=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],td=(new Date().getDay()+6)%7,txt=d=>W[d]==null?"—":W[d].length?W[d].map(hrsFmt).join(", "):"Closed";
+ const G=[];for(let d=0;d<7;d++){const t=txt(d),l=G[G.length-1];if(l&&l.t===t)l.e=d;else G.push({s:d,e:d,t})}
+ return{st:hrsNow(W),rows:G.filter(g=>g.t!=="—").map(g=>`<div class="hw${td>=g.s&&td<=g.e?" td":""}"><span>${N[g.s]}${g.e>g.s?"–"+N[g.e]:""}</span><b>${esc(g.t)}</b></div>`).join("")}};
 /* Restaurant details card body (inside the colored header card). */
-const plH=(j,p,hrs,who)=>{const oh=p.hours&&typeof ohState==="function"?ohState(p.hours):null,mi=Math.round(p.mi*10)/10,ad=p.addr?csA(p.addr):"Address not listed",[l1,...rest]=ad.split(/,\s*/);
+const plH=(j,p,hrs,who)=>{const HW=hrsH(p.hours),oh=HW?HW.st:p.hours&&typeof ohState==="function"?ohState(p.hours):null,mi=Math.round(p.mi*10)/10,ad=p.addr?csA(p.addr):"Address not listed",[l1,...rest]=ad.split(/,\s*/);
  const I={nav:'<path d="M3 11l18-8-8 18-2-8z"/>',ph:'<path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',clk:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'},ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
  return `<div class="pl"><div class="pl-top"><div class="pl-mi"><b>${mi}</b><span>mi</span></div><div class="pl-ad"><div class="pl-l1">${esc(l1)}</div><div class="pl-l2">${esc(rest.join(", ")||"Nearest location")}</div></div></div>`+
  `<div class="pl-acts"><button class="pl-go" id="pdir">${ic("nav")}Directions</button>${p.phone?`<a class="pl-ic" href="tel:${esc(p.phone.replace(/[^+0-9]/g,""))}" aria-label="Call">${ic("ph")}</a>`:""}${p.website&&/^https?:\/\//i.test(p.website)?`<a class="pl-ic" href="${esc(p.website)}" target="_blank" rel="noopener" aria-label="Website">${ic("web")}</a>`:""}</div>`+
  `<div class="pl-map"><div class="pm"></div></div>`+
- `<div class="pl-hr">${ic("clk")}<div>${oh?`<span class="pl-oh ${oh.cls}">${esc(oh.t)}</span>`:""}<div class="pl-ht">${j.loading&&!hrs?"Loading hours…":hrs||(j.fallback?"Couldn't load hours right now":"Hours not listed")}${hrs||j.loading?"":` · <a href="https://www.google.com/search?q=${encodeURIComponent(p.name+" "+(p.addr||"")+" hours")}" target="_blank" rel="noopener">Look up ›</a>`}</div></div></div>`+
+ `<div class="pl-hr">${ic("clk")}<div>${oh?`<span class="pl-oh ${oh.cls}">${esc(oh.t)}</span>`:""}<div class="pl-ht">${HW?HW.rows:j.loading&&!hrs?"Loading hours…":hrs||(j.fallback?"Couldn't load hours right now":"Hours not listed")}${hrs||j.loading?"":` · <a href="https://www.google.com/search?q=${encodeURIComponent(p.name+" "+(p.addr||"")+" hours")}" target="_blank" rel="noopener">Look up ›</a>`}</div></div></div>`+
  (j.count>1?`<div class="pl-oth">${j.count-1} other location${j.count>2?"s":""} nearby</div>`+j.others.map((o,x)=>o.la!=null?`<button class="orow" data-o="${x}"><span>${esc(csA(o.addr||o.name))}</span><span class="om">${Math.round(o.mi*10)/10} mi ›</span></button>`:"").join(""):"")+
  `<div class="pl-ft">Location details from OpenStreetMap, Google and the restaurant's site; they can be out of date.</div></div>`};
 const showPlace=(j,q,box0,tag)=>{const box=box0||$("#pc");if(!box)return;const p=j.place,who=(HOME.label||"you").replace(/^from /,"");

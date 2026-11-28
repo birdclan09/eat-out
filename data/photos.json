@@ -1039,5 +1039,23 @@
    "garlicparmesanboneoutwing": "2026-11-28T05:46:28.608Z"
   },
   "src": "search"
+ },
+ "miricoburrito": {
+  "name": "Mi Rico Burrito",
+  "site": "",
+  "t": "2026-11-28T05:48:35.021Z",
+  "n": 3,
+  "p": {
+   "chickenfajitaburrito": "https://playswellwithbutter.com/wp-content/uploads/2022/02/Chicken-Fajita-Burritos-ALDI-Burrito-Night-30.jpg",
+   "porkburrito": "https://theadventurebite.com/wp-content/uploads/9301030540_63fbb4eb58_z.jpg",
+   "veganchileverdeburrito": "https://ricobrand.com/wp-content/uploads/2025/10/Vegan-Chile-Verde-Burrito.webp"
+  },
+  "th": {
+   "chickenfajitaburrito": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgI9EFi20UiftD0D6w8Jp8CnlKU9iQfwf7D-gP0S280Q&s=10",
+   "porkburrito": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRX0GUnc5SipR0dd5Mel-eQ-HYEwJnSiscMxba_4dXVIw&s=10",
+   "veganchileverdeburrito": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7hMbM9pAMWbjGkG7HgPwe5yQzXrQKRR9dX0TFtz3hYg&s=10"
+  },
+  "miss": {},
+  "src": "search"
  }
 }

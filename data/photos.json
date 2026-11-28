@@ -2,8 +2,8 @@
  "kfc": {
   "name": "KFC",
   "site": "kfc.com",
-  "t": "2026-11-28T05:11:14.175Z",
-  "n": 39,
+  "t": "2026-11-28T05:11:21.548Z",
+  "n": 48,
   "p": {
    "kentuckygrilledchickenbreast": "https://m.ftscrt.com/food/52fcc07b-b2e8-47e4-ac62-82eb85339cbd_lg_sq.jpg",
    "originalrecipechickenwholewing": "https://dinnerthendessert.com/wp-content/uploads/2016/08/KFC-Original-Recipe-Chicken-enhanced-688x516-1.jpg",
@@ -43,7 +43,16 @@
    "mashedpotatoeswithgravy": "https://topsecretrecipes.com/images/product/kfc-mashed-potatoes-and-gravy-copycat-recipe-01.jpg",
    "sweetkernelcorn": "https://copykat.com/wp-content/uploads/2026/03/Serving-Buttered-Corn.jpg",
    "potatowedges": "https://dinnerthendessert.com/wp-content/uploads/2017/09/KFC-Potato-Wedges-enhanced-688x516-1.jpg",
-   "biscuit": "https://dashofsanity.com/wp-content/uploads/2017/08/KFC-BISCUITS-FRONT.jpg"
+   "biscuit": "https://dashofsanity.com/wp-content/uploads/2017/08/KFC-BISCUITS-FRONT.jpg",
+   "honeysaucepacket": "https://m.ftscrt.com/food/526a1fb9-880a-40c1-82c1-24a3b9ce1aba_lg_sq.jpg",
+   "starry16floz": "https://tb-static.uber.com/prod/image-proc/processed_images/1c2018ab8d2078840172ddf5fa0b3b93/c67fc65e9b4e16a553eb7574fba090f1.jpeg",
+   "bbqdippingsaucecup": "https://qgywjkeaglyvcereydzj.supabase.co/storage/v1/object/public/menu_item_images/static/kentucky-fried-chicken/1417cc5d-37a7-4134-baf9-2a39187e01b0/0ab77f215d04936be61580d0a485fa2684c1fa2bdfc1e3ae5be9f55c10c51f38/640-e811f80b2e8af60c1b556cffa336b7337ef17cf4f9388bdcb27561ef2cfd6526.webp?v=2026-02-24T16%3A18%3A52.760788%2B00%3A00",
+   "chocolatechunkcookie": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhnUUN8USad5oq84cVgfJr678lXPkvsGqd3TL7U9GgBTeuuQZmBE6vHF33MBaa78YYHU9vA1C4lMVHJULIVrZ6A14Qrd44Sx4AJJqOXmZNCRsaaeoopi9xVftCMneHhSdKTnaWQ9th27vby/s1600/kfc-chocolate-chip-cookie-01.JPG",
+   "starry20floz": "https://i5.walmartimages.com/asr/d50cfe83-3827-4554-b7cc-65a0301867cd.87b94c6db2179e498b777fd906d81ca8.jpeg",
+   "coleslaw": "https://bellyfull.net/wp-content/uploads/2021/04/Coleslaw-KFC-blog-4.jpg",
+   "grapejellypacket": "http://roundeyesupply.com/cdn/shop/files/120034462.jpg?v=1683609686",
+   "honeymustarddippingsaucecup": "https://i0.wp.com/www.theimpulsivebuy.com/wordpress/wp-content/uploads/2020/10/KFC-Sauce-on-Fries.jpeg?resize=600%2C600&ssl=1",
+   "ranchdippingsaucecup": "https://qgywjkeaglyvcereydzj.supabase.co/storage/v1/object/public/menu_item_images/static/kentucky-fried-chicken/e6179fd6-c20c-4794-8949-853187c744c2/358f34c82b3e1b728ba9f99003a00ac4903ae52a3a9bcf833eac4d78b155765f/640-e4c247f2c30231a896e8622d060d62561cfb25bfd29690a09fd010ef2dcbd427.webp?v=2026-02-24T16%3A21%3A26.717013%2B00%3A00"
   },
   "th": {
    "kentuckygrilledchickenbreast": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDks3FJ4Ix7TqEyt5fVTRXJGmoszLML2EQJAXwWIfQJw&s=10",
@@ -84,10 +93,20 @@
    "mashedpotatoeswithgravy": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXs_3H-2TIAUudwxOd17uHW2wF3YNUTEauIh__fFVBUA&s=10",
    "sweetkernelcorn": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRb0Bt3PbK-L2BOHLmEex-2eNlSWw37sc38hrw7LcQu7A&s=10",
    "potatowedges": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRyyTUFoJ7ODLMaAaA1f8hjCU0mq92HuMH4C1WSwC2-Aw&s=10",
-   "biscuit": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrHtomTGQoZqQkZ6-oAAh_Lzl4u-hKSS_e3_zgGZxZEw&s=10"
+   "biscuit": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrHtomTGQoZqQkZ6-oAAh_Lzl4u-hKSS_e3_zgGZxZEw&s=10",
+   "honeysaucepacket": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT__plK704m-N3JGZ0C372_W_7dwSpDHE1P-h3hThnwSg&s=10",
+   "starry16floz": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXjtt6DBfpcLwmljMYBCeVN4n5eICl479BvE7sVumOmQ&s",
+   "bbqdippingsaucecup": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQl7aMb0_pGdWtH6rCBFSmaSpPH69QNz0DnLPWYLDk6eA&s",
+   "chocolatechunkcookie": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSI5kpXwf4CQ28tr_7CiJqLDLs9gBxv9jL8loCaKZyTaA&s=10",
+   "starry20floz": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxcPcfocCmDa20WH2mRx3EgYkwuJtuuFhHCJ8crunM5Q&s=10",
+   "coleslaw": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSgEbWDKMBDxzi3n-bm_lTCUNLoWcrUWkcbG08XEiUeA&s=10",
+   "grapejellypacket": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwo9o4YmdMbESRyLmypn9iXvkJvgxqPg2E-EJYFVfnmg&s=10",
+   "honeymustarddippingsaucecup": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3PtgDrdNkrRz1vVo2H7UwB8NIAaoVCMr91RYGRAQpNw&s=10",
+   "ranchdippingsaucecup": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0KpplrQrQmggdePK2LgON2i4zEjVxZjkV47crg8rB0Q&s"
   },
   "miss": {
-   "kfcgizzards": "2026-11-28T05:11:08.359Z"
+   "kfcgizzards": "2026-11-28T05:11:08.359Z",
+   "kfcsaucedippingsaucecup": "2026-11-28T05:11:19.239Z"
   },
   "src": "search"
  }

@@ -127,6 +127,24 @@ module.exports = async (req, res) => {
     }
     return null;
   };
+  // Google Maps hours through serper.dev (SERPER_KEY, the same key the photo search uses). /maps returns openingHours as {Monday:"6 AM–12 AM", ...}.
+  const hoursSerper = async p => {
+    const sk = process.env.SERPER_KEY;
+    if (!sk) return null;
+    const r = await timed("https://google.serper.dev/maps", { method: "POST", headers: { "X-API-KEY": sk, "Content-Type": "application/json" }, body: JSON.stringify({ q: p.name + (p.addr ? " " + p.addr : ""), ll: `@${p.la},${p.lo},16z`, gl: "us", hl: "en" }) }, 7000);
+    const j = await r.json().catch(() => null);
+    if (!r.ok || !j) return null;
+    const words = sq(name).split(/\s+/).filter(Boolean);
+    for (const g of j.places || []) {
+      if (g.latitude == null || g.longitude == null) continue;
+      const d = Math.sqrt(((g.longitude - p.lo) * t * Math.cos(p.la * t)) ** 2 + ((g.latitude - p.la) * t) ** 2) * 3958.8;
+      if (!(d < 0.25) || !words.every(w => sq(g.title).includes(w))) continue;
+      const oh = g.openingHours;
+      const hrs = oh && typeof oh === "object" && !Array.isArray(oh) ? Object.entries(oh).filter(([k]) => /^(mon|tues|wednes|thurs|fri|satur|sun)day$/i.test(k)).map(([k, v]) => k + ": " + String(v).replace(/[\u202f\u2009]/g, " ")).join("; ") : "";
+      return { hours: hrs, phone: g.phoneNumber || "", website: g.website || "" };
+    }
+    return null;
+  };
   const hoursSite = async p => {
     if (!/^https?:\/\//i.test(p.website || "")) return null;
     const r = await timed(p.website, { headers: { "User-Agent": "Mozilla/5.0 (compatible; eat-out-app/1.0)", Accept: "text/html" }, redirect: "follow" }, 5000);
@@ -142,8 +160,8 @@ module.exports = async (req, res) => {
   };
   const fillHours = async p => {
     if (!p || p.hours) return;
-    for (const f of [hoursGoogle, hoursSite, hoursOsm]) {
-      try { const h = await f(p); if (h && h.hours) { p.hours = h.hours; p.phone = p.phone || h.phone || ""; p.website = p.website || h.website || ""; p.hoursFrom = f === hoursGoogle ? "google" : f === hoursSite ? "website" : "osm"; return; } } catch (e) { /* try the next source */ }
+    for (const f of [hoursGoogle, hoursSerper, hoursSite, hoursOsm]) {
+      try { const h = await f(p); if (h && h.hours) { p.hours = h.hours; p.phone = p.phone || h.phone || ""; p.website = p.website || h.website || ""; p.hoursFrom = f === hoursGoogle || f === hoursSerper ? "google" : f === hoursSite ? "website" : "osm"; return; } } catch (e) { /* try the next source */ }
     }
   };
 

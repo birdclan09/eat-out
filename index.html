@@ -2,18 +2,18 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Eat Out – High-Protein Finder</title>
-<link rel="apple-touch-icon" href="/icon.png?v=3">
+<link rel="apple-touch-icon" href="/icon.png?v=4">
 <link rel="manifest" href="/manifest.json">
-<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-1179x2556.png?v=3">
-<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-1290x2796.png?v=3">
-<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-1170x2532.png?v=3">
-<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-1284x2778.png?v=3">
-<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-1206x2622.png?v=3">
-<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-1320x2868.png?v=3">
-<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-1125x2436.png?v=3">
-<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-1242x2688.png?v=3">
-<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/splash/splash-828x1792.png?v=3">
-<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/splash/splash-750x1334.png?v=3">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-1179x2556.png?v=4">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-1290x2796.png?v=4">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-1170x2532.png?v=4">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-1284x2778.png?v=4">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-1206x2622.png?v=4">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-1320x2868.png?v=4">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-1125x2436.png?v=4">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-1242x2688.png?v=4">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/splash/splash-828x1792.png?v=4">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/splash/splash-750x1334.png?v=4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -411,8 +411,8 @@ const aliasOf=n=>{const k=norm(n);if(!k)return null;let h=null;for(const id in S
 const fixNear=j=>{if(j&&j.items)j.items.forEach(x=>{const a=aliasOf(x.name);if(a)x.name=a});return j};
 async function nearby(la,lo,rad){return fixNear(await nearby0(la,lo,rad))}
 async function nearby0(la,lo,rad){
- try{const r=await fetch(`/api/places?v=3&lat=${la}&lon=${lo}&r=${rad}`);if(r.ok){const j=await r.json();if(j.items)return j}}catch(e){}
- try{const r=await fetch(`/api/nearby?v=3&lat=${la}&lon=${lo}&r=${rad}`);const j=await r.json();if(r.ok&&j.items)return j;throw new Error(j.detail||j.error||r.status)}catch(e){try{return await nearbyOSM(la,lo,rad)}catch(e2){throw new Error(String(e.message||e).slice(0,160))}}}
+ try{const r=await fetch(`/api/places?v=4&lat=${la}&lon=${lo}&r=${rad}`);if(r.ok){const j=await r.json();if(j.items)return j}}catch(e){}
+ try{const r=await fetch(`/api/nearby?v=4&lat=${la}&lon=${lo}&r=${rad}`);const j=await r.json();if(r.ok&&j.items)return j;throw new Error(j.detail||j.error||r.status)}catch(e){try{return await nearbyOSM(la,lo,rad)}catch(e2){throw new Error(String(e.message||e).slice(0,160))}}}
 async function nearbyOSM(la,lo,rad){const dl=rad/111320,dn=rad/(111320*Math.cos(la*Math.PI/180));
  const q=`[out:json][timeout:25];(node["amenity"~"^(restaurant|fast_food)$"]["name"](${la-dl},${lo-dn},${la+dl},${lo+dn});way["amenity"~"^(restaurant|fast_food)$"]["name"](${la-dl},${lo-dn},${la+dl},${lo+dn}););out center 1000;`;
  const one=async u=>{const c=new AbortController(),tm=setTimeout(()=>c.abort(),30000);try{const r=await fetch(u+"?data="+encodeURIComponent(q),{signal:c.signal});if(!r.ok)throw new Error(String(r.status));return await r.json()}finally{clearTimeout(tm)}};

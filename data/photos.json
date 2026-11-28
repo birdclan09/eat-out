@@ -1173,8 +1173,8 @@
  "blackbeardiner": {
   "name": "Black Bear Diner",
   "site": "",
-  "t": "2026-11-28T06:21:43.717Z",
-  "n": 19,
+  "t": "2026-11-28T06:36:16.735Z",
+  "n": 22,
   "p": {
    "cornedbeefhash": "https://live.staticflickr.com/8747/28731517083_79c7ca1204_b.jpg",
    "toppersmarinatedchickenbreast": "https://storage.googleapis.com/images-prs-prd-c7e7986.prs.prd.v8.commerce.mi9cloud.com/product-images/zoom/00208108000001_1",
@@ -1194,7 +1194,10 @@
    "classiceggsbenedict": "https://upload.wikimedia.org/wikipedia/commons/8/82/Black_Bear_Diner_Classic_Bear%27s_Benedict_%2840793056544%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
    "seasonalvegetableszucchinisquashredbellpepper": "https://img.sndimg.com/food/image/upload/f_auto,c_thumb,q_55,w_744,ar_5:4/v1/img/recipes/53/81/4/pic6GkKQk.jpg",
    "2sweetcreampancakes": "https://donuts2crumpets.com/wp-content/uploads/2024/04/pancake-stack-with-syrup.jpg",
-   "soupofthedayclassiccreamofpotatowithbaconcup": "https://houseofyumm.com/wp-content/uploads/2021/08/Potato-Soup-7.jpg"
+   "soupofthedayclassiccreamofpotatowithbaconcup": "https://houseofyumm.com/wp-content/uploads/2021/08/Potato-Soup-7.jpg",
+   "sweetpotatofries6oz": "https://www.lemon8-app.com/seo/image?item_id=7648020560751886861&index=0&sign=eea1374cbe2a38063f18af3663fb49a8",
+   "stripcuthashbrowns": "https://tb-static.uber.com/prod/image-proc/processed_images/3728a07ba237b87fd727c44fe4f77567/5143f1e218c67c20fe5a4cd33d90b07b.jpeg",
+   "countryredpotatoes": "https://tb-static.uber.com/prod/image-proc/processed_images/d0358fce442ceb38862f80c2e3275308/0fb376d1da56c05644450062d25c5c84.jpeg"
   },
   "th": {
    "cornedbeefhash": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRC6vqgTDfOklhdI-42nuSMIiWn9_6Ru8rMR3oNNIEryw&s=10",
@@ -1215,7 +1218,10 @@
    "classiceggsbenedict": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXqphCr2XUn8Uu_n-9CHY5OxvaweIzpoaruAVZEAf4_w&s=10",
    "seasonalvegetableszucchinisquashredbellpepper": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgGoA2vvLdBGF6I5nP9oVhjBqE3a_KU5jjvR14Ctvdow&s=10",
    "2sweetcreampancakes": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrTQoyTCsDhc_ArJJj36XfNfsHiUZMnydx7lZi2-OL9Q&s=10",
-   "soupofthedayclassiccreamofpotatowithbaconcup": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzkzstjpyN_xTJ4eOA4x6qVrPui73LYVH5wj_qfVvD3A&s=10"
+   "soupofthedayclassiccreamofpotatowithbaconcup": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzkzstjpyN_xTJ4eOA4x6qVrPui73LYVH5wj_qfVvD3A&s=10",
+   "sweetpotatofries6oz": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUnzfmUAPuqPNmgAsAqw_GjRmAtRhZ48L9DDo3gI2e6w&s=10",
+   "stripcuthashbrowns": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrD7nkLon_VphMSd9R8w_FR2R4uI9FNNhMLMKI_tLZAA&s=10",
+   "countryredpotatoes": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmnex9Ox8RCJsNaZT1DYsacGiOEg3cAHH5XhQe8WUHNA&s=10"
   },
   "miss": {
    "newyorksteak": "2026-11-28T06:21:34.983Z",
@@ -1238,7 +1244,14 @@
    "blackberrycobbler": "2026-11-28T06:21:42.807Z",
    "mashedpotatoesandgravy": "2026-11-28T06:21:42.865Z",
    "scoopofchocolateicecream": "2026-11-28T06:21:42.882Z",
-   "toastwithbuttersourdoughbread": "2026-11-28T06:21:43.188Z"
+   "toastwithbuttersourdoughbread": "2026-11-28T06:21:43.188Z",
+   "freshfruit": "2026-11-28T06:36:14.740Z",
+   "sidefrenchfries": "2026-11-28T06:36:14.910Z",
+   "soupofthedayclassicbrocollicheesecup": "2026-11-28T06:36:14.914Z",
+   "cornbreadmuffins": "2026-11-28T06:36:15.041Z",
+   "toastwithbutterwhitebread": "2026-11-28T06:36:15.048Z",
+   "homemadecoleslaw": "2026-11-28T06:36:15.269Z",
+   "strawberriesandwhippedcream": "2026-11-28T06:36:16.625Z"
   },
   "src": "search"
  },

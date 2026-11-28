@@ -1061,8 +1061,8 @@
  "chickfila": {
   "name": "Chick-fil-A",
   "site": "chick-fil-a.com",
-  "t": "2026-11-28T06:13:26.747Z",
-  "n": 40,
+  "t": "2026-11-28T06:13:31.351Z",
+  "n": 50,
   "p": {
    "5ctgrillednuggets": "https://www.chick-fil-a.com/wp-content/uploads/sites/2/2026/06/Grilled-Nuggets-Kids-Meal.png?w=1024",
    "8ctchickfilanuggets": "https://www.cfacdn.com/img/order/menu/Online/Entrees/nuggets_8ct_PDP.png",
@@ -1103,7 +1103,17 @@
    "wafflepotatochips": "https://www.chick-fil-a.com/wp-content/uploads/sites/2/2025/08/OriginalChips_Desktop.png",
    "chickfilawafflepotatofriesmedium": "https://www.cfacdn.com/img/order/menu/Online/Sides%26treats/Medium_Lowered_1217shoot_1080x1080.png",
    "hashbrownssmall": "https://www.cfacdn.com/img/order/COM/Menu_Refresh/Breakfast/Breakfast%20PDP/_0000s_0009_%5BFeed%5D_0000s_0028_Breakfast_Hashbrowns_2.png",
-   "hashbrown": "https://www.cfacdn.com/img/order/COM/Menu_Refresh/Breakfast/Breakfast%20PDP/_0000s_0009_%5BFeed%5D_0000s_0028_Breakfast_Hashbrowns_2.png"
+   "hashbrown": "https://www.cfacdn.com/img/order/COM/Menu_Refresh/Breakfast/Breakfast%20PDP/_0000s_0009_%5BFeed%5D_0000s_0028_Breakfast_Hashbrowns_2.png",
+   "honeyroastedbbqsauce": "https://www.cfacdn.com/img/order/menu/Online/Modifiers/Condiments_full-res_Honey-Roasted-BBQ_PDP.png",
+   "chickfilasauce": "https://www.cfacdn.com/img/order/menu/Online/Modifiers/Sauces/sauces_1ozPDP/Sauce_CFA-Sauce_PDP.png",
+   "honeymustardsauce": "https://www.cfacdn.com/img/order/menu/Online/Modifiers/Sauces/sauces_1ozPDP/Sauce_Honey-Mustard_PDP.png",
+   "sauce": "https://www.cfacdn.com/img/order/menu/Online/Modifiers/Sauces/sauces_1ozPDP/Sauce_CFA-Sauce_PDP.png",
+   "zestybuffalosauce": "https://www.cfacdn.com/img/order/menu/Online/Modifiers/Sauces/sauces_1ozPDP/PDP_1oz-Sauce_Buffalo.png",
+   "polynesiansauce": "https://www.cfacdn.com/img/order/menu/Online/Modifiers/Sauces/sauces_1ozPDP/Sauce_Polynesian_PDP.png",
+   "chickfiladietlemonademedium": "https://www.cfacdn.com/img/order/menu/Online/Drinks/lemonade_pdp.png",
+   "avocadolimeranchdressing": "https://www.cfacdn.com/img/order/menu/Online/Modifiers/Dressing/2ozPDP/2oz-Dressing_full-res_Avocado-Lime-Ranch_PDP.png",
+   "chickfilalemonademedium": "https://www.cfacdn.com/img/order/menu/Online/Drinks/lemonade_pdp.png",
+   "barbequesauce": "https://www.cfacdn.com/img/order/menu/Online/Modifiers/Sauces/sauces_1ozPDP/Sauce_Barbeque_PDP.png"
   },
   "th": {
    "5ctgrillednuggets": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvFqyIFPHVGBw2MlPFXEn10Z-TT811h22klJSnKVSgwA&s=10",
@@ -1145,7 +1155,17 @@
    "wafflepotatochips": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyNcxxy5RzI5GFTdqKcs7C9ZcvSmN5ajnYdscskLuljA&s=10",
    "chickfilawafflepotatofriesmedium": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrQdjNzB0rgqdDWQ4bhK44a6DO-3u6YzBw9dwIUvga0g&s=10",
    "hashbrownssmall": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiO9Di0GtHXlKcIct4TL7UfXYVkgMten5QLkiX9Uh4WQ&s=10",
-   "hashbrown": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiO9Di0GtHXlKcIct4TL7UfXYVkgMten5QLkiX9Uh4WQ&s=10"
+   "hashbrown": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiO9Di0GtHXlKcIct4TL7UfXYVkgMten5QLkiX9Uh4WQ&s=10",
+   "honeyroastedbbqsauce": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaFT8AXgiCDCxjiceh86PhNitLhbZGnWOh9gMEsd8QJw&s=10",
+   "chickfilasauce": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgYhmufxcvSh9YJxhmvk9PcD7vZsT371anxeF8dwlAJA&s=10",
+   "honeymustardsauce": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEw0NNaxO39GS0k7MP7yPp0QhJheCHFpYKQJA66pAM9w&s=10",
+   "sauce": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgYhmufxcvSh9YJxhmvk9PcD7vZsT371anxeF8dwlAJA&s=10",
+   "zestybuffalosauce": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjIoATgvsaoEyHHrWy6diyTl43LzrVmdjZ-af7lOnzzA&s=10",
+   "polynesiansauce": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpObIFHEwkcvxHlQv1vE29WkiV69o37UQ7w8ZWfQULDg&s=10",
+   "chickfiladietlemonademedium": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWKHEs2nmqR2jHfw21QzfUQcble-HO1mFSHCUg077hcQ&s=10",
+   "avocadolimeranchdressing": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXzt-EYvFDlAhA7Zjujm10C59pYocmwl1Z6tCoz5kY3g&s=10",
+   "chickfilalemonademedium": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWKHEs2nmqR2jHfw21QzfUQcble-HO1mFSHCUg077hcQ&s=10",
+   "barbequesauce": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHGX4rgd59dSsCH_YXxOivrreJqb_xMYukzgga3NhmIg&s=10"
   },
   "miss": {},
   "src": "search"

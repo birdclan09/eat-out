@@ -7,7 +7,7 @@ const { readMenus, writeMenus } = require("./_gh");
 const FILE = "data/photos.json";
 const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
 const bad = h => /^(localhost|0\.0\.0\.0|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|\[?::1)/i.test(h) || !h.includes(".");
-const SIZE = /^(small|medium|large|regular|kids?|mini|single|double|triple|half|full|whole|\d+|pc|pcs|piece|pieces|oz|in|inch|cup|bowl|plate|order|side|combo|meal|the|and|with|w|a|of|or|on|in|to)$/;
+const SIZE = /^(small|medium|large|regular|kids?|mini|half|full|whole|\d+|pc|pcs|piece|pieces|oz|in|inch|cup|bowl|plate|order|side|combo|meal|the|and|with|w|a|of|or|on|in|to)$/;
 const toks = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/®|™|©/g, "").split(/[^a-z0-9]+/).filter(t => t && !SIZE.test(t)).map(t => t.replace(/(ies)$/, "y").replace(/([^s])s$/, "$1"));
 const IMG = /\.(jpe?g|png|webp|avif)(\?|$)/i;
 const unesc = s => s.replace(/\\u002[fF]/g, "/").replace(/\\\//g, "/").replace(/&amp;/g, "&");
@@ -62,10 +62,33 @@ function menuLinks(page, host) {
 }
 
 function score(item, label) {
-  const a = toks(item), b = new Set(toks(label));
+  const a = [...new Set(toks(item))], b = new Set(toks(label));
   if (!a.length || !b.size) return 0;
   const hit = a.filter(t => b.has(t)).length;
-  return hit / a.length - Math.max(0, b.size - hit) * 0.04;
+  if (!hit) return 0;
+  // Every word of the caption is in the item name ("Cheeseburger" for "Cheeseburger, Protein Style"): good match, better the more it covers.
+  return hit === b.size ? 0.6 + 0.4 * hit / a.length : hit / a.length - (b.size - hit) * 0.1;
+}
+
+
+// Crawl: start pages, then menu links found on them, then one more level from menu pages. At most 14 pages / ~45 s.
+async function crawl(starts, t0) {
+  let host = ""; try { host = new URL(starts[0]).hostname.replace(/^www\./, "").split(".").slice(-2).join("."); } catch (e) {}
+  const seen = new Set(), pages = [], queue = starts.map(u => ({ u, d: 0 }));
+  for (const s of starts.slice()) { try { const o = new URL(s).origin; queue.push({ u: o + "/menu", d: 1 }, { u: o + "/our-menu", d: 1 }, { u: o + "/food", d: 1 }); } catch (e) {} }
+  let cands = [];
+  while (queue.length && pages.length < 14 && Date.now() - t0 < 45000) {
+    const batch = queue.splice(0, 4).filter(q => !seen.has(q.u)); batch.forEach(q => seen.add(q.u));
+    const got = await Promise.all(batch.map(q => get(q.u).then(p => p && { p, d: q.d })));
+    for (const g of got.filter(Boolean)) {
+      if (seen.has("done:" + g.p.url)) continue; seen.add("done:" + g.p.url); pages.push(g.p.url);
+      cands = cands.concat(extract(g.p));
+      if (g.d < 2) menuLinks(g.p, host).slice(0, 20).forEach(u => { if (!seen.has(u)) queue.push({ u, d: g.d + 1 }); });
+    }
+  }
+  const byU = new Set(), byL = new Set();
+  cands = cands.filter(c => { const k = norm(c.label); if (byU.has(c.url) || byL.has(k)) return false; byU.add(c.url); byL.add(k); return true; });
+  return { cands, pages, host };
 }
 
 async function aiMatch(names, cands) {
@@ -98,8 +121,15 @@ async function findSite(name, near) {
 
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
-  if (!process.env.GITHUB_TOKEN) return req.method === "GET" ? res.status(200).json({ photos: {} }) : res.status(501).json({ error: "GITHUB_TOKEN is not set on the server." });
+  if (!process.env.GITHUB_TOKEN && !(req.query || {}).site) return req.method === "GET" ? res.status(200).json({ photos: {} }) : res.status(501).json({ error: "GITHUB_TOKEN is not set on the server." });
   try {
+    if (req.method === "GET" && (req.query || {}).site) {
+      const site = String(req.query.site).toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/^www\./, "");
+      if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(site)) return res.status(400).json({ error: "Bad site." });
+      const { cands, pages } = await crawl(["https://www." + site, "https://" + site], Date.now());
+      res.setHeader("Cache-Control", cands.length ? "public, s-maxage=2592000, stale-while-revalidate=604800" : "public, s-maxage=86400");
+      return res.status(200).json({ site, pages: pages.length, cands: cands.slice(0, 800).map(c => [c.label, c.url]) });
+    }
     if (req.method === "GET") { const { menus } = await readMenus(FILE); return res.status(200).json({ photos: menus }); }
     if (req.method !== "POST") return res.status(405).json({ error: "Use GET or POST." });
     if (!require("./_auth").ok(req)) return res.status(401).json({ error: "Wrong or missing edit key." });
@@ -113,27 +143,11 @@ module.exports = async (req, res) => {
     if (web) starts.push(/^https?:\/\//.test(web) ? web : "https://" + web);
     else starts = await findSite(name, String(b.near || "").slice(0, 60));
     if (!starts.length) return res.status(200).json({ rec: null, note: "Couldn't find the restaurant's website." });
-    let host = ""; try { host = new URL(starts[0]).hostname.replace(/^www\./, "").split(".").slice(-2).join("."); } catch (e) {}
-    // Crawl: start pages, then menu links found on them, then one more level from menu pages. At most 14 pages / ~45 s.
-    const seen = new Set(), pages = [], queue = starts.map(u => ({ u, d: 0 }));
-    for (const s of starts.slice()) { try { const o = new URL(s).origin; queue.push({ u: o + "/menu", d: 1 }, { u: o + "/our-menu", d: 1 }, { u: o + "/food", d: 1 }); } catch (e) {} }
-    let cands = [];
-    while (queue.length && pages.length < 14 && Date.now() - t0 < 45000) {
-      const batch = queue.splice(0, 4).filter(q => !seen.has(q.u)); batch.forEach(q => seen.add(q.u));
-      const got = await Promise.all(batch.map(q => get(q.u).then(p => p && { p, d: q.d })));
-      for (const g of got.filter(Boolean)) {
-        if (seen.has("done:" + g.p.url)) continue; seen.add("done:" + g.p.url); pages.push(g.p.url);
-        cands = cands.concat(extract(g.p));
-        if (g.d < 2) menuLinks(g.p, host).slice(0, 20).forEach(u => { if (!seen.has(u)) queue.push({ u, d: g.d + 1 }); });
-      }
-    }
-    // De-duplicate pictures (keep the first label per URL and the first URL per label).
-    const byU = new Set(), byL = new Set();
-    cands = cands.filter(c => { const k = norm(c.label); if (byU.has(c.url) || byL.has(k)) return false; byU.add(c.url); byL.add(k); return true; });
+    let { cands, pages, host } = await crawl(starts, t0);
     const p = {}, left = [];
     for (const it of items) {
       let best = null, bs = 0; for (const c of cands) { const s = score(it, c.label); if (s > bs) { bs = s; best = c; } }
-      if (best && bs >= 0.75) p[norm(it)] = best.url; else left.push(it);
+      if (best && bs >= 0.62) p[norm(it)] = best.url; else left.push(it);
     }
     if (left.length && cands.length && Date.now() - t0 < 50000) {
       const ai = await aiMatch(left.slice(0, 150), cands).catch(() => ({}));

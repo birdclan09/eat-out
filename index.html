@@ -813,7 +813,7 @@ const showPlace=(j,q,box0,tag)=>{const box=box0||$("#pc");if(!box)return;const p
 const loadPlace=async nm=>{const key=norm(nm)+"|"+HOME.la.toFixed(2)+","+HOME.lo.toFixed(2);let j=PLC.get(key);if(j)return j;if(PLP.has(key))return PLP.get(key);
  const pr=(async()=>{
   try{const ac=new AbortController(),tt=setTimeout(()=>ac.abort(),20000);let r;try{r=await fetch(`/api/place?v=3&name=${encodeURIComponent(nm)}&lat=${HOME.la}&lon=${HOME.lo}`,{signal:ac.signal})}catch(e){throw new Error(e.name==="AbortError"?"It took too long to respond.":e.message)}finally{clearTimeout(tt)}j=await r.json();if(!r.ok)throw new Error((j.error||"Lookup failed")+(j.detail?" ("+j.detail+")":""));j._t=Date.now();PLC.set(key,j);plcSave();return j}
-   catch(e){const sn=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g,""),want=sn(nm),m=((st.near&&st.near.items)||[]).filter(x=>hitP(sn(x.name),want)).sort((a,b)=>a.mi-b.mi)[0];
+   catch(e){const sn=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g,""),want=sn(nm),m=((st.near&&st.near.items)||[]).concat((st.snear&&st.snear.items)||[]).filter(x=>hitP(sn(x.name),want)).sort((a,b)=>a.mi-b.mi)[0];
     if(m)return{found:true,fallback:1,count:1,others:[],place:{name:m.name,addr:m.addr||"",mi:m.mi,la:m.la,lo:m.lo,hours:"",phone:"",website:"",cuisine:m.cuisine||""}};throw e}})();
  PLP.set(key,pr);try{return await pr}finally{PLP.delete(key)}};
 function infWire(){const t=$("#inf-t");if(!t)return;t.onclick=async()=>{const b=$("#inf-b"),open=b.hidden;b.hidden=!open;t.classList.toggle("open",open);if(!open||b.dataset.l)return;b.dataset.l=1;
@@ -944,13 +944,13 @@ function wire(){
     const MC=new Map();ITEMS.concat(...MENU.values()).forEach(i=>{if(i.r&&hit((i.n+" "+i.c).toLowerCase(),q)){const k=norm(i.r);MC.set(k,(MC.get(k)||0)+1)}});
     const mcOf=nm=>MC.get(norm(nm))||0;
     Object.keys(R).forEach(k=>{const r=R[k],nm=(r.n+" "+r.a).toLowerCase(),mi=dist(r),c=mcOf(r.n),byName=hit(nm,q),byType=!byName&&mi<=rad&&typeHit(r.n.toLowerCase(),q);
-     if(byName||byType||c&&mi<=rad)add({name:r.n,k,mi,nameHit:byName,mc:c,sub:c?c+" matching item"+(c>1?"s":""):ITEMS.filter(i=>i.k===k).length+" items · hand-checked"})});
+     if(byName||byType||c&&mi<=rad)add({name:r.n,k,mi,la:r.la,lo:r.lo,addr:r.a||"",nameHit:byName,mc:c,sub:c?c+" matching item"+(c>1?"s":""):ITEMS.filter(i=>i.k===k).length+" items · hand-checked"})});
     const nb=NB();if(nb&&nb.items)nb.items.forEach(x=>{if(dupOfBuiltIn(x))return;const nm=x.name.toLowerCase(),byName=hit(nm,q),c=mcOf(x.name),byType=!byName&&typeHit(nm+" "+(x.cuisine||"").toLowerCase().replace(/_/g," ")+" "+(x.cuisine||"").toLowerCase(),q);
      if(!byName&&!c&&!byType)return;const h=hasGet(x.name),cu=(x.cuisine||"").split(";")[0].replace(/_/g," ");
-     add({name:x.name,mi:x.mi,nameHit:byName,mc:c,sub:c?c+" matching item"+(c>1?"s":""):[cu&&cu[0].toUpperCase()+cu.slice(1),h>0?h+" items":h===0?"no menu found":"tap for menu"].filter(Boolean).join(" · ")})});
+     add({name:x.name,mi:x.mi,la:x.la,lo:x.lo,addr:x.addr||"",cuisine:x.cuisine||"",nameHit:byName,mc:c,sub:c?c+" matching item"+(c>1?"s":""):[cu&&cu[0].toUpperCase()+cu.slice(1),h>0?h+" items":h===0?"no menu found":"tap for menu"].filter(Boolean).join(" · ")})});
     Object.keys(SUP).forEach(id=>{const m=SUP[id],c=mcOf(m.name),ln=m.name.toLowerCase();if(hit(ln,q)||c||typeHit(ln,q))add({name:m.name,nameHit:hit(m.name.toLowerCase(),q),mc:c,sub:c?c+" matching item"+(c>1?"s":""):m.items.length+" items added by you"})});
     const rn=new Map();ITEMS.concat(...MENU.values()).forEach(i=>{if(i.r&&!rn.has(norm(i.r)))rn.set(norm(i.r),i.r)});
-    MC.forEach((c,k)=>{if(seen.has(k))return;const nm=rn.get(k);if(!nm)return;const x=nb&&nb.items&&nb.items.find(o=>norm(o.name)===k);add({name:nm,mi:x?x.mi:null,mc:c,sub:c+" matching item"+(c>1?"s":"")})});
+    MC.forEach((c,k)=>{if(seen.has(k))return;const nm=rn.get(k);if(!nm)return;const x=nb&&nb.items&&nb.items.find(o=>norm(o.name)===k);add({name:nm,mi:x?x.mi:null,la:x&&x.la,lo:x&&x.lo,addr:x&&x.addr||"",mc:c,sub:c+" matching item"+(c>1?"s":"")})});
     return out.sort((a,b)=>isFavR(b.name)-isFavR(a.name)||(b.nameHit?1:0)-(a.nameHit?1:0)||(a.mi==null?99:a.mi)-(b.mi==null?99:b.mi)).slice(0,25)};
    const draw=()=>{const q=st.iq;
     if(q.length<2){$("#rr").innerHTML="";$("#fr").innerHTML=crvH;return}
@@ -962,7 +962,11 @@ function wire(){
     $("#rr").querySelectorAll("[data-r]").forEach(r=>r.onclick=async()=>{const x=RL[+r.dataset.r],nx=r.nextElementSibling;if(nx&&nx.classList.contains("rx")){nx.remove();r.classList.remove("open");return}
      r.classList.add("open");const bx=document.createElement("div");bx.className="rx";bx.innerHTML=ldH(x.name);r.insertAdjacentElement("afterend",bx);
      const noInfo=m=>{bx.innerHTML='<div class="supbox" style="margin:0"><div class="mu">'+m+'</div><div class="pbt" style="grid-template-columns:1fr"><button class="addb" id="pmenu">Restaurant Menu</button></div></div>';bx.querySelector("#pmenu").onclick=()=>openRest(x)};
-     try{const j=await loadPlace(x.name);if(!bx.isConnected)return;if(!j.found)noInfo("No location details found for this one.");else showPlace(j,"",bx,"x")}catch(e){if(bx.isConnected)noInfo("Couldn't look up the location right now.")}});
+     const known=x.la!=null&&x.lo!=null?{found:true,fallback:1,count:1,others:[],place:{name:x.name,addr:x.addr||"",mi:x.mi,la:x.la,lo:x.lo,hours:"",phone:"",website:"",cuisine:x.cuisine||""}}:null;
+     if(known)showPlace(known,"",bx,"x");
+     try{const j=await loadPlace(x.name);if(!bx.isConnected)return;
+      const near=j.found&&(!known||meters(j.place,known.place)<800);
+      if(near)showPlace(j,"",bx,"x");else if(!known)noInfo(j.found?"No location details found for this one.":"No location details found for this one.")}catch(e){if(bx.isConnected&&!known)noInfo("Couldn't look up the location right now.")}});
     const all=ITEMS.concat(...MENU.values()),seenI=new Set(),L=all.filter(i=>{const k=norm(i.r+i.n+i.p+i.cal);if(seenI.has(k)||(!i.s&&HID.has(fkey(i))))return false;seenI.add(k);return hit((i.n+" "+i.r+" "+i.c).toLowerCase(),q)}).sort(byFav((a,b)=>b.ra-a.ra)).slice(0,40);
     $("#fr").innerHTML=L.length?hd("Matching foods on menus you've opened")+L.map(i=>itemRow(i,true)).join(""):"";wrBtn()};
    let tm=null,seq=0;

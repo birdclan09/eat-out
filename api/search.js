@@ -71,7 +71,7 @@ module.exports = async (req, res) => {
     const out = useFs ? await fatsecret(q, raw) : await calorie(q, raw);
     if (out.raw) return res.status(200).json({ provider: useFs ? "fatsecret" : "calorie", ...out.raw });
     if (out.fail) return res.status(502).json(out.fail);
-    return res.status(200).json(out);
+    return res.status(200).json({ provider: useFs ? "fatsecret" : "calorie", ...out });
   } catch (e) {
     return res.status(502).json({ error: String(e.message || e).slice(0, 120), detail: e.detail || String(e.cause && e.cause.code || "").slice(0, 80) });
   }

@@ -1,14 +1,27 @@
-// Setup check: shows which server settings exist. Reports true/false only, never the values.
-module.exports = (req, res) => {
-  res.setHeader("Cache-Control", "no-store");
-  const has = n => !!process.env[n];
-  res.status(200).json({
-    menu_saving: { GITHUB_TOKEN: has("GITHUB_TOKEN") },
-    menu_import: { ANTHROPIC_API_KEY: has("ANTHROPIC_API_KEY") },
-    models_in_use: { import: process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5", check: process.env.VERIFY_MODEL || process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5" },
-    edit_lock: { EDIT_KEY: has("EDIT_KEY") },
-    nearby_and_town_search: { GEOAPIFY_KEY: has("GEOAPIFY_KEY") },
-    place_hours: { GOOGLE_PLACES_KEY: has("GOOGLE_PLACES_KEY"), SERPER_KEY: has("SERPER_KEY") },
-    online_lookup: { FATSECRET_CLIENT_ID: has("FATSECRET_CLIENT_ID"), FATSECRET_CLIENT_SECRET: has("FATSECRET_CLIENT_SECRET") },
-  });
+// Is this place still open? Asks Google Places (Text Search Pro: name, location, business status) once per place,
+// and the answer is cached at the edge for 30 days so each place costs about one call a month.
+// Answers: "open", "closed" (Google marks it permanently closed), "missing" (Google has nothing by that name there),
+// or "unknown" (no key, or Google failed; never used to hide anything).
+const STOP = /^(the|and|of|de|la|el|los|las|restaurant|restaurants|grill|cafe|co|llc|inc|bar|food|foods|kitchen)$/;
+const words = n => String(n || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/['’`]s\b/g, "").replace(/['’`]/g, "").split(/[^a-z0-9]+/).filter(w => w.length > 2 && !STOP.test(w));
+const stem = w => w.length > 3 ? w.replace(/(es|s)$/, "") : w;
+const sameName = (a, b) => { const A = words(a).map(stem), B = new Set(words(b).map(stem)); return A.some(w => B.has(w)); };
+const meters = (la1, lo1, la2, lo2) => { const t = Math.PI / 180, x = (lo2 - lo1) * t * Math.cos((la1 + la2) / 2 * t), y = (la2 - la1) * t; return Math.sqrt(x * x + y * y) * 6371000; };
+
+module.exports = async (req, res) => {
+  const n = String(req.query.n || "").trim().slice(0, 120), la = +req.query.la, lo = +req.query.lo, gk = process.env.GOOGLE_PLACES_KEY;
+  const send = (status, extra, long) => { res.setHeader("Cache-Control", long ? "public, max-age=86400, s-maxage=2592000" : "no-store"); res.status(200).json({ status, ...extra }); };
+  if (!n || !Number.isFinite(la) || !Number.isFinite(lo)) return res.status(400).json({ error: "Missing name or location." });
+  if (!gk) return send("unknown", { why: "no key" });
+  try {
+    const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 6000);
+    const r = await fetch("https://places.googleapis.com/v1/places:searchText", { signal: ac.signal, method: "POST", headers: { "Content-Type": "application/json", "X-Goog-Api-Key": gk, "X-Goog-FieldMask": "places.displayName,places.location,places.businessStatus" }, body: JSON.stringify({ textQuery: n, locationBias: { circle: { center: { latitude: la, longitude: lo }, radius: 300 } }, maxResultCount: 5 }) });
+    clearTimeout(tm);
+    if (!r.ok) return send("unknown", { why: "google " + r.status });
+    const j = await r.json();
+    const near = (j.places || []).map(p => ({ name: p.displayName && p.displayName.text || "", bs: p.businessStatus || "", m: p.location ? meters(la, lo, p.location.latitude, p.location.longitude) : 1e9 })).filter(p => p.m <= 250 && sameName(n, p.name)).sort((a, b) => a.m - b.m);
+    if (!near.length) return send("missing", { seen: (j.places || []).map(p => p.displayName && p.displayName.text).slice(0, 5) }, true);
+    const p = near[0];
+    send(p.bs === "CLOSED_PERMANENTLY" ? "closed" : "open", { google: p.name, businessStatus: p.bs, m: Math.round(p.m) }, true);
+  } catch (e) { send("unknown", { why: String(e.message || e).slice(0, 80) }); }
 };

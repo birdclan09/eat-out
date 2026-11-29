@@ -221,17 +221,21 @@ html.th-l #inf-b .mattr,html.th-l .pl-map .mattr{color:#4a4a46!important;backgro
 .fpw .fh{background:#fff;color:#e5484d;box-shadow:0 1px 4px #0000002e}
 .fpw .fh.on{background:#fff;color:#e5484d}
 
-/* Restaurant header: brand-color banner across the top with a faint white copy of the logo, logo tile overlapping its edge (style C). */
-html.th-l body.brand .hrow{position:relative;overflow:hidden;align-items:flex-end;background:linear-gradient(180deg,var(--brand) 0,var(--brand) 92px,#fff 92px)!important;border:0!important;border-radius:26px!important;padding:56px 16px 14px!important;box-shadow:0 4px 16px #0000001f!important}
-html.th-l body.brand .hrow .hwm{position:absolute;left:0;right:0;top:0;height:92px;overflow:hidden;pointer-events:none}
-html.th-l body.brand .hrow .hwm img{position:absolute;right:-24px;top:-46px;width:190px;height:190px;object-fit:contain;filter:brightness(0) invert(1);opacity:.24;transform:rotate(-10deg)}
-html.th-l body.brand .hrow h1{position:relative;z-index:1;align-items:flex-end!important;color:#1a1a18!important}
-html.th-l body.brand .hrow h1 .nm{padding-bottom:6px}
+/* Restaurant header: brand-color banner with a curved bottom (like the app's red headers), a faint copy of the logo in it, logo tile overlapping its edge (style C). */
+html.th-l body.brand .hrow{position:relative;overflow:hidden;align-items:flex-end;background:#fff!important;border:0!important;border-radius:26px!important;padding:56px 16px 14px!important;box-shadow:0 4px 16px #0000001f!important}
+html.th-l body.brand .hrow .hwm{position:absolute;left:0;right:0;top:0;height:92px;overflow:hidden;pointer-events:none;background:var(--brand);border-radius:0 0 34px 34px}
+html.th-l body.brand .hrow .hwm img{position:absolute;right:-18px;top:-38px;width:200px;height:170px;object-fit:contain;mix-blend-mode:multiply;opacity:.38;transform:rotate(-8deg)}
+html.th-l body.brand .hrow h1{position:relative;z-index:1;align-items:flex-end!important;color:#1a1a18!important;overflow:visible!important}
+html.th-l body.brand .hrow h1 .nm{padding-bottom:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html.th-l body.brand .hrow .chv{color:#1a1a18!important;padding-bottom:10px}
 html.th-l body.brand .hrow .av{border:3px solid #fff!important;box-shadow:0 3px 10px #00000030!important}
-html.th-l body.brand .hrow .av.lg img{width:88%!important;height:88%!important}
 html.th-l body.brand .hrow .heart{position:absolute;top:12px;right:14px;z-index:2;color:#fff!important;background:transparent!important;box-shadow:none!important}
 .hwm{display:none}html.th-l body.brand .hrow .hwm{display:block}
+/* Logos fill their tile: square logos edge to edge, other shapes as large as fits. */
+.av.lg img{width:86%!important;height:86%!important;object-fit:contain}
+.av.lg.sq{border:0!important}
+.av.lg.sq img{width:100%!important;height:100%!important;object-fit:contain;border-radius:0!important}
+html.th-l body.brand .hrow .av.lg.sq{border:3px solid #fff!important}
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head><body><div id="app"></div>
 <nav class="tabs" id="tabs">
@@ -715,7 +719,7 @@ const AVC=["#2a6fd6","#c4483a","#3a6fb0","#b07a1f","#7a4fa3","#2a8a8a","#b04a7a"
   const T=[pick("Most protein",()=>true,(a,b)=>b.p-a.p||a.cal-b.cal),pick("Leanest protein",()=>true,(a,b)=>b.p/b.cal-a.p/a.cal),pick("Light bite (≤400 cal)",i=>i.cal<=400&&i.p>=15,(a,b)=>b.p-a.p)].filter(Boolean);
   return T.length<2?"":`<div class="tp"><h4>Best picks · tap to jump to it</h4><div class="tps">${T.map(t=>`<div class="tc" data-jump="${esc(t.i.n)}"><div class="lb">${t.lab}</div><div class="n">${esc(t.i.n)}</div><div class="tv"><div class="v">${t.i.p} g<small style="display:block;margin-top:3px">protein</small></div></div><div class="tm"><span>${t.i.cal} cal</span><span>${t.i.cb==null?"–":t.i.cb} g carbs</span><span>${t.i.f==null?"–":t.i.f} g fat</span></div></div>`).join("")}</div></div>`};
 function lgNext(i){const p=i.parentNode;if(!p)return;if(!/[?&]n=/.test(i.getAttribute("src"))){i.src=logoByName(p.dataset.fb);return}p.outerHTML=avL(p.dataset.fb)}
-function lgChk(i){if(i.naturalWidth<=16)lgNext(i)}
+function lgChk(i){if(i.naturalWidth<=16)return lgNext(i);const r=i.naturalWidth/i.naturalHeight,p=i.parentNode;if(p&&r>.82&&r<1.22)p.classList.add("sq")}
 const PLC=new Map(),PLP=new Map();try{const o=JSON.parse(localStorage.getItem("eo_plc4")||"{}");Object.keys(o).forEach(k=>{if(o[k]&&Date.now()-o[k]._t<864e5)PLC.set(k,o[k])})}catch(e){}
 const plcSave=()=>{try{const o={};[...PLC.entries()].slice(-30).forEach(([k,j])=>{if(j&&j.found&&!j.fallback&&j._t)o[k]=j});localStorage.setItem("eo_plc4",JSON.stringify(o))}catch(e){}};
 function itemRow(i,showR,mf){const mt=mf?mf(i):[i.p+" g","protein"];const fk=fkey(i);FREG[fk]=i;const sid=i._sid||(i._sid=++SIDN);SIDREG[sid]=i;return `<button class="row${st.sel?(st.sel.has(sid)?" selm picked":" selm"):""}" data-sid="${sid}" onclick="this.classList.toggle('open')"><div class="rw"><span class="fh${isFavF(fk)?" on":""}" data-fav="${fk}" role="button" aria-label="Save to favorites">${isFavF(fk)?"♥":"♡"}</span><div style="flex:1;min-width:0"><div class="t"><span class="nm">${esc(i.n)}</span></div>${showR?`<div class="mu">${esc(i.r)} · <span class="rlink" data-rest="${esc(i.r)}" role="link">View menu ›</span></div>`:""}

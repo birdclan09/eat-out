@@ -2644,8 +2644,8 @@
  "papajohns": {
   "name": "Papa John's",
   "site": "papajohns.com",
-  "t": "2026-11-29T19:08:42.511Z",
-  "n": 40,
+  "t": "2026-11-29T19:08:47.931Z",
+  "n": 49,
   "p": {
    "bbqchickenbaconpizzathincrust": "https://heymikiheymiki.wordpress.com/wp-content/uploads/2011/03/bbq-pizza-1.jpg",
    "buffalowings8wings": "https://www.papajohns.com/_next/image?url=https%3A%2F%2Fwww.papajohns.com%2Fstatic-assets%2Fa%2Fimages%2Fweb%2Fproduct%2Fwings%2FTraditional-Wings-97185.jpg&w=384&q=75",
@@ -2686,7 +2686,16 @@
    "sausagepizzathincrust": "https://www.papajohns.com/_next/image?url=https%3A%2F%2Fwww.papajohns.com%2Fstatic-assets%2Fa%2Fimages%2Fweb%2Fproduct%2Fpizzas%2Fp10-2026-works-menu.jpg&w=1080&q=75",
    "breadsticks12inch": "https://www.papajohns.com/sides/img/l-sides2.jpg",
    "sausagepizzaoriginalcrustextralarge": "https://www.papajohns.com/_next/image?url=https%3A%2F%2Fwww.papajohns.com%2Fstatic-assets%2Fa%2Fimages%2Fweb%2Fproduct%2Fpizzas%2Fp10-2026-works-menu.jpg&w=1080&q=75",
-   "cheesesticks10inch": "https://www.papajohns.com/cheddar-crust-pizza/img/chedder_crust3.jpg"
+   "cheesesticks10inch": "https://www.papajohns.com/cheddar-crust-pizza/img/chedder_crust3.jpg",
+   "cinnamonpullaparts": "https://www.papajohns.com/_next/image?url=https%3A%2F%2Fwww.papajohns.com%2Fstatic-assets%2Fa%2Fimages%2Fweb%2Fproduct%2Fdesserts%2FCinnamon_Pull_Aparts-104172.jpg&w=1080&q=75",
+   "doublechocolatechipbrownie": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhnBBiZHW-wh1dTDT0SWcfqFLgZowfwDBodLj0ll4qBasihLxjLwBxj5sNM1Ih8y_UPW8-3F8wuxkiIIVGLive8U0zk0XNX-ePIK1GVCQ47t3WJ-5iVIQnuLRTlvTVNkZ1ysZlNayMdcDUG/s1600/papa-johns-double-chocolate-chip-brownie-01.JPG",
+   "ranchsauce": "https://www.papajohns.com/assets/img/doritos/cool-ranch-papadia-dipping-sauce.jpg",
+   "specialgarlicsauce": "https://www.papajohns.com/garlicsauce/img/hero-bg-r3.jpg?imbypass=true",
+   "awcreamsoda20oz": "https://cdn.shopify.com/s/files/1/0588/2701/4293/files/DW12333-24-20250709210415.png?v=1773001713",
+   "chocolatechipcookie": "https://assets3.thrillist.com/v1/image/1016339/1200x600/scale;;webp=auto;jpeg_quality=85.jpg",
+   "garlicparmesanbreadsticks14inch": "https://www.papajohns.com/_next/image?url=https%3A%2F%2Fwww.papajohns.com%2Fstatic-assets%2Fa%2Fimages%2Fweb%2Fproduct%2Fsides%2FBreadsticks-83417.jpg&w=1080&q=75",
+   "garlicknots": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgmiSyCIYAb6Z0vvuEYbcVLzT5DAwSwaPbQE9BZDCEgndFwtjNvDshu900Zr6Joec0dFXLLwzCp056kjK7ug0c0Z4V8pjCuvPMxuO-u-7MQKR1KE9kmcj9yxAFZpCpZnG6A_wzTyY9h2Dk/s640/papa-john-garlic-knots-01.JPG",
+   "pizzasauce": "https://img.sndimg.com/food/image/upload/q_92,fl_progressive,w_1200,c_scale/v1/img/recipes/10/84/47/7wCmBmxkTcyZfyUFtzX8_chicken-1373.jpg"
   },
   "th": {
    "bbqchickenbaconpizzathincrust": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrB9OM6jWoQ2tl9UOIX3oJbMlvVzEWF48sd4SuDy19Rg&s=10",
@@ -2728,7 +2737,16 @@
    "sausagepizzathincrust": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHOKz7k0---fZXScdxWWZchWNeHbFgbtsjNpP_eFgxdA&s",
    "breadsticks12inch": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7LCAk0Z6uGn96eWWUYAbzJkydau0QrfMqYdneYqYDQw&s=10",
    "sausagepizzaoriginalcrustextralarge": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHOKz7k0---fZXScdxWWZchWNeHbFgbtsjNpP_eFgxdA&s",
-   "cheesesticks10inch": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPwduX_Z8G-RPvr_BZF5nvdFyICd6ZmM_wmA7g6-gRiA&s=10"
+   "cheesesticks10inch": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPwduX_Z8G-RPvr_BZF5nvdFyICd6ZmM_wmA7g6-gRiA&s=10",
+   "cinnamonpullaparts": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKsgZqMWU6x9BuB2JBjm4hmVVje7fWCvDBSWKD-ye0BQ&s=10",
+   "doublechocolatechipbrownie": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6ETLsJtjsGwsg76O4Ik6vjJ_G9BSbAI5Q-QSqzSVJfA&s=10",
+   "ranchsauce": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRK6RBkESCNInHTcL27LZ9kSBjLdJKZm9tiRqannuS_jA&s=10",
+   "specialgarlicsauce": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUgoYgTOTr_6dHGrFQ6vXAbuFMEznjdHIXlqPtPGfCLQ&s=10",
+   "awcreamsoda20oz": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzje3XgQ7s_oIhtLJPm4cMDRLL6_N6u32miurUJ8TtXw&s=10",
+   "chocolatechipcookie": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYTBkKXqoCa8IBDWBfNJ1NXyVbbg71LXT9QF_HAXTTVQ&s=10",
+   "garlicparmesanbreadsticks14inch": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIGb6TLmHRN9dx9ZPO_OVBFLlK1ng2Dmpk1rAgZ4hE9w&s=10",
+   "garlicknots": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMApJiRj8id-PnwA8mW7Dv96TMZNrUtWVqETlbdda7kQ&s=10",
+   "pizzasauce": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAH6FKFkvTpRz5ZEPIPS-pFDzAPgTIGaqoLwH8VnyWZQ&s=10"
   },
   "miss": {},
   "src": "search"

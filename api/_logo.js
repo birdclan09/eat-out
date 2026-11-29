@@ -57,6 +57,49 @@ const fromSite = async (d, wantW = 0) => {
   }
   return best;
 };
+// The restaurant's name logo from its own home page: schema.org "logo", then a header/brand image marked as a logo or named after the place.
+const logoCands = (html, base, n) => {
+  const out = [], abs = u => { try { return new URL(String(u).replace(/&amp;/g, "&").trim(), base).href; } catch (e) { return ""; } };
+  for (const m of html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
+    for (const x of m[1].matchAll(/"logo"\s*:\s*(?:\{[^}]*?"(?:url|contentUrl)"\s*:\s*)?"([^"]+)"/gi)) out.push({ u: abs(x[1]), why: "schema" });
+  }
+  for (const m of html.matchAll(/<meta[^>]+(?:property|itemprop|name)=["'](?:og:logo|logo)["'][^>]*>/gi)) { const c = (m[0].match(/content=["']([^"']+)/i) || [])[1]; if (c) out.push({ u: abs(c), why: "meta" }); }
+  const head = (html.match(/<header\b[\s\S]*?<\/header>/i) || [""])[0];
+  const imgs = (h, where) => {
+    for (const m of h.matchAll(/<img\b[^>]*>/gi)) {
+      const t = m[0], at = k => (t.match(new RegExp("\\s" + k + "\\s*=\\s*[\"']([^\"']*)", "i")) || [])[1] || "";
+      const src = at("data-src") || at("data-lazy-src") || at("data-image") || (at("srcset").split(",").pop() || "").trim().split(/\s+/)[0] || at("src");
+      if (!src || /^data:/i.test(src)) continue;
+      const tag = (at("class") + " " + at("id") + " " + at("alt") + " " + src).toLowerCase();
+      const named = at("alt") && sameName(n, at("alt"));
+      if (/logo|brand|site-title|custom-logo/.test(tag) || named) out.push({ u: abs(src), why: where + (named ? "-alt" : "-logo") });
+    }
+  };
+  imgs(head, "header");
+  imgs(html.slice(0, 120000), "page");
+  const seen = new Set();
+  return out.filter(c => c.u && !seen.has(c.u) && seen.add(c.u) && !/sprite|placeholder|loader|spinner|favicon|apple-touch|payment|visa|mastercard|doordash|ubereats|grubhub|yelp|facebook|instagram|google/i.test(c.u)).slice(0, 6);
+};
+const logoFromSite = async (d, n, dbg) => {
+  for (const base of [`https://${d}/`, `https://www.${d}/`]) {
+    try {
+      const r = await timed(base, 5000, { headers: { Accept: "text/html" } });
+      if (!r.ok) continue;
+      const html = (await r.text()).slice(0, 400000), c = logoCands(html, r.url || base, n);
+      if (dbg) dbg.cands = c;
+      for (const x of c) {
+        const img = await getImg(x.u, 300);
+        if (!img) continue;
+        img.w = widthOf(img.b);
+        if (img.w && img.w < 48) continue;
+        img.why = x.why;
+        return img;
+      }
+      return null;
+    } catch (e) {}
+  }
+  return null;
+};
 const fromWikidata = async q => {
   try {
     const r = await timed(`https://www.wikidata.org/wiki/Special:EntityData/${q}.json`, 5000);
@@ -157,6 +200,7 @@ module.exports = async (req, res) => {
         try { const r = await timed(base, 5000, { headers: { Accept: "text/html" } }); const html = r.ok ? (await r.text()).slice(0, 300000) : ""; pages.push({ base, status: r.status, final: r.url, icons: [...html.matchAll(/<link\b[^>]*>/gi)].map(m => m[0]).filter(t => /icon/i.test(t)).slice(0, 8) }); } catch (e) { pages.push({ base, error: String(e).slice(0, 120) }); }
       }
       out.pages = pages;
+      { const dbg = {}; const hl = await cap(logoFromSite(st, n, dbg), 12000); out.headerLogo = hl ? { ...sz(hl), why: hl.why } : null; out.headerCands = dbg.cands || null; }
       out.fromSite = sz(await cap(fromSite(st, 256), 12000));
       out.favicon = sz(await cap(getImg(`https://www.google.com/s2/favicons?domain=${st}&sz=256`, 1200), 6000));
     }
@@ -183,8 +227,10 @@ module.exports = async (req, res) => {
       return res.redirect(302, `https://cdn.brandfetch.io/domain/${encodeURIComponent(dom)}/w/192/h/192/fallback/404/icon?c=${process.env.BRANDFETCH_CLIENT_ID || "1idV1osLGLw2CjgZvWv"}`);
     }
     let img = null;
-    const si = await siP;
-    if (si && si.w >= 256) img = si;
+    const lg = st0 ? await cap(logoFromSite(st0, n), 10000) : null;
+    if (lg) img = lg;
+    const si = img ? null : await siP;
+    if (!img && si && si.w >= 256) img = si;
     if (!img) img = await wdP;
     if (!img) img = await isP;
     if (!img) img = si || await favP;
@@ -199,8 +245,9 @@ module.exports = async (req, res) => {
   if (!okD && !wd) return res.status(400).end();
   // Sharpest first: a large app icon from the site, then the vector logo on Wikidata (drawn at 512 px), then whatever the site has.
   let img = null, site = null;
-  if (okD) { site = await cap(fromSite(d, 256), 12000); if (site && site.w >= 256) img = site; }
   const nm = String(req.query.n || "").trim().slice(0, 60);
+  if (okD && nm.length >= 2) img = await cap(logoFromSite(d, nm), 10000);
+  if (!img && okD) { site = await cap(fromSite(d, 256), 12000); if (site && site.w >= 256) img = site; }
   if (!img) { const q = wd || (nm.length >= 2 ? await cap(wdByName(nm), 5000) : ""); if (q) img = await cap(fromWikidata(q), 8000); }
   if (!img && site) img = site;
   if (!img && okD) img = await cap(getImg(`https://www.google.com/s2/favicons?domain=${d}&sz=256`, 1200), 6000);

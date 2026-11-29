@@ -1836,8 +1836,8 @@
  "spitz": {
   "name": "Spitz",
   "site": "",
-  "t": "2026-11-29T16:15:38.372Z",
-  "n": 123,
+  "t": "2026-11-29T16:26:26.346Z",
+  "n": 139,
   "p": {
    "kidswrapchickenshawarma": "https://cdn.prod.website-files.com/6a0b2b8bcf2c03cb16a319c4/6a1ddac9b4e7ecc733233955_MediterraneanWrap_Shadow_Transparent.webp",
    "extrameatchickenshawarmadouble": "https://www.eatbetter.app/_next/image?url=https%3A%2F%2Fcdn.eatbetter.app%2Featbetter-cdn%2Ffood-images%2Fshawarma-tavuk-double-1790403267330.webp&w=1080&q=75",
@@ -1961,7 +1961,23 @@
    "mixedfrieswcupofaioli": "https://bakingitbeautiful.com/_next/image/?url=https%3A%2F%2Fmedia.bakingitbeautiful.com%2Fgreek-street-cart-fries-1-1200x900.jpg&w=2048&q=60",
    "kidsmixedfries": "https://media.appfront.app/businesses/5cf66ef18c24d60e1b792d4c/menu-categories/d52987845bb8a533ac8b749e00b7f3b4/600-_-contain_v4_jpeg",
    "largesweetfriesw2aiolis": "https://weeatatlast.com/wp-content/uploads/2023/07/aioli-sweet-potato-fries-1-500x500.jpg",
-   "largeregularfriesw2aiolis": "https://cdn11.bigcommerce.com/s-5ljyj9oebs/images/stencil/1280w/products/5960/36582/P051623143640_1__20440.1727099423.jpg?c=2"
+   "largeregularfriesw2aiolis": "https://cdn11.bigcommerce.com/s-5ljyj9oebs/images/stencil/1280w/products/5960/36582/P051623143640_1__20440.1727099423.jpg?c=2",
+   "lemonherbtahini": "https://sailorbailey.com/wp-content/uploads/2023/02/Lemon-Herb-Tahini.jpg",
+   "harissa": "https://www.themediterraneandish.com/wp-content/uploads/2020/07/harissa-paste-recipe-7.jpg",
+   "sweetfrieswcupofaioli": "https://healthyishappetite.com/wp-content/uploads/2021/08/DSC_0015.jpg",
+   "pickledonionscarrots": "https://www.justataste.com/wp-content/uploads/2024/05/red-onion-carrot-relish-2024-1-scaled.jpg",
+   "balsamicvinaigrette": "https://thecozycook.com/wp-content/uploads/2023/06/Balsamic-Vinaigrette-f.jpg",
+   "buffaloberlin": "https://cdn.prod.website-files.com/6a0b2b8bcf2c03cb16a319c4/6a1dd27e3858b7f6f4e6bfa0_Gyro_Shadow_Transparent.webp",
+   "juicebox": "https://s3.r29static.com/bin/entry/d79/x/1842202/image.png",
+   "redsangria12oz": "https://www.saveur.com/uploads/2019/02/08/2KYEPYBELZVCGAU536MNZAB77Q.jpg?format=webp&optimize=high&precrop=4%3A3%2Csmart",
+   "topochico12oz": "http://bevmo.com/cdn/shop/files/499b5228-5bce-4bb5-9d7c-15b430e61e21-padded.png?v=1773865344",
+   "coke12oz": "https://beverageuniverse.com/cdn/shop/files/coca-cola-pkcc-main_grande.jpg?v=1782436289",
+   "rootbeerbarqs12oz": "https://i5.walmartimages.com/seo/Barq-s-Root-Beer-Soda-Pop-12-fl-oz-12-Pack-Cans_2bcfa908-070d-47b6-8398-98d52180b63f.7ea4173c6adc5ead6759370d5cb3eaa5.jpeg?odnHeight=768&odnWidth=768&odnBg=FFFFFF",
+   "gingerale12oz": "https://i5.walmartimages.com/seo/Schweppes-Caffeine-Free-Ginger-Ale-Soda-Pop-12-fl-oz-12-Pack-Cans_38880dfb-8cb0-44b6-ae82-a0329ce7f3fb.22b83579e641cda27dfb4a2461339db3.jpeg",
+   "sprite12oz": "https://i5.walmartimages.com/seo/Sprite-Lemon-Lime-Caffeine-Free-Soda-Pop-Fridge-Pack-Cans-12-fl-oz-12-Pack_6dcdd2cb-293d-49ba-bacb-546e7d1b70e8.192f59f5e929dcf2f1fe1f3f6d682fa5.jpeg",
+   "drpepper12oz": "https://theliquorbarn.com/cdn/shop/files/DrPepper12PkCans-ex5.webp?v=1794606704&width=1214",
+   "whitebasilpeachsangria12oz": "https://www.midliferambler.com/wp-content/uploads/2023/03/white-peach-sangria-square.jpeg",
+   "rosemintapplesangria12oz": "http://assets.bonappetit.com/photos/5aec939cabfd55654bd1e6bf/master/pass/rose-sangria-verde-1.jpg"
   },
   "th": {
    "kidswrapchickenshawarma": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTe_h2GTj_iTYfJJv87xd3rEOU4JGms9KzGgkLOkwliOQ&s=10",
@@ -2086,7 +2102,23 @@
    "mixedfrieswcupofaioli": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBqcFa2bwJQieYpJSPxT6PTdpniDUFaCCZolZLqu-Zig&s=10",
    "kidsmixedfries": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKpmFZGyUdg4nkCtfgTdms44HMKGV5FVZ_rmoUM068Kg&s=10",
    "largesweetfriesw2aiolis": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnjCaPVoJjfP9kaMWkYhWNNSsKhSPmP2cezCkIkG4xuw&s=10",
-   "largeregularfriesw2aiolis": "https://ts2.mm.bing.net/th?id=OIP.vJt9PzPzK8JLUsU9PqCCTQHaF7&pid=15.1"
+   "largeregularfriesw2aiolis": "https://ts2.mm.bing.net/th?id=OIP.vJt9PzPzK8JLUsU9PqCCTQHaF7&pid=15.1",
+   "lemonherbtahini": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZSsazCCGO8l57Ah3ndnJiWUy13AIsiMWJYNdbgLOhTw&s=10",
+   "harissa": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhHTlYuUOfIwieQqSMXVmdjVAv1FX3N-skuVXV6kOVUA&s=10",
+   "sweetfrieswcupofaioli": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSa8Ja9GotXN2c5tuAqOAeXhmWwO91YCcnWviDIb2MFYA&s=10",
+   "pickledonionscarrots": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPoQ5iqbkoUK1-Ic_EfdHhmIdG_xTZtczUFqdtoMuJQQ&s=10",
+   "balsamicvinaigrette": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3U4xVBAtFT_kCSRV4JTtG109-_b7DZFAznj1I__g5oQ&s=10",
+   "buffaloberlin": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQm0Qu1_cCqsKUI21zWVIG65mnC81Vsj7ckxWWYNGaaMQ&s",
+   "juicebox": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0ORIG7jXqbu58NuMoFe1XZMH-mosGKx-zYOQHtNgwzg&s=10",
+   "redsangria12oz": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGH7NqsnSOD8bKmBRpcQ5e0laXAZSfviCC9FG5mzSMeg&s=10",
+   "topochico12oz": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPVqw8Enl8wYYjQOb94UGYmgyORh_l59V-AoSGtZ3l9g&s=10",
+   "coke12oz": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8DaJI6Y41xGpo5vKuJHV6DEpmZERBauTd7MtzzZo11g&s",
+   "rootbeerbarqs12oz": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxu6DBUxA0z4UO8ZIpomis1pd_eQX5yHrSMDZVEvZNCQ&s=10",
+   "gingerale12oz": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqCsoSoqHwZIH7Mo7QUzULfmTRAOqiT8K4znJ4z2NC2A&s=10",
+   "sprite12oz": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_jGlQWOuNT9gv4dU07XKDngmCDXerO7lT89aDW2btiA&s",
+   "drpepper12oz": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQx29edmYG02fKCQ_ufZwPFVSR3cVtliVMwkEINSFaHyw&s",
+   "whitebasilpeachsangria12oz": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkyatxIYHqH7yQQpd9Gd9Nlr2gaRidZfsaz64TCfYh3A&s=10",
+   "rosemintapplesangria12oz": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3DmVR5O-kU0m-PcUHNEaNzMX0W8KMXkbkFbSHV8H2RA&s=10"
   },
   "miss": {
    "quesadillaonlymixedmeat": "2026-11-29T15:55:53.638Z",
@@ -2125,7 +2157,9 @@
    "streetcartdonerwrapveggie": "2026-11-29T16:15:21.232Z",
    "donerbasketregularfries": "2026-11-29T16:15:21.306Z",
    "sparkybowlbeeflamb": "2026-11-29T16:15:21.522Z",
-   "largemixedfriesw2aiolis": "2026-11-29T16:15:35.057Z"
+   "largemixedfriesw2aiolis": "2026-11-29T16:15:35.057Z",
+   "garlicaioli": "2026-11-29T16:26:21.826Z",
+   "berlinersauce": "2026-11-29T16:26:21.829Z"
   },
   "src": "search"
  }

@@ -822,7 +822,7 @@ function applySup(){if(st.near)fixNear(st.near);for(let x=ITEMS.length-1;x>=0;x-
  Object.keys(R).forEach(k=>supItems(R[k].n).forEach(i=>{i.k=k;ITEMS.push(i)}));
  for(const [id,o] of ONL)MENU.set(id,o.L.concat(supItems(o.nm)));
  for(const id of Object.keys(SUP))if(!ONL.has(id)&&MENU.has(id))MENU.set(id,supItems(SUP[id].name))}
-async function api(path,body,retry){const r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json","x-edit-key":EK.get()},body:JSON.stringify(body)});
+async function api(path,body,retry){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),45000);let r;try{r=await fetch(path,{method:"POST",signal:ac.signal,headers:{"Content-Type":"application/json","x-edit-key":EK.get()},body:JSON.stringify(body)})}catch(e){throw new Error(e&&e.name==="AbortError"?"The server didn't answer within 45 seconds, so nothing was confirmed as saved. Check your connection and try again.":"Couldn't reach the server. Check your connection and try again.")}finally{clearTimeout(tm)}
  const j=await r.json().catch(()=>({}));
  if(r.status===401&&!retry){const k=prompt("Enter your edit key (the EDIT_KEY you set in Vercel):");if(k){EK.set(k.trim());return api(path,body,1)}}
  if(!r.ok)throw new Error(j.error||("Request failed ("+r.status+")"));return j}
@@ -885,7 +885,7 @@ async function vApply(){const btn=$("#v-ok");if(btn){btn.disabled=true;btn.textC
  try{const {groups}=vGroups(),name=VS.name,src=VS.res&&VS.res.source,rm=[];
   groups.forEach(g=>g.ws.forEach(w=>{if(w.s&&w.sx!=null)rm.push(w.sx)}));
   const sv=groups.map(g=>({n:g.o.n,c:"",b:g.o.b||"",cal:g.o.cal,p:g.o.p,cb:g.o.cb,f:g.o.f}));
-  if(rm.length){const j=await api("/api/menus",{action:"edit",name,remove:[...new Set(rm)]});if(j.menu)SUP[norm(name)]=j.menu;else delete SUP[norm(name)];supCache()}
+  if(rm.length){try{const j=await api("/api/menus",{action:"edit",name,remove:[...new Set(rm)]});if(j.menu)SUP[norm(name)]=j.menu;else delete SUP[norm(name)]}catch(x){if(!/No saved menu/i.test(x.message))throw x;delete SUP[norm(name)]}supCache()}
   await supSave(name,sv,src&&src.url?{url:src.url,kind:src.kind||"link",official:!!offSrc(name,src.url)}:null,false);
   groups.forEach(g=>g.ws.forEach(w=>{if(!w.s)HID.add(fkey(w))}));hidSave();applySup();
   st.sel=null;selBar();shClose();const y=scrollY;render();scrollTo(0,y);toast("Updated "+VS.items.length+" item"+(VS.items.length>1?"s":""))}
@@ -1028,7 +1028,7 @@ function shDraw(){const s=$("#sheet");if(!s)return;isDupF=()=>false;const name=S
  else if(r&&r.guide)body=`<div class="supbox"><b>Import it from screenshots</b><div class="mu" style="margin-top:6px">${esc(name)}'s nutrition page was found, but its numbers only appear after the page loads in a browser, so the app can't read them directly.</div><ol class="mu" style="margin:10px 0 0;padding-left:20px;line-height:1.5"><li>Open the nutrition page below.</li><li>Take screenshots of the whole nutrition table (scroll and take more as needed, up to 6).</li><li>Come back here and tap Choose Screenshots.</li></ol><a class="addb" href="${esc(r.guide)}" target="_blank" rel="noopener" style="display:block;text-align:center;margin:12px 0 0;padding:11px;text-decoration:none">Open the nutrition page</a><button class="pri" id="t-file" style="margin-top:8px">Choose Screenshots</button><input type="file" id="s-f" accept="image/*" multiple hidden></div><div style="text-align:center;margin-top:10px"><a href="#" id="rv-no" style="color:var(--tx)">Try another way</a></div>`+note;
  else if(r)body=`<div class="empty">${esc([].concat(r.notes||[]).join(" ")||"No items with calories and protein were found.")}</div><div style="text-align:center"><a href="#" id="rv-no" style="color:var(--tx)">Try another way</a></div>`+note;
  else body=`<div class="seg" id="sh-t" style="margin-bottom:12px">${TABS.map(t=>`<button data-k="${t[0]}"${SH.tab===t[0]?' class="on"':""}>${t[1]}</button>`).join("")}</div>`+TB[SH.tab]+note;
- s.innerHTML=`<div class="sh"><div class="shh"><b>Add Items</b><span class="mu">${esc(name)}</span><button id="sh-x" aria-label="Close">✕</button></div>${body}</div>`;
+ s.innerHTML=`<div class="sh"><div class="shh"><b>Add Items</b><span class="mu">${esc(name)}</span><button id="sh-x" aria-label="Close">✕</button></div>${!SH.busy&&SH.note&&r?`<div class="ocb"><b>Not saved</b><div class="ocm">${esc(SH.note)}</div></div>`:""}${body}</div>`;
  const g=id=>s.querySelector(id);
  g("#sh-x").onclick=shClose;
  s.querySelectorAll("#sh-t button").forEach(b=>b.onclick=()=>{SH.tab=b.dataset.k;SH.note="";shDraw()});
@@ -1043,7 +1043,7 @@ function shDraw(){const s=$("#sheet");if(!s)return;isDupF=()=>false;const name=S
  s.querySelectorAll("[data-rx]").forEach(b=>b.onclick=()=>{r.items.splice(+b.dataset.rx,1);shDraw()});
  const go=async rp=>{SH.busy=true;SH.note="Saving…";shDraw();try{await supSave(name,rp||r.replace?r.items:r.items.filter(i=>!isDupF(i)),r.source&&r.source.url?{...r.source,official:offSrc(name,r.source.url)}:r.source,rp,r.ver&&r.ver.ok?{ok:true,n:r.ver.n,held:r.ver.held,kept:r.kept||0}:{ok:false});st.rev=null;shClose();render();toast("Saved to your menu")}catch(e){SH.busy=false;SH.note=e.message;shDraw()}};
  const srcO=()=>r.source&&r.source.url?{...r.source,official:offSrc(name,r.source.url)}:r.source,chk=()=>r.ver&&r.ver.ok?{ok:true,n:r.ver.n,held:r.ver.held,kept:r.kept||0}:{ok:false};
- const goR=async(rep)=>{const {rec,recN,newR}=window.RC||{rec:[],recN:0,newR:0};SH.busy=true;SH.note="Saving…";shDraw();try{let its=r.items;if(rep){const rm=rec.filter(c=>c.s&&c.sx!=null).map(c=>c.sx);if(rm.length){const j=await api("/api/menus",{action:"edit",name,remove:[...new Set(rm)]});if(j.menu)SUP[norm(name)]=j.menu;else delete SUP[norm(name)];supCache()}}else its=r.items.filter(o=>!rec.some(c=>recSame(c,o)));
+ const goR=async(rep)=>{const {rec,recN,newR}=window.RC||{rec:[],recN:0,newR:0};SH.busy=true;SH.note="Saving…";shDraw();try{let its=r.items;if(rep){const rm=rec.filter(c=>c.s&&c.sx!=null).map(c=>c.sx);if(rm.length){try{const j=await api("/api/menus",{action:"edit",name,remove:[...new Set(rm)]});if(j.menu)SUP[norm(name)]=j.menu;else delete SUP[norm(name)]}catch(x){if(!/No saved menu/i.test(x.message))throw x;delete SUP[norm(name)]}supCache()}}else its=r.items.filter(o=>!rec.some(c=>recSame(c,o)));
   await supSave(name,its,srcO(),false,chk());if(rep){rec.forEach(c=>{if(!c.s)HID.add(fkey(c))});hidSave()}applySup();st.rev=null;shClose();render();toast(rep?"Replaced "+recN+", added "+newR:"Saved to your menu")}catch(e){SH.busy=false;SH.note=e.message;shDraw()}};
  if(g("#rv-rec"))g("#rv-rec").onclick=()=>goR(true);
  if(g("#rv-save"))g("#rv-save").onclick=()=>(window.RC&&window.RC.recN)?goR(false):go(r.replace);

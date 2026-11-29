@@ -233,4 +233,4 @@ module.exports = async (req, res) => {
     return res.status(502).json({ error: String(e.message || e).slice(0, 200) });
   }
 };
-module.exports.extract = extract; module.exports.score = score; module.exports.pickImg = pickImg;
+module.exports.imgSearch = imgSearch; module.exports.extract = extract; module.exports.score = score; module.exports.pickImg = pickImg;

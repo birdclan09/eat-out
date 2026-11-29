@@ -55,7 +55,57 @@ const fromWikidata = async q => {
   } catch (e) {}
   return null;
 };
+// No website known: find one by name (Google Places near the user), else take the best logo from an image search.
+const SOCIAL = /(facebook|instagram|linktr|toasttab|square\.site|doordash|ubereats|grubhub|yelp|google|tiktok|x\.com|twitter)\./i;
+const words = n => String(n || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(w => w && !/^(the|and|of|restaurant|grill|cafe)$/.test(w));
+const siteByName = async (n, la, lo) => {
+  const gk = process.env.GOOGLE_PLACES_KEY;
+  if (!gk) return "";
+  try {
+    const body = { textQuery: n + " restaurant", maxResultCount: 5 };
+    if (Number.isFinite(la) && Number.isFinite(lo)) body.locationBias = { circle: { center: { latitude: la, longitude: lo }, radius: 50000 } };
+    const r = await timed("https://places.googleapis.com/v1/places:searchText", 6000, { method: "POST", headers: { "Content-Type": "application/json", "X-Goog-Api-Key": gk, "X-Goog-FieldMask": "places.displayName,places.websiteUri" }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({})), w = words(n);
+    for (const g of j.places || []) {
+      const nm = words(g.displayName && g.displayName.text).join(" ");
+      if (!g.websiteUri || !w.every(x => nm.includes(x))) continue;
+      const h = new URL(g.websiteUri).hostname.replace(/^www\./, "");
+      if (!SOCIAL.test(h)) return h;
+    }
+  } catch (e) {}
+  return "";
+};
+const STOCK = /(shutterstock|istockphoto|gettyimages|alamy|dreamstime|123rf|depositphotos|vecteezy|freepik|pinterest|etsy|amazon|ebay|redbubble|teepublic)/i;
+const byImageSearch = async n => {
+  let list = null;
+  try { list = await require("./_photos").imgSearch(n + " restaurant logo"); } catch (e) { list = null; }
+  if (!list || !list.length) return null;
+  const w = words(n);
+  const scored = list.map(x => {
+    if (!x.img || STOCK.test(x.host)) return null;
+    const t = words((x.title || "") + " " + (x.host || "").replace(/\W/g, " ")).join(" ");
+    if (!w.every(y => t.includes(y))) return null;
+    let v = /logo/i.test(x.title + " " + x.img) ? 2 : 0;
+    if (w.some(y => (x.host || "").replace(/\W/g, "").includes(y))) v += 2; // the restaurant's own site
+    if (/\.png|\.webp/i.test(x.img)) v += 0.5;
+    if (x.w && x.h) { const a = x.w / x.h; if (a > 2.2 || a < 0.45) v -= 1.5; if (Math.min(x.w, x.h) < 100) v -= 1; }
+    return { x, v };
+  }).filter(Boolean).sort((a, b) => b.v - a.v);
+  for (const { x } of scored.slice(0, 4)) { const img = await getImg(x.img, 1500) || (x.thumb && await getImg(x.thumb, 1200)); if (img) return img; }
+  return null;
+};
 module.exports = async (req, res) => {
+  const n = String(req.query.n || "").trim().slice(0, 60), ll = String(req.query.ll || "").split(",").map(Number);
+  if (n.length >= 2 && !req.query.d && !req.query.wd) {
+    let img = null;
+    const site = await siteByName(n, ll[0], ll[1]);
+    if (site) img = await fromSite(site) || await getImg(`https://www.google.com/s2/favicons?domain=${site}&sz=256`, 1200);
+    if (!img) img = await byImageSearch(n);
+    if (!img) { res.setHeader("Cache-Control", "s-maxage=86400"); return res.status(404).end(); }
+    res.setHeader("Content-Type", img.ct);
+    res.setHeader("Cache-Control", "public, max-age=604800, s-maxage=2592000");
+    return res.status(200).send(img.b);
+  }
   const d = String(req.query.d || "").toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0];
   const wd = /^Q\d+$/.test(String(req.query.wd || "")) ? req.query.wd : "";
   const okD = /^[a-z0-9.-]+\.[a-z]{2,}$/.test(d);

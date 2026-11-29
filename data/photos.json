@@ -1650,5 +1650,35 @@
   },
   "miss": {},
   "src": "search"
+ },
+ "spitz": {
+  "name": "Spitz",
+  "site": "",
+  "t": "2026-11-29T05:22:15.082Z",
+  "n": 9,
+  "p": {
+   "chililimesunflowerseeds": "https://www.spitzusa.com/sites/spitz.com/files//2025-04/chile%20lime_%206oz.png",
+   "hotspicysunflowerseeds": "http://www.sodapoponline.com/cdn/shop/products/spitz_spicy_hot_600x.jpg?v=1571276674",
+   "dillpicklesunflowerseeds": "https://www.spitzusa.com/sites/spitz.com/files//2025-04/N%20Dill%20Pickle%2016oz.png",
+   "saltedsunflowerseeds": "https://cdn11.bigcommerce.com/s-8brse8hrm/images/stencil/1280x1280/products/24223/55717/2070905__46551.1673537449.jpg?c=1",
+   "crackedpeppersunflowerseeds": "https://www.spitzusa.com/sites/spitz.com/files//2025-04/cracked%20pepper%2040z%20pum.png",
+   "sunflowerseeds": "https://www.spitzusa.com/sites/spitz.com/files//2025-04/Doritos%20cool%20ranch%206oz.png",
+   "smokybbqsunflowerseeds": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/7d952d75-9bf9-4b87-a39e-96daa1a69790-retina-large.jpg",
+   "dillpicklepumpkinseeds": "https://www.spitzusa.com/sites/spitz.com/files//2025-04/dill%20p%202oz.png",
+   "seasonedsunflowerseeds": "https://www.spitzusa.com/sites/spitz.com/files//2025-04/Seasoned%20Sunflower%206oz.png"
+  },
+  "th": {
+   "chililimesunflowerseeds": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSd49Gl5zGHkf1TMbaKYM-tMcuoZv4-pVOck5Y4oa0aTw&s=10",
+   "hotspicysunflowerseeds": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuNJcnpx4hH4rffDAHJLouCtny-R7cyRwAttCRArYweQ&s",
+   "dillpicklesunflowerseeds": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLGYAYXcHH5nzqb3ZP90QvgHpOrLYnbK4iV1cyWjJbNw&s=10",
+   "saltedsunflowerseeds": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDAqWhzrLIOViADXW32rjD4kbv7fCAAYxN9Ky2iib0xg&s=10",
+   "crackedpeppersunflowerseeds": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtQ7xuKIs_uyEBL4rw_9KGMuc25w7XrSWbpwaPGEOkrw&s=10",
+   "sunflowerseeds": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTo6fjMx0tJFFUEphs-j4f42P1ebkNsq6t6DhAf5ra1GQ&s=10",
+   "smokybbqsunflowerseeds": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5YYWfxg354ZqS1OhhNCyh-pTp0ac8aV6UdhSBi18fJg&s=10",
+   "dillpicklepumpkinseeds": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSY3NyjKBDKTeYpPx6808rwGZsarH8QP1ZaNoET7zABCA&s=10",
+   "seasonedsunflowerseeds": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRX5DLkL7zJJmwqAhSIcGKJG88auv-yljnxxZi2_cR7A&s=10"
+  },
+  "miss": {},
+  "src": "search"
  }
 }

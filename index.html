@@ -1190,7 +1190,23 @@ document.addEventListener("click",ev=>{const s=ev.target.closest("summary");if(!
  d.style.overflow="hidden";d.style.boxSizing="border-box";
  const a=d.animate([{height:(opening?closed:full)+"px"},{height:(opening?full:closed)+"px"}],{duration:250,easing:"ease-out"});
  a.onfinish=a.oncancel=()=>{if(!opening)d.open=false;d.style.overflow="";d.style.boxSizing="";delete d.dataset.anim}},true);
-function infWire(){const t=$("#inf-t");if(!t)return;t.onclick=async()=>{const b=$("#inf-b"),open=b.hidden;if(b.dataset.anim)return;if(!open){b.dataset.anim=1;eoSlide(b,false,()=>{delete b.dataset.anim;b.hidden=true;t.classList.remove("open");requestAnimationFrame(()=>window.hfit&&hfit())});return}b.hidden=false;t.classList.add("open");requestAnimationFrame(()=>window.hfit&&hfit());eoSlide(b,true);if(b.dataset.l)return;b.dataset.l=1;
+
+// Restaurant card: the panel slides in/out from under the header so the rounded bottom corners keep their shape the whole way.
+window.eoCard=(b,t,open,done)=>{const hr=t.closest(".hrow"),fit=()=>requestAnimationFrame(()=>window.hfit&&hfit());
+ const plain=()=>{b.hidden=!open;t.classList.toggle("open",open);fit();done&&done()};
+ if(!hr||!b.animate||matchMedia("(prefers-reduced-motion: reduce)").matches)return plain();
+ const R=26,css=document.createElement("style");css.textContent="html body .hrow.eo-anim,html.th-l body.brand .hrow.eo-anim{margin-bottom:0!important;box-shadow:none!important;border-radius:26px!important;z-index:1}";
+ if(!document.getElementById("eo-anim-css")){css.id="eo-anim-css";document.head.appendChild(css)}
+ // measure the open panel in its normal state
+ if(open){b.hidden=false;t.classList.add("open")}
+ const cs=getComputedStyle(b),pt=parseFloat(cs.paddingTop),mb=parseFloat(cs.marginBottom),bg=cs.backgroundImage,H=b.getBoundingClientRect().height;
+ t.classList.remove("open");hr.classList.add("eo-anim");fit();
+ const gap=parseFloat(getComputedStyle(hr).marginBottom)||14;
+ const s=b.style;Object.assign(s,{position:"relative",zIndex:0,marginTop:-R+"px",paddingTop:pt+R+"px",boxSizing:"border-box",overflow:"hidden",borderRadius:"0 0 "+R+"px "+R+"px",boxShadow:"0 4px 16px #0000001f",background:"linear-gradient(#fff,#fff) top/100% "+R+"px no-repeat,"+bg});
+ const big={height:H+R+"px",marginBottom:mb+"px",paddingTop:pt+R+"px",paddingBottom:cs.paddingBottom},small={height:R+"px",marginBottom:"14px",paddingTop:R-2+"px",paddingBottom:"0px"};
+ const a=b.animate(open?[small,big]:[big,small],{duration:250,easing:"ease-out"});
+ a.onfinish=a.oncancel=()=>{["position","zIndex","marginTop","paddingTop","paddingBottom","boxSizing","overflow","borderRadius","boxShadow","background"].forEach(k=>s[k]="");hr.classList.remove("eo-anim");plain()}};
+function infWire(){const t=$("#inf-t");if(!t)return;t.onclick=async()=>{const b=$("#inf-b"),open=b.hidden;if(b.dataset.anim)return;b.dataset.anim=1;eoCard(b,t,open,()=>delete b.dataset.anim);if(!open||b.dataset.l)return;b.dataset.l=1;
  const pc=$("#inf-pc"),nm=curName(),r=st.view&&R[st.view];
   /* One draw only: a placeholder the size of the map until the detailed lookup answers (max 5 s), then the map once. */
   const k=norm(nm),x=r?null:((st.near&&st.near.items)||[]).concat((st.snear&&st.snear.items)||[]).filter(o=>norm(o.name)===k&&o.la!=null).sort((a,b)=>a.mi-b.mi)[0]||null;

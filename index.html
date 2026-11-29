@@ -47,7 +47,7 @@ h1{font-size:24px;margin:6px 0 2px}.sub{color:var(--mute);font-size:14px;margin-
 .tabs button{flex:1;background:none;border:0;padding:10px 0 9px;color:var(--mute);font-size:12px}
 #rr:has(.row.open[data-top])+#pc{display:none}
 .row.selm{position:relative}.row.selm .fh{visibility:hidden}.row.selm::after{content:"";position:absolute;top:50%;margin-top:-12px;left:13px;width:24px;height:24px;border-radius:50%;border:2px solid var(--ol);background:var(--card);box-sizing:border-box;z-index:2}.row.picked{border-color:var(--ol);box-shadow:0 0 0 2px var(--ol) inset}.row.picked::after{content:"✓";background:var(--accent);color:#fff;text-align:center;line-height:20px;font-weight:700;font-size:14px}
-#vbar{display:flex;gap:8px;justify-content:flex-end;position:fixed;left:12px;right:12px;bottom:calc(62px + env(safe-area-inset-bottom));z-index:960;max-width:616px;margin:0 auto}#vbar button{padding:14px;border-radius:14px;font-size:16px;font-weight:600;box-shadow:0 4px 14px #0006}#vbar #vgo{flex:1;border:0;background:var(--accent);color:#fff}#vbar #vgo:disabled{opacity:.5}#vbar #vx{flex:none;background:var(--card);color:var(--tx);border:1.5px solid var(--ol)}body.hasmeal #vbar{bottom:calc(122px + env(safe-area-inset-bottom))}
+#vbar{display:flex;gap:8px;justify-content:flex-end;position:fixed;left:12px;right:12px;bottom:calc(62px + env(safe-area-inset-bottom));z-index:960;max-width:616px;margin:0 auto}#vbar button{padding:14px;border-radius:14px;font-size:16px;font-weight:600;box-shadow:0 4px 14px #0006}#vbar #vgo{flex:1;border:0;background:var(--accent);color:#fff}#vbar #vgo:disabled{opacity:.5}#vbar #vadd{flex:1;border:0;background:var(--accent);color:#fff}#vbar #vgo{background:var(--card)!important;color:var(--tx)!important;border:1.5px solid var(--accent)!important}#vbar .vhint{flex:1;align-self:center;font-size:14px;font-weight:600;color:var(--tx);background:var(--card);padding:14px;border-radius:14px;box-shadow:0 4px 14px #0006}#vbar #vx{flex:none;background:var(--card);color:var(--tx);border:1.5px solid var(--ol)}body.hasmeal #vbar{bottom:calc(122px + env(safe-area-inset-bottom))}
 .vg{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px;margin:0 0 10px}.vg .vo{font-weight:700;font-size:16px}.vg .vn{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.vg .vn span{background:var(--bg);border-radius:8px;padding:3px 8px;font-size:13px}.vg .vr{font-size:13px;color:var(--mute);margin-top:4px}.vg .vr b{color:var(--ink)}.vd{color:#d9803a}
 .rlink{color:var(--tx);font-weight:600;white-space:nowrap}
 .tabs button.on{color:var(--tab);font-weight:700}.tabs button.on svg{stroke-width:2.5}.tabs svg{display:block;margin:0 auto 2px;width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -243,7 +243,7 @@ html.th-l body.brand .hrow:has(#inf-t.open) h1>*,html.th-l body.brand .hrow:has(
 html.th-l body.brand .hrow:has(#inf-t.open) .nm{color:#1a1a18!important;white-space:normal!important;padding-bottom:0}
 html.th-l body:has(.hrow #inf-t.open).brand #inf-b:not([hidden]){border:0!important;border-radius:0 0 26px 26px!important;background:linear-gradient(180deg,#fff 0%,color-mix(in srgb,var(--brand) 6%,#fff) 100%)!important;box-shadow:0 10px 16px #0000001f!important;padding-top:2px}
 html.th-l body.brand .hrow:has(#inf-t.open) .heart{position:absolute!important;top:12px!important;left:14px!important;right:auto!important;grid-column:auto!important;grid-row:auto!important;margin:0!important}
-.swu.flip{flex-direction:row-reverse}.swu.flip.R{background:#d9434a}.swu.flip.L{background:#2f9e5f}.swu.flip.go.R{background:#ec3e48}.swu.flip.go.L{background:#24b36a}.swu.flip.R .add,.swu.flip.L .fav{opacity:0}.swu.flip.R .fav,.swu.flip.L .add{opacity:.9}.swu.flip.go.R .fav,.swu.flip.go.L .add{opacity:1}
+.swu.flip{flex-direction:row-reverse}.swu.flip.R{background:#d9434a}.swu.sel.L{background:#2f6fd9}.swu.sel.go.L{background:#3d82f2}.swu.flip.L{background:#2f9e5f}.swu.flip.go.R{background:#ec3e48}.swu.flip.go.L{background:#24b36a}.swu.flip.R .add,.swu.flip.L .fav{opacity:0}.swu.flip.R .fav,.swu.flip.L .add{opacity:.9}.swu.flip.go.R .fav,.swu.flip.go.L .add{opacity:1}
 html.th-l body.brand .hrow:has(#inf-t.open){row-gap:0!important;grid-template-rows:auto!important}
 html.th-l body.brand .hrow:has(#inf-t.open) .nm{line-height:1.4!important;padding-bottom:6px!important;font-size:inherit!important;align-self:end}
 html.th-l body.brand .hrow:has(#inf-t.open) h1>.av{align-self:end}
@@ -859,8 +859,15 @@ const HID=new Set((()=>{try{return JSON.parse(localStorage.getItem("eo_hid")||"[
 function selBar(){document.body.classList.toggle("selmode",!!st.sel);let b=$("#vbar");if(!st.sel){if(b)b.remove();return}
  {const sa=$("#s-selall"),tot=document.querySelectorAll("#items .row[data-sid]").length;if(sa)sa.textContent=tot&&st.sel.size>=Math.min(tot,100)?"Clear Selection":"Select All Items"}
  if(!b){b=document.createElement("div");b.id="vbar";document.body.appendChild(b)}
- const n=st.sel.size;b.innerHTML=(n?`<button id="vgo">Verify ${n} item${n>1?"s":""} online</button>`:"")+`<button id="vx">Cancel</button>`;
- if(n)$("#vgo").onclick=vRun;$("#vx").onclick=()=>{st.sel=null;selBar();const y=scrollY;render();scrollTo(0,y)}}
+ const n=st.sel.size;b.innerHTML=(n?`<button id="vadd">Add ${n>1?n+" ":""}to meal</button><button id="vgo">Verify online</button>`:`<span class="vhint">Tap items to select</span>`)+`<button id="vx" aria-label="Cancel">Cancel</button>`;
+ if(n){$("#vgo").onclick=vRun;$("#vadd").onclick=()=>selAddMeal()}$("#vx").onclick=()=>{st.sel=null;selBar();const y=scrollY;render();scrollTo(0,y)}}
+/* Select mode: add every selected item to the meal (same restaurant only; asks before replacing a meal from elsewhere). */
+function selAddMeal(force){const its=[...(st.sel||[])].map(k=>SIDREG[k]).filter(Boolean);if(!its.length)return;const r=its[0].r,same=its.filter(i=>norm(i.r)===norm(r)),skip=its.length-same.length;
+ if(MEAL.items.length&&norm(MEAL.r)!==norm(r)&&!force){mDlg("Start a new meal?","Your current meal is from "+MEAL.r+". Adding from "+r+" starts a new meal and clears it.","Start new meal at "+r,()=>selAddMeal(true));return}
+ same.forEach((i,n)=>mealAdd(i,!!force&&n===0));st.sel=null;selBar();const y=scrollY;render();scrollTo(0,y);
+ toast("Added "+same.length+" item"+(same.length>1?"s":"")+" to your meal"+(skip?" · skipped "+skip+" from another restaurant":""))}
+/* Swipe-to-select: start Select mode with this one row already picked. */
+function selStart(sid){if(!SIDREG[sid])return;st.sel=new Set([sid]);selBar();const y=scrollY;render();scrollTo(0,y)}
 document.addEventListener("click",e=>{if(!st.sel)return;const r=e.target.closest("#items .row");if(!r)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();const k=+r.dataset.sid;if(!k)return;if(st.sel.has(k))st.sel.delete(k);else st.sel.add(k);r.classList.toggle("picked");selBar()},true);
 document.addEventListener("click",e=>{if(!e.target.closest("#s-selall")||!st.sel)return;const ids=[...document.querySelectorAll("#items .row[data-sid]")].map(r=>+r.dataset.sid).filter(k=>SIDREG[k]).slice(0,100),all=ids.length&&ids.every(k=>st.sel.has(k));if(ids.length>=100&&!all)toast("Selecting the first 100 items");st.sel=new Set(all?[]:ids);document.querySelectorAll("#items .row[data-sid]").forEach(r=>r.classList.toggle("picked",st.sel.has(+r.dataset.sid)));selBar()});
 const VS={ro:false,items:[],name:"",res:null,err:"",busy:false,t0:0,msg:"",tm:0};
@@ -1480,15 +1487,15 @@ function ohState(str,now=new Date()){const P=ohParse(str);if(!P)return null;if(P
   const s=ohState(x.hours);if(!s)return;const sub=[...r.querySelectorAll(".mu")].find(e=>!e.closest(".t"));if(sub)sub.insertAdjacentHTML("beforeend",` <span class="oh ${s.cls}">${s.t}</span>`)});
  new MutationObserver(add).observe(document.body,{childList:true,subtree:true})})();
 </script><script>
-/* Swipe a row: foods: right = add to meal, left = favorite. Restaurants: left = compare, right = favorite.
+/* Swipe a row: foods: right = add to meal, left = select (menu lists; favorite elsewhere). Restaurants: left = compare, right = favorite.
    A colored panel with an icon and words shows behind the row while swiping; past the line it says "Release to …". */
 (()=>{let S=null,block=false,U=null;
  const isFavRow=r=>{const f=r.querySelector("[data-fav],[data-rfav]");if(f)return f.classList.contains("on");const nm=r.querySelector(".nm");return !!(nm&&/^♥/.test(nm.textContent))};
  const acts=r=>{const cmp=r.querySelector("[data-s]"),add=r.querySelector("[data-add]")||cmp,fav=r.querySelector("[data-fav],[data-rfav]"),nm=r.querySelector(".nm"),isR=r.matches(".row[data-e],.row[data-r]");
-  const addF=add?()=>add.click():null,favF=fav?()=>fav.click():isR&&nm?()=>{const name=nm.textContent.replace(/^♥\s*/,"").replace(/\s*\d+$/,"").trim(),on=toggleFavR(name,"");const t=nm.firstChild;if(t&&t.nodeType===3){t.textContent=(on?"♥ ":"")+t.textContent.replace(/^♥\s*/,"")}toast(on?"Added "+name+" to Favorites":"Removed "+name+" from Favorites")}:null,c=!!cmp&&add===cmp,flip=c&&!!addF;return{cmp:c,flip,addF,favF,right:flip?favF:addF,left:flip?addF:favF}};
- const under=(r,a)=>{const b=r.getBoundingClientRect(),cs=getComputedStyle(r),u=document.createElement("div");u.className="swu"+(a.flip?" flip":"");
+  const addF=add?()=>add.click():null,favF=fav?()=>fav.click():isR&&nm?()=>{const name=nm.textContent.replace(/^♥\s*/,"").replace(/\s*\d+$/,"").trim(),on=toggleFavR(name,"");const t=nm.firstChild;if(t&&t.nodeType===3){t.textContent=(on?"♥ ":"")+t.textContent.replace(/^♥\s*/,"")}toast(on?"Added "+name+" to Favorites":"Removed "+name+" from Favorites")}:null,c=!!cmp&&add===cmp,flip=c&&!!addF,sid=+r.dataset.sid,selF=!isR&&sid&&r.closest("#items")&&st.tab==="rest"&&(st.web||st.view)?()=>selStart(sid):null;return{cmp:c,flip,addF,favF,sel:!!selF,right:flip?favF:addF,left:flip?addF:(selF||favF)}};
+ const under=(r,a)=>{const b=r.getBoundingClientRect(),cs=getComputedStyle(r),u=document.createElement("div");u.className="swu"+(a.flip?" flip":"")+(a.sel?" sel":"");
   u.style.cssText=`top:${b.top+scrollY}px;left:${b.left+scrollX}px;width:${b.width}px;height:${b.height}px;border-radius:${cs.borderRadius}`;
-  const fv=isFavRow(r);u.dataset.rl=a.cmp?(r.querySelector("[data-s].on")?"Remove compare":"Compare"):"Add to meal";u.innerHTML=(a.addF?`<div class="swa add"><b>${a.cmp?"⇄":"＋"}</b><span>${u.dataset.rl}</span></div>`:'<div></div>')+(a.favF?`<div class="swa fav"><span>${fv?"Unfavorite":"Favorite"}</span><b>${fv?"♡":"♥"}</b></div>`:'<div></div>');
+  const fv=isFavRow(r);u.dataset.rl=a.cmp?(r.querySelector("[data-s].on")?"Remove compare":"Compare"):"Add to meal";u.innerHTML=(a.addF?`<div class="swa add"><b>${a.cmp?"⇄":"＋"}</b><span>${u.dataset.rl}</span></div>`:'<div></div>')+(a.sel?`<div class="swa fav"><span>Select</span><b>✓</b></div>`:a.favF?`<div class="swa fav"><span>${fv?"Unfavorite":"Favorite"}</span><b>${fv?"♡":"♥"}</b></div>`:'<div></div>');
   document.body.appendChild(u);r.classList.add("swing");return u};
  const clear=()=>{if(U){const u=U;U=null;u.style.opacity=0;setTimeout(()=>u.remove(),220)}};
  document.addEventListener("touchstart",e=>{if(st.sel)return;const r=e.target.closest(".row");if(!r||e.touches.length>1||e.target.closest("input,.chips,.tps,#map"))return;const a=acts(r);if(!a.left&&!a.right)return;const t=e.touches[0];S={r,a,x:t.clientX,y:t.clientY,dx:0,dir:0}},{passive:true});
@@ -1498,7 +1505,7 @@ function ohState(str,now=new Date()){const P=ohParse(str);if(!P)return null;if(P
   S.r.style.transition="none";S.r.style.transform=`translateX(${v}px)`;
   if(U){const go=Math.abs(v)>80,ad=U.querySelector(".add"),fv=U.querySelector(".fav");U.classList.toggle("R",v>0);U.classList.toggle("L",v<0);U.classList.toggle("go",go);
    if(ad){const rl=U.dataset.rl;ad.querySelector("span").textContent=(S.a.flip?v<-80:v>80)?(rl==="Add to meal"?"Release to add":"Release to "+rl.toLowerCase()):rl}
-   if(fv){const on=isFavRow(S.r);fv.querySelector("span").textContent=(S.a.flip?v>80:v<-80)?(on?"Release to unfavorite":"Release to favorite"):(on?"Unfavorite":"Favorite")}}},{passive:false});
+   if(fv){const on=isFavRow(S.r),past=S.a.flip?v>80:v<-80;fv.querySelector("span").textContent=S.a.sel?(past?"Release to select":"Select"):past?(on?"Release to unfavorite":"Release to favorite"):(on?"Unfavorite":"Favorite")}}},{passive:false});
  const end=ok=>{if(!S)return;const {r,a,dx}=S;S=null;r.style.transition="transform .22s";r.style.transform="";setTimeout(()=>r.classList.remove("swing"),230);clear();
   if(ok){if(dx>80&&a.right)a.right();else if(dx<-80&&a.left)a.left()}if(Math.abs(dx)>10){block=true;setTimeout(()=>block=false,350)}};
  document.addEventListener("touchend",()=>end(true));document.addEventListener("touchcancel",()=>end(false));

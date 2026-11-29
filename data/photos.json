@@ -2913,5 +2913,40 @@
   },
   "miss": {},
   "src": "search"
+ },
+ "arcticcircle": {
+  "name": "Arctic Circle",
+  "site": "",
+  "t": "2026-11-29T21:02:53.432Z",
+  "n": 9,
+  "p": {
+   "countrychickensandwich": "https://static.where-e.com/United_States/Washington/Yakima_County/Arctic-Circle_cf3daa19816494992afc5b3a8b22ea38.jpg",
+   "blackanguscheeseburger": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh9m6dkIVJ2xEv7O91VCTemLUKau2iZE-HTsiD9VC9mhDrBv3fKnV14hu_ktWIYeERNglZpiyF6Xr9VIGvx1S9t8wjrOG8lDT4J25y-m68uDKrbJjduvymFga1ArSSmhQeC5TaPxgyB9iI/s1600/IMG_3276.JPG",
+   "grilledchickensouthwestchickensalad": "https://www.dontsweattherecipe.com/wp-content/uploads/2018/07/Southwest-Chicken-Salad-04-500x500.jpg",
+   "chickenrings": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiO95U0vi7bggi3Aiz_ZqwyW_-iSDG3L4McQm8XqXOW3mqRPy-Hzu_r75R4iXczM-Yfxq9wHDH31Fr5V49CSPxbsCpi1rFLGKL1MAPok_lAIPzusuwssgYCPjtCiuahb-0znTXSOU5D99-MmdPEbBBzvyJlOX1Y-HBF0ZdaiM_-0ry_jHBWtkULk6RqgZMC/s4032/arctic-circle2.jpg",
+   "shakeshake": "https://www.prolved.com/wp-content/uploads/2014/03/ArcticCircleMilkShakeCup.jpg",
+   "blackangusdoublecheeseburger": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh9m6dkIVJ2xEv7O91VCTemLUKau2iZE-HTsiD9VC9mhDrBv3fKnV14hu_ktWIYeERNglZpiyF6Xr9VIGvx1S9t8wjrOG8lDT4J25y-m68uDKrbJjduvymFga1ArSSmhQeC5TaPxgyB9iI/s1600/IMG_3276.JPG",
+   "frenchfryregular": "https://m.media-amazon.com/images/I/715k5uBSB8L.jpg",
+   "frysauce": "https://cdn.cdkitchen.com/recipes/images/2016/07/9515-6658-mx.jpg",
+   "blackangushamburger": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh9m6dkIVJ2xEv7O91VCTemLUKau2iZE-HTsiD9VC9mhDrBv3fKnV14hu_ktWIYeERNglZpiyF6Xr9VIGvx1S9t8wjrOG8lDT4J25y-m68uDKrbJjduvymFga1ArSSmhQeC5TaPxgyB9iI/s1600/IMG_3276.JPG"
+  },
+  "th": {
+   "countrychickensandwich": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWm4YIPXCN_tkxGHMC8ZmcySNbgWBgaaWJee4y-DUXsg&s=10",
+   "blackanguscheeseburger": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_FlJxsyjXSaRfK_daByoUWkmr2VTYMZTXfLfe1ArLVg&s=10",
+   "grilledchickensouthwestchickensalad": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbrwPR0xjnbPzppFo-x2rC8erRGRiiXSgTD2Ercfo8LA&s=10",
+   "chickenrings": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHyWqT1cueOVit3HukFq04kDDD5kVBGWQR8NL9oMVxlg&s=10",
+   "shakeshake": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRv_NsG6ISiCug_Tv-Kkk1NVg2Ww50PYgeq9txQtlRDrw&s=10",
+   "blackangusdoublecheeseburger": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_FlJxsyjXSaRfK_daByoUWkmr2VTYMZTXfLfe1ArLVg&s=10",
+   "frenchfryregular": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzMCEL00KUIOQOF2QQ4F-Wx5ZDhPm3MfajdTj81ZWYtw&s=10",
+   "frysauce": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRu6diRSRTAiq4qpkXQEmCAl0_noICBCp10s6mGD2Wc7w&s=10",
+   "blackangushamburger": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_FlJxsyjXSaRfK_daByoUWkmr2VTYMZTXfLfe1ArLVg&s=10"
+  },
+  "miss": {
+   "halibutsandwich": "2026-11-29T21:02:50.388Z",
+   "halibut": "2026-11-29T21:02:50.426Z",
+   "frenchfrysmall": "2026-11-29T21:02:52.046Z",
+   "ranchburger": "2026-11-29T21:02:53.303Z"
+  },
+  "src": "search"
  }
 }

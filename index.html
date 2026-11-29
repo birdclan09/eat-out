@@ -473,10 +473,12 @@ function srcLine(nm){const m=supOf(nm),u=m&&m.source&&m.source.url,o=ONL.get(nor
  if(u)return `Nutrition from ${host(u)}, a third-party site, not ${nm}'s own website`+(n?`, plus ${it(n)} from ${db}, a public food database`:"")+".";
  if(!o)return "Looking up where this menu's nutrition comes from…";
  return n?`Nutrition from ${db}, a public food database. It is not from ${nm}'s own website, so numbers may differ from the restaurant's.`:`No nutrition found for ${nm} yet.`}
+/* Grocery products that share a restaurant's brand name in the food database (Spitz seeds vs Spitz the restaurant). */
+const PKG=/\b(sunflower|pumpkin seeds?|seeds|kernels|in[- ]?shell|trail mix|snack mix|jerky|pistachios|cereal|gummies|candy bar)\b/i;
 async function fetchMenu(nm){const id=norm(nm);if(MENU.has(id))return MENU.get(id);
  const r=await fetch("/api/search?q="+encodeURIComponent(nm));const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);
  const q=v=>v==null?0:Math.round(v*10)/10;
- const L=j.items.filter(i=>i.brand&&(norm(i.brand).includes(id)||id.includes(norm(i.brand)))&&i.n.cal>0).map(i=>({n:i.name,r:nm,c:"",p:q(i.n.p),cal:q(i.n.cal),cb:q(i.n.c),f:q(i.n.f),ra:+(q(i.n.p)/q(i.n.cal)*100).toFixed(1),b:i.basis,u:!i.verified}));
+ const L=j.items.filter(i=>i.brand&&(norm(i.brand).includes(id)||id.includes(norm(i.brand)))&&i.n.cal>0&&!PKG.test(i.name+" "+(i.basis||""))).map(i=>({n:i.name,r:nm,c:"",p:q(i.n.p),cal:q(i.n.cal),cb:q(i.n.c),f:q(i.n.f),ra:+(q(i.n.p)/q(i.n.cal)*100).toFixed(1),b:i.basis,u:!i.verified}));
  ONL.set(id,{nm,L,prov:j.provider||"fatsecret"});const A=L.concat(supItems(nm));MENU.set(id,A);hasSet(nm,L.length);return A}
 const hasMenu=async nm=>(await fetchMenu(nm)).length;
 function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
@@ -758,18 +760,28 @@ function vDraw(){const sh=$("#sheet");if(!sh)return;const nm=o=>`${fmt(o.cal)} c
  if(VS.busy)b=`<div class="supbox"><b>Checking the restaurant's official numbers</b><div class="mu" style="margin-top:6px">${esc(VS.msg)} · <span id="v-el">0:00</span></div><div class="mu" style="margin-top:6px">This can take a minute or two. Please leave this screen open until it finishes.</div></div>`;
  else if(VS.err)b=`<div class="supbox"><b>Couldn't verify</b><div class="mu" style="margin-top:6px">${esc(VS.err)}</div></div><button class="pri" id="v-retry">Try again</button>`;
  else{const {groups,miss}=vGroups(),src=VS.res&&VS.res.source&&VS.res.source.url,off=src&&offSrc(VS.name,src);
-  if(!groups.length)b=`<div class="supbox"><b>Not found</b><div class="mu" style="margin-top:6px">None of the selected items turned up in an official source, so nothing was changed.</div></div>${(VS.res&&VS.res.notes||[]).map(x=>`<div class="mu" style="margin-top:6px">${esc(x)}</div>`).join("")}`;
+  if(!groups.length)b=`<div class="supbox"><b>Not found</b><div class="mu" style="margin-top:6px">None of the selected items turned up in an official source, so nothing was changed.</div></div>${(VS.res&&VS.res.notes||[]).map(x=>`<div class="mu" style="margin-top:6px">${esc(x)}</div>`).join("")}`+vFix(VS.items);
   else b=`<div class="mu" style="margin:0 0 10px">${src?(off?"<b>Official numbers</b> from ":"<b>Third-party source</b>, not the restaurant's own: ")+`<a href="${esc(src)}" target="_blank" rel="noopener" style="color:var(--tx)">${esc(host(src))}</a>`:"Source not named"}. ${VS.ro?"Check only.":"Review, then confirm."}</div>`+
    groups.map(g=>`<div class="vg"><div class="vo">${esc(g.o.n)}${g.o.b&&!g.o.n.toLowerCase().includes(g.o.b.toLowerCase())?` <span class="mu" style="font-weight:400">· ${esc(g.o.b)}</span>`:""}</div><div class="vn"><span>${fmt(g.o.cal)} cal</span><span style="color:var(--pg)">${fmt(g.o.p)} g protein</span><span>${g.o.cb==null?"–":fmt(g.o.cb)} g carbs</span><span>${g.o.f==null?"–":fmt(g.o.f)} g fat</span></div>`+g.ws.map(w=>{const same=Math.round(w.cal)===Math.round(g.o.cal)&&Math.round(w.p)===Math.round(g.o.p);return`<div class="vr">${same?"✓ matches":'<span class="vd">differs</span>'}: <b>${esc(w.n)}</b> · ${nm(w)}</div>`}).join("")+`</div>`).join("")+
-   (miss.length?`<div class="mu" style="margin:8px 0">Not found in the official source (left unchanged): ${miss.map(w=>esc(w.n)).join("; ")}</div>`:"")+
+   (miss.length?`<div class="mu" style="margin:8px 0">Not found in the official source (left unchanged): ${miss.map(w=>esc(w.n)).join("; ")}</div>`+vFix(miss):"")+
    (VS.ro?`<div class="foot" style="margin:8px 0 0">Check only: these are built-in numbers from the restaurant's own nutrition, so nothing was changed.</div>`:`<button class="pri" id="v-ok">Use official numbers · replace ${groups.reduce((a,g)=>a+g.ws.length,0)} with ${groups.length}</button>`)+(VS.res&&VS.res.notes&&VS.res.notes.length?VS.res.notes.map(x=>`<div class="foot" style="margin:8px 0 0">${esc(x)}</div>`).join(""):"");
   b+=`<button class="addb" id="v-no" style="width:100%;margin-top:10px">${VS.ro||VS.err||VS.busy?"Close":"Keep as is"}</button>`}
  sh.innerHTML=`<div class="sh"><div class="shh"><b>Verify items</b><span class="mu">${esc(VS.name)}</span><button id="v-x" aria-label="Close">✕</button></div>${b}</div>`;
  $("#v-x").onclick=()=>shClose();const vn=$("#v-no");if(vn)vn.onclick=()=>shClose();
- const rt=$("#v-retry");if(rt)rt.onclick=vRun;const ok=$("#v-ok");if(ok)ok.onclick=vApply}
+ const rt=$("#v-retry");if(rt)rt.onclick=vRun;const rm=$("#v-rm");if(rm)rm.onclick=()=>vRemove(VS.fix);const im=$("#v-imp");if(im)im.onclick=()=>{st.sel=null;selBar();shOpen("search",true)};const ok=$("#v-ok");if(ok)ok.onclick=vApply}
 const szk=n=>(String(n).match(/\b(small|medium|large|regular|mini|kids?|xl|\d+\s?oz)\b/gi)||[]).map(x=>x.toLowerCase()).sort().join(",");
 const recSame=(c,o)=>jac(c.n,o.n)>=.6&&szk(c.n)===szk(o.n)&&Math.abs(c.cal-o.cal)<=Math.max(40,.25*o.cal);
 function recMatch(name,items){if(st.view)return[];const cur=(MENU.get(norm(name))||[]).filter(i=>i.s||!HID.has(fkey(i)));return cur.filter(c=>items.some(o=>recSame(c,o)))}
+/* Items the check couldn't find: offer to drop them and to import the restaurant's real menu instead. */
+function vFix(list){if(VS.ro||!list.length)return"";VS.fix=list;const n=list.length;
+ return `<div class="supbox" style="margin-top:10px"><b>Wrong items on this menu?</b><div class="mu" style="margin-top:6px">If these aren't sold at ${esc(VS.name)} (for example a grocery product with the same brand name), remove them, then import the restaurant's own menu.</div></div><button class="pri" id="v-rm">Remove ${n} item${n>1?"s":""} from this menu</button><button class="addb" id="v-imp" style="width:100%;margin-top:10px">Import ${esc(VS.name)}'s menu</button>`}
+async function vRemove(list){const b=$("#v-rm");if(b){b.disabled=true;b.textContent="Removing…"}
+ try{const name=VS.name,rm=[...new Set(list.filter(w=>w.s&&w.sx!=null).map(w=>w.sx))];
+  if(rm.length){const j=await api("/api/menus",{action:"edit",name,remove:rm});if(j.menu)SUP[norm(name)]=j.menu;else delete SUP[norm(name)];supCache()}
+  list.forEach(w=>{if(!w.s)HID.add(fkey(w))});hidSave();applySup();
+  st.sel=null;selBar();const y=scrollY;render();scrollTo(0,y);toast("Removed "+list.length+" item"+(list.length>1?"s":""));
+  if(b){b.textContent="✓ Removed "+list.length+" item"+(list.length>1?"s":"")}}
+ catch(e){if(b){b.disabled=false;b.textContent="Couldn't remove: "+String(e.message||e).slice(0,80)+" · tap to retry"}}}
 async function vRun(){const its=[...(st.sel||[])].map(k=>SIDREG[k]).filter(Boolean);if(!its.length)return;
  VS.items=its;VS.name=curName();VS.ro=!!st.view;VS.res=null;VS.err="";VS.busy=true;VS.t0=Date.now();VS.msg="Looking for the official website";vOpen();
  try{VS.res=await apiS("/api/import",{name:VS.name,mode:"match",near:near(),want:its.map(i=>[i.n,i.cal,i.p,i.cb==="–"?null:i.cb,i.f==="–"?null:i.f])},o=>{VS.msg=o.msg||VS.msg;vDraw()})}catch(e){VS.err=String(e.message||e)}

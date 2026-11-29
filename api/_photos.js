@@ -195,7 +195,7 @@ module.exports = async (req, res) => {
       res.setHeader("Cache-Control", cands.length ? "public, s-maxage=2592000, stale-while-revalidate=604800" : "public, s-maxage=86400");
       return res.status(200).json({ site, pages: pages.length, cands: cands.slice(0, 800).map(c => [c.label, c.url]) });
     }
-    if (req.method === "GET") { const { menus } = await readMenus(FILE); return res.status(200).json({ photos: menus }); }
+    if (req.method === "GET") { const { menus } = await readMenus(FILE); res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=86400"); return res.status(200).json({ photos: menus }); }
     if (req.method !== "POST") return res.status(405).json({ error: "Use GET or POST." });
     const b0 = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
     if (b0.mode === "search") return searchMode(b0, res);

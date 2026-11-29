@@ -1381,7 +1381,8 @@ function ohState(str,now=new Date()){const P=ohParse(str);if(!P)return null;if(P
  if(cur){const left=cur[1]-m;return left<=60?{cls:"y",t:"Closes soon · "+fmt(cur[1])}:{cls:"g",t:"Open until "+fmt(cur[1])}}
  const nx=(td||[]).filter(([a])=>a>m).sort((x,y)=>x[0]-y[0])[0];
  return{cls:"r",t:nx?"Closed · opens "+fmt(nx[0]):"Closed now"}}
-(()=>{const add=()=>document.querySelectorAll(".row[data-e],.row[data-r]").forEach(r=>{if(r.dataset.oh)return;const nm=r.querySelector(".nm");if(!nm)return;r.dataset.oh="1";
+// Open/closed pills on list rows are off: hours only exist for some places, so showing them on a few rows was inconsistent. Hours stay on the restaurant page.
+(()=>{const add=()=>document.querySelectorAll(".row[data-ohx]").forEach(r=>{if(r.dataset.oh)return;const nm=r.querySelector(".nm");if(!nm)return;r.dataset.oh="1";
   const name=nm.textContent.replace(/^♥\s*/,"").trim(),k=norm(name),x=((st.snear&&st.snear.items)||[]).concat((st.near&&st.near.items)||[]).find(o=>norm(o.name)===k&&o.hours);if(!x)return;
   const s=ohState(x.hours);if(!s)return;const sub=[...r.querySelectorAll(".mu")].find(e=>!e.closest(".t"));if(sub)sub.insertAdjacentHTML("beforeend",` <span class="oh ${s.cls}">${s.t}</span>`)});
  new MutationObserver(add).observe(document.body,{childList:true,subtree:true})})();

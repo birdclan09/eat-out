@@ -309,6 +309,8 @@ html.th-l body.brand .hrow #inf-t>.av.lg:not(.sq) img,html.th-l body.brand .hrow
 /* Select bar with items picked: two rows — Add to meal + Favorite, then Verify online + Cancel */
 #vbar.two{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}#vbar.two button{flex:none;min-width:0}
 #vbar #vfav{background:var(--card);color:var(--accent);border:1.5px solid var(--accent)}
+/* Toasts show above full-screen sheets (Meal, Search) and dialogs */
+.toast{z-index:4500!important}
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head><body><div id="app"></div>
 <nav class="tabs" id="tabs">

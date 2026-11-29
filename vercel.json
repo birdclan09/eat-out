@@ -48,6 +48,10 @@
     {
       "source": "/api/photos",
       "destination": "/api/media?k=photos"
+    },
+    {
+      "source": "/api/img",
+      "destination": "/api/media?k=img"
     }
   ]
 }

@@ -122,17 +122,24 @@ const wdByName = async n => {
   } catch (e) {}
   return "";
 };
+// Never let one slow source eat the whole time limit: give each a cap and resolve to null when it runs out.
+const cap = (p, ms) => Promise.race([Promise.resolve(p).catch(() => null), new Promise(r => setTimeout(() => r(null), ms))]);
 module.exports = async (req, res) => {
   const n = String(req.query.n || "").trim().slice(0, 60), ll = String(req.query.ll || "").split(",").map(Number);
   if (n.length >= 2 && !req.query.d && !req.query.wd) {
+    // All sources start at once (website icon, Wikidata logo, image search); the best one that answers in time wins.
+    const siteP = cap(siteByName(n, ll[0], ll[1]), 6000);
+    const siP = siteP.then(st => st ? cap(fromSite(st, 256), 9000) : null);
+    const favP = siteP.then(st => st ? cap(getImg(`https://www.google.com/s2/favicons?domain=${st}&sz=256`, 1200), 6000) : null);
+    const wdP = cap(wdByName(n).then(q => q ? fromWikidata(q) : null), 10000);
+    const isP = cap(byImageSearch(n), 16000);
     let img = null;
-    const site = await siteByName(n, ll[0], ll[1]);
-    let si = site ? await fromSite(site, 256) : null;
+    const si = await siP;
     if (si && si.w >= 256) img = si;
-    if (!img) { const q = await wdByName(n); if (q) img = await fromWikidata(q); }
-    if (!img) img = si || (site && await getImg(`https://www.google.com/s2/favicons?domain=${site}&sz=256`, 1200));
-    if (!img) img = await byImageSearch(n);
-    if (!img) { res.setHeader("Cache-Control", "s-maxage=86400"); return res.status(404).end(); }
+    if (!img) img = await wdP;
+    if (!img) img = await isP;
+    if (!img) img = si || await favP;
+    if (!img) { res.setHeader("Cache-Control", "s-maxage=3600"); return res.status(404).end(); }
     res.setHeader("Content-Type", img.ct);
     res.setHeader("Cache-Control", "public, max-age=604800, s-maxage=2592000");
     return res.status(200).send(img.b);
@@ -143,12 +150,13 @@ module.exports = async (req, res) => {
   if (!okD && !wd) return res.status(400).end();
   // Sharpest first: a large app icon from the site, then the vector logo on Wikidata (drawn at 512 px), then whatever the site has.
   let img = null, site = null;
-  if (okD) { site = await fromSite(d, 256); if (site && site.w >= 256) img = site; }
+  if (okD) { site = await cap(fromSite(d, 256), 12000); if (site && site.w >= 256) img = site; }
   const nm = String(req.query.n || "").trim().slice(0, 60);
-  if (!img) { const q = wd || (nm.length >= 2 ? await wdByName(nm) : ""); if (q) img = await fromWikidata(q); }
+  if (!img) { const q = wd || (nm.length >= 2 ? await cap(wdByName(nm), 5000) : ""); if (q) img = await cap(fromWikidata(q), 8000); }
   if (!img && site) img = site;
-  if (!img && okD) img = await getImg(`https://www.google.com/s2/favicons?domain=${d}&sz=256`, 1200);
-  if (!img) { res.setHeader("Cache-Control", "s-maxage=86400"); return res.status(404).end(); }
+  if (!img && okD) img = await cap(getImg(`https://www.google.com/s2/favicons?domain=${d}&sz=256`, 1200), 6000);
+  if (!img && nm.length >= 2) img = await cap(byImageSearch(nm), 14000);
+  if (!img) { res.setHeader("Cache-Control", "s-maxage=3600"); return res.status(404).end(); }
   res.setHeader("Content-Type", img.ct);
   res.setHeader("Cache-Control", "public, max-age=604800, s-maxage=2592000");
   res.status(200).send(img.b);

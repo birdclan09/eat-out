@@ -3060,8 +3060,8 @@
  "subway": {
   "name": "Subway",
   "site": "subway.com",
-  "t": "2026-11-29T21:11:09.539Z",
-  "n": 40,
+  "t": "2026-11-29T21:11:15.489Z",
+  "n": 46,
   "p": {
    "grilledchicken": "https://fastfoodnutrition.org/item-photos/full/176047891763942.png",
    "sweetonionteriyakichickenchicken": "https://tb-static.uber.com/prod/image-proc/processed_images/46baf9b84b45c59a55e93fed5545954a/c67fc65e9b4e16a553eb7574fba090f1.jpeg",
@@ -3102,7 +3102,13 @@
    "oatmealraisincookie": "https://cookiecorner.food.blog/wp-content/uploads/2022/06/c80c1e0b0d06c854e592fcbe2883a20c.jpg",
    "6inchartisanitalianbread": "https://milkandpop.com/wp-content/uploads/2021/02/subway-bread-11.jpg",
    "6inchspicyitalian": "https://subway-eg.com/wp-content/uploads/2024/06/Spicy-Italian-6-inch.jpg",
-   "6inchartisanflatbread": "https://www.lemon8-app.com/seo/image?item_id=7300710597682332166&index=2&sign=703f644c3a53507f9020989f11f434f0"
+   "6inchartisanflatbread": "https://www.lemon8-app.com/seo/image?item_id=7300710597682332166&index=2&sign=703f644c3a53507f9020989f11f434f0",
+   "whitechipmacadamianutcookie": "https://subwayisfresh.com.sg/wp-content/uploads/2022/02/Sides-White-Macadamia-Cookie.jpg",
+   "sweetonionteriyakisandwich": "https://makethebestofeverything.com/wp-content/uploads/2018/02/sweet-onion-teriyaki-chicken-sandwich.jpg",
+   "doublechocolatecookie": "https://subwayisfresh.com.sg/wp-content/uploads/2022/02/Sides-Double-Chocolate-Cookie.jpg",
+   "bajachipotlesandwich": "https://newsroom.subway.com/download/Subway+W1_Baja+Chipotle+Chicken_009.jpg",
+   "naturallyflavoredraspberrycheesecakecookie": "https://subwayisfresh.com.sg/wp-content/uploads/2025/09/Raspberry-Cheesecake-Cookie.png",
+   "mayonnaisesandwich": "https://mortadellahead.com/wp-content/uploads/2022/11/subway-tuna-sandwich-recipe-jpg.webp"
   },
   "th": {
    "grilledchicken": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRM_bhk6RhLDaf4WLgbF_-RHGE80nD4mq2t58uVPYVMtw&s=10",
@@ -3144,9 +3150,17 @@
    "oatmealraisincookie": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6ADkPY5YyNVi-VR_piHhl7u2jGUNvXaqBH8EwEz0YkA&s=10",
    "6inchartisanitalianbread": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjsXgIz_zm78LlhoV__hGLp18IRCOmM04pfP42b5aTDA&s=10",
    "6inchspicyitalian": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQp6f_LacL0BvK5_jYgbKN5Z-gjsWwUwxEHkSG5c_HowQ&s=10",
-   "6inchartisanflatbread": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWvppJS3G1KCSFNFB5M2QBUPCH5aT9aDJSyDt6Vsg5Dg&s=10"
+   "6inchartisanflatbread": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWvppJS3G1KCSFNFB5M2QBUPCH5aT9aDJSyDt6Vsg5Dg&s=10",
+   "whitechipmacadamianutcookie": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSioVnci9Y9AHyzHkMpwH4HaDlGxaOzdg6rUfAOncRU4Q&s=10",
+   "sweetonionteriyakisandwich": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxL7V6TACuTdUSNbeXQTRFwFM_8WW090vo_EtOCdTpow&s=10",
+   "doublechocolatecookie": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAskSbxPAnJXIkjNe0S0UhcMaodT60K1z3vPbAH2BOLg&s=10",
+   "bajachipotlesandwich": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1cnCG3bd8l95XMA06iryj0jdxBcJdCAfSLgEhq-w4dg&s=10",
+   "naturallyflavoredraspberrycheesecakecookie": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYFlStpkpNbOGeak1P5kuJAwM0FhnDS57MnYQiNv6ZMA&s=10",
+   "mayonnaisesandwich": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdVhfRa3AJbnvqL-BeuYAFkSxwM-sv4kQcsz8m3bNPCg&s=10"
   },
-  "miss": {},
+  "miss": {
+   "tomatoes3wheels": "2026-11-29T21:11:13.501Z"
+  },
   "src": "search"
  }
 }

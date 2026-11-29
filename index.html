@@ -841,6 +841,45 @@ async function shRun(body,label){SH.busy=true;SH.note="";const sr=body.mode==="s
   else ver={ok:false,why:"no source to compare with"};
   st.rev={name:SH.name,items:its,notes:nt,source:j.source,replace:!!body.replace,held,ver};SH.note="";SH.step=4;SH.msg="Done";shDraw();for(let k=0;k<120&&PGL.p<1;k++)await new Promise(r=>setTimeout(r,100));await new Promise(r=>setTimeout(r,700))}catch(e){SH.note=e.message}
 SH.busy=false;clearInterval(SH.tm);shDraw()}
+/* ---- Fill Nearby Chains: runs the same Online Import + verify check on every nearby chain that has no menu yet.
+   Saves only restaurant-own sources; items that fail the check are left out (same rule as the review screen). ---- */
+const BF={list:null,busy:false,stop:false,msg:"",res:(()=>{try{return JSON.parse(localStorage.getItem("eo_bf")||"null")}catch(e){return null}})()};
+const bfHave=n=>!!supOf(n)||ITEMS.some(o=>norm(o.r)===norm(n));
+const bfKeep=()=>{try{localStorage.setItem("eo_bf",JSON.stringify(BF.res))}catch(e){}};
+function bfDraw(){const el=$("#bf");if(!el)return;const L=BF.list,sel=L?L.filter(x=>x.on):[],R=BF.res;
+ let h=`<b>Fill Nearby Chains</b><div class="mu" style="margin-top:4px">Finds chain restaurants within 5 miles that have no menu yet, then runs Search Online and the source check on each one. Only menus from the restaurant’s own website are saved.</div>`;
+ if(BF.busy)h+=`<div style="margin-top:10px;font-weight:600">${esc(BF.msg)}</div><div class="mu" style="margin-top:4px">Keep this screen open and your phone awake. Each chain takes about 1–3 minutes.</div><button class="pri" id="bf-stop">Stop after this one</button>`;
+ else if(L){h+=L.length?`<div class="mu" style="margin-top:8px">${L.length} chain${L.length>1?"s":""} without a menu. Each run used close to $1 in Anthropic credits in your past imports, so the ${sel.length} selected could cost up to about $${sel.length}.</div><button class="frow" id="bf-all" style="margin:8px 0 0">${sel.length===L.length?"Deselect All":"Select All"}</button>`+L.map((x,i)=>`<label class="pk"><input type="checkbox" data-i="${i}"${x.on?" checked":""}><span class="nm">${esc(x.name)}</span><span class="mu">${x.mi.toFixed(1)} mi</span></label>`).join("")+`<button class="pri" id="bf-go"${sel.length?"":" disabled"}>Import ${sel.length} Selected</button>`:`<div class="mu" style="margin-top:8px">Every chain within 5 miles already has a menu.</div>`}
+ else h+=`<button class="pri" id="bf-find">Find Chains</button>`;
+ if(BF.busy||!L)h+=BF.msg&&!BF.busy?`<div class="mu" style="margin-top:8px">${esc(BF.msg)}</div>`:"";
+ if(R&&R.rows&&R.rows.length){const ic={saved:["Saved","#2e9d63"],skip:["Skipped","var(--mute)"],fail:["Error","#c4483a"]};h+=`<div class="sec">Last run · ${esc(new Date(R.t).toLocaleString())}</div>`+R.rows.map(r=>`<div class="pk" style="align-items:flex-start"><b style="flex:none;width:64px;font-size:13px;color:${(ic[r.s]||["",""])[1]}">${(ic[r.s]||[""])[0]}</b><span class="nm">${esc(r.name)}<br><span class="mu">${esc(r.why)}</span></span></div>`).join("")+(BF.busy?"":`<button class="frow" id="bf-clr" style="margin-top:8px">Clear results</button>`)}
+ el.innerHTML=h;
+ const on=(id,f)=>{const b=$("#"+id);if(b)b.onclick=f};
+ on("bf-find",bfFind);on("bf-go",bfRun);on("bf-stop",()=>{BF.stop=true;BF.msg="Stopping after this chain…";bfDraw()});
+ on("bf-all",()=>{const all=sel.length!==L.length;L.forEach(x=>x.on=all);bfDraw()});on("bf-clr",()=>{BF.res=null;bfKeep();bfDraw()});
+ el.querySelectorAll("input[data-i]").forEach(c=>c.onchange=()=>{L[+c.dataset.i].on=c.checked;bfDraw()})}
+async function bfFind(){BF.msg="Looking for chains near you…";BF.list=null;bfDraw();
+ try{const j=await nearby(ME.la,ME.lo,8047),seen=new Set();
+  BF.list=(j.items||[]).filter(x=>x.wd&&x.mi<=5&&!bfHave(x.name)&&!seen.has(x.wd)&&seen.add(x.wd)).map(x=>({name:x.name,mi:x.mi,on:true}));BF.msg=""}
+ catch(e){BF.msg="Couldn’t load nearby restaurants: "+(e.message||e)}bfDraw()}
+async function bfOne(name){
+ const j=await apiS("/api/import",{name,mode:"search",near:near()},o=>{BF.msg=BF.pre+(o.msg||"Working")+"…";bfDraw()});
+ const u=j.source&&j.source.url,its=j.items||[];
+ if(!its.length)return{s:"skip",why:"No official nutrition numbers found."};
+ if(!u||!offSrc(name,u))return{s:"skip",why:"Numbers came from "+(u?host(u):"an unknown page")+", not the restaurant’s own site. Not saved."};
+ BF.msg=BF.pre+"Checking "+its.length+" items against the source…";bfDraw();
+ const v=await api("/api/verify",{mode:"url",url:u,items:its.map(i=>[i.n,i.cal,i.p,i.cb,i.f])}),bad=new Set((v.problems||[]).map(q=>q.i)),ok=its.filter((_,x)=>!bad.has(x));
+ if(!ok.length)return{s:"skip",why:"No items passed the source check. Not saved."};
+ if(bfHave(name))return{s:"skip",why:"A menu was added while this ran. Not changed."};
+ await supSave(name,ok,{url:u,kind:j.source.kind||"link",official:true},false,{ok:true,n:v.checked,held:bad.size,kept:0});
+ return{s:"saved",why:ok.length+" item"+(ok.length>1?"s":"")+" saved from "+host(u)+(bad.size?" · "+bad.size+" left out (didn’t match the source)":"")+"."}}
+async function bfRun(){const L=BF.list.filter(x=>x.on);if(!L.length)return;
+ if(!confirm(`Import ${L.length} chain${L.length>1?"s":""}? This could use up to about $${L.length} in Anthropic credits.`))return;
+ BF.busy=true;BF.stop=false;BF.res={t:Date.now(),rows:[]};bfKeep();
+ for(let k=0;k<L.length&&!BF.stop;k++){const x=L[k];BF.pre=`${k+1} of ${L.length} · ${x.name}: `;BF.msg=BF.pre+"Starting…";bfDraw();
+  let r;try{r=await bfOne(x.name)}catch(e){r={s:"fail",why:String(e.message||e).slice(0,160)}}
+  BF.res.rows.push({name:x.name,...r});bfKeep();bfDraw()}
+ const n=BF.res.rows.filter(r=>r.s==="saved").length;BF.busy=false;BF.list=null;BF.msg=(BF.stop?"Stopped. ":"Done. ")+n+" of "+BF.res.rows.length+" saved.";applySup();bfDraw();toast(BF.msg)}
 let isDupF=()=>false;
 function shDraw(){const s=$("#sheet");if(!s)return;isDupF=()=>false;const name=SH.name,r=st.rev&&st.rev.name===name?st.rev:null,H=SH.hand||{};
  const TABS=[["search","Online"],["link","Link"],["file","File Import"],["hand","Manual Entry"]],note=SH.note?`<div class="mu" style="margin-top:12px">${esc(SH.note)}</div>`:"";
@@ -1034,11 +1073,11 @@ function render(){
  }
  if(st.tab==="me"){const gr=(id,t,s,v,ph)=>`<label class="rv" style="border-top:1px solid var(--line)"><span>${t}<br><span class="mu">${s}</span></span><input class="gin" id="${id}" type="number" inputmode="numeric" min="0" placeholder="${ph}" value="${v||""}"></label>`;
   h=`<h1>Profile</h1><div class="sub">Your daily macro targets</div><div class="tgs"><div class="tg" style="background:#b07a1f"><b>${GOAL.c||"–"}</b><span>calories</span></div><div class="tg" style="background:#1f6f4a"><b>${GOAL.p||"–"}</b><span>g protein</span></div><div class="tg" style="background:#3a6fb0"><b>${GOAL.cb||"–"}</b><span>g carbs</span></div><div class="tg" style="background:#c4483a"><b>${GOAL.f||"–"}</b><span>g fat</span></div></div><div class="supbox" style="margin:0 0 12px">${gr("g-c","Calories","per day",GOAL.c,"Not set")}${gr("g-p","Protein","grams per day",GOAL.p,"180")}${gr("g-cb","Carbs","grams per day",GOAL.cb,"Not set")}${gr("g-f","Fat","grams per day",GOAL.f,"Not set")}<button class="pri" id="g-save">Save targets</button><div class="mu" style="margin-top:8px">Protein is used for the meal goal bar and the “% of your protein goal” on each food. Calories, carbs and fat show in your meal when set. Leave a box empty to turn it off (protein goes back to 180 g).</div></div>
-  <div class="supbox" style="margin:0"><b>Account</b><div class="mu" style="margin-top:4px">Your favorites, meal and targets are saved on the server so every device matches. Real sign-in comes later.</div><div id="sy-msg" style="margin-top:10px;font-weight:600">${esc(syLabel())}</div>
+  <div class="supbox" style="margin:0 0 12px" id="bf"></div><div class="supbox" style="margin:0"><b>Account</b><div class="mu" style="margin-top:4px">Your favorites, meal and targets are saved on the server so every device matches. Real sign-in comes later.</div><div id="sy-msg" style="margin-top:10px;font-weight:600">${esc(syLabel())}</div>
   <input class="search" id="sy-key" type="password" autocomplete="off" autocapitalize="off" placeholder="Edit key (once per device)" style="margin-top:10px"><button class="pri" id="sy-go">Connect and sync</button></div><div class="supbox" style="margin:12px 0 0"><b>Appearance</b><div class="mu" style="margin-top:4px">Auto follows your iPhone’s light and dark setting.</div><div class="thp" id="thp">${[["auto","Auto"],["light","Light"],["dark","Dark"]].map(([k,n])=>`<button data-k="${k}" class="${(localStorage.getItem("eoTheme")||"auto")===k?"on":""}">${n}</button>`).join("")}</div></div><div class="supbox" style="margin:12px 0 0"><b>App icon</b><div class="mu" style="margin-top:4px">Pick the Home Screen icon. iPhone only changes it when you add the app to your Home Screen again.</div><div class="icp" id="icp">${[["red","Red"],["blue","Blue"],["dark","Dark"]].map(([k,n])=>`<button data-k="${k}" class="${(localStorage.getItem("eoIcon")||"red")===k?"on":""}"><img src="/icons/${k}/thumb.png?v=7" alt="">${n}</button>`).join("")}</div><div id="icp-msg" class="mu" style="margin-top:10px"></div></div><div class="supbox" style="margin:12px 0 0"><b>Preview</b><div class="mu" style="margin:4px 0 0">Plays the menu-search animation with made-up timing. It searches nothing and uses no API.</div><button class="pri" id="demo-go" style="margin-top:10px">Preview search animation</button></div>`}
  if(st.tab==="fav"){h=`<h1>Favorites</h1><div class="sub">Foods, restaurants and meals you've saved</div><div class="seg" id="fseg"><button data-k="foods">Foods</button><button data-k="rest">Restaurants</button><button data-k="meals">Meals</button><button data-k="added">Added</button></div><button class="frow" id="fsort" style="margin:0 0 10px"></button><div id="fl"></div>`}
  if(st.tab==="find"){h=`<h1>Search</h1><div class="sub">Find nearby restaurants by name or by food</div><div class="sr"><input class="search" id="fq" placeholder="Smoothie, Five Guys, Burrito…" value="${esc(st.iq)}" autocapitalize="off" autocorrect="off" enterkeyhint="search"><button class="sgo" id="fq-go" aria-label="Search"><i data-ic="srch"></i></button></div><div id="rr"></div><div id="pc"></div><div id="fr"></div><div id="wr"></div>`}
- app.innerHTML=h;wire();supWire();favWire();infWire();window.scrollTo(0,0);
+ app.innerHTML=h;wire();supWire();favWire();infWire();if(st.tab==="me")bfDraw();window.scrollTo(0,0);
 }
 function wire(){
  if(st.tab==="rest"&&!st.view&&!st.web&&!st.cv){

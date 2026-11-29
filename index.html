@@ -243,7 +243,7 @@ html.th-l body.brand .hrow:has(#inf-t.open) h1>*,html.th-l body.brand .hrow:has(
 html.th-l body.brand .hrow:has(#inf-t.open) .nm{color:#1a1a18!important;white-space:normal!important;padding-bottom:0}
 html.th-l body:has(.hrow #inf-t.open).brand #inf-b:not([hidden]){border:0!important;border-radius:0 0 26px 26px!important;background:linear-gradient(180deg,#fff 0%,color-mix(in srgb,var(--brand) 6%,#fff) 100%)!important;box-shadow:0 10px 16px #0000001f!important;padding-top:2px}
 html.th-l body.brand .hrow:has(#inf-t.open) .heart{position:absolute!important;top:12px!important;left:14px!important;right:auto!important;grid-column:auto!important;grid-row:auto!important;margin:0!important}
-.swu.flip{flex-direction:row-reverse}.swu.flip.R{background:#d9434a}.swu.sel.L{background:#2f6fd9}.swu.sel.go.L{background:#3d82f2}.swu.flip.L{background:#2f9e5f}.swu.flip.go.R{background:#ec3e48}.swu.flip.go.L{background:#24b36a}.swu.flip.R .add,.swu.flip.L .fav{opacity:0}.swu.flip.R .fav,.swu.flip.L .add{opacity:.9}.swu.flip.go.R .fav,.swu.flip.go.L .add{opacity:1}
+.swu.flip{flex-direction:row-reverse}.swu.flip.R{background:#d9434a}.swu.sel.R{background:#2f6fd9}.swu.sel.go.R{background:#3d82f2}.swu.flip.L{background:#2f9e5f}.swu.flip.go.R{background:#ec3e48}.swu.flip.go.L{background:#24b36a}.swu.flip.R .add,.swu.flip.L .fav{opacity:0}.swu.flip.R .fav,.swu.flip.L .add{opacity:.9}.swu.flip.go.R .fav,.swu.flip.go.L .add{opacity:1}
 html.th-l body.brand .hrow:has(#inf-t.open){row-gap:0!important;grid-template-rows:auto!important}
 html.th-l body.brand .hrow:has(#inf-t.open) .nm{line-height:1.4!important;padding-bottom:6px!important;font-size:inherit!important;align-self:end}
 html.th-l body.brand .hrow:has(#inf-t.open) h1>.av{align-self:end}
@@ -1487,15 +1487,15 @@ function ohState(str,now=new Date()){const P=ohParse(str);if(!P)return null;if(P
   const s=ohState(x.hours);if(!s)return;const sub=[...r.querySelectorAll(".mu")].find(e=>!e.closest(".t"));if(sub)sub.insertAdjacentHTML("beforeend",` <span class="oh ${s.cls}">${s.t}</span>`)});
  new MutationObserver(add).observe(document.body,{childList:true,subtree:true})})();
 </script><script>
-/* Swipe a row: foods: right = add to meal, left = select (menu lists; favorite elsewhere). Restaurants: left = compare, right = favorite.
+/* Swipe a row: foods: right = select (opens Select mode on menu lists; add to meal elsewhere), left = favorite. Restaurants: left = compare, right = favorite.
    A colored panel with an icon and words shows behind the row while swiping; past the line it says "Release to …". */
 (()=>{let S=null,block=false,U=null;
  const isFavRow=r=>{const f=r.querySelector("[data-fav],[data-rfav]");if(f)return f.classList.contains("on");const nm=r.querySelector(".nm");return !!(nm&&/^♥/.test(nm.textContent))};
  const acts=r=>{const cmp=r.querySelector("[data-s]"),add=r.querySelector("[data-add]")||cmp,fav=r.querySelector("[data-fav],[data-rfav]"),nm=r.querySelector(".nm"),isR=r.matches(".row[data-e],.row[data-r]");
-  const addF=add?()=>add.click():null,favF=fav?()=>fav.click():isR&&nm?()=>{const name=nm.textContent.replace(/^♥\s*/,"").replace(/\s*\d+$/,"").trim(),on=toggleFavR(name,"");const t=nm.firstChild;if(t&&t.nodeType===3){t.textContent=(on?"♥ ":"")+t.textContent.replace(/^♥\s*/,"")}toast(on?"Added "+name+" to Favorites":"Removed "+name+" from Favorites")}:null,c=!!cmp&&add===cmp,flip=c&&!!addF,sid=+r.dataset.sid,selF=!isR&&sid&&r.closest("#items")&&st.tab==="rest"&&(st.web||st.view)?()=>selStart(sid):null;return{cmp:c,flip,addF,favF,sel:!!selF,right:flip?favF:addF,left:flip?addF:(selF||favF)}};
+  const addF=add?()=>add.click():null,favF=fav?()=>fav.click():isR&&nm?()=>{const name=nm.textContent.replace(/^♥\s*/,"").replace(/\s*\d+$/,"").trim(),on=toggleFavR(name,"");const t=nm.firstChild;if(t&&t.nodeType===3){t.textContent=(on?"♥ ":"")+t.textContent.replace(/^♥\s*/,"")}toast(on?"Added "+name+" to Favorites":"Removed "+name+" from Favorites")}:null,c=!!cmp&&add===cmp,flip=c&&!!addF,sid=+r.dataset.sid,selF=!isR&&sid&&r.closest("#items")&&st.tab==="rest"&&(st.web||st.view)?()=>selStart(sid):null;return{cmp:c,flip,addF,favF,sel:!!selF,right:flip?favF:(selF||addF),left:flip?addF:favF}};
  const under=(r,a)=>{const b=r.getBoundingClientRect(),cs=getComputedStyle(r),u=document.createElement("div");u.className="swu"+(a.flip?" flip":"")+(a.sel?" sel":"");
   u.style.cssText=`top:${b.top+scrollY}px;left:${b.left+scrollX}px;width:${b.width}px;height:${b.height}px;border-radius:${cs.borderRadius}`;
-  const fv=isFavRow(r);u.dataset.rl=a.cmp?(r.querySelector("[data-s].on")?"Remove compare":"Compare"):"Add to meal";u.innerHTML=(a.addF?`<div class="swa add"><b>${a.cmp?"⇄":"＋"}</b><span>${u.dataset.rl}</span></div>`:'<div></div>')+(a.sel?`<div class="swa fav"><span>Select</span><b>✓</b></div>`:a.favF?`<div class="swa fav"><span>${fv?"Unfavorite":"Favorite"}</span><b>${fv?"♡":"♥"}</b></div>`:'<div></div>');
+  const fv=isFavRow(r);u.dataset.rl=a.cmp?(r.querySelector("[data-s].on")?"Remove compare":"Compare"):a.sel?"Select":"Add to meal";u.innerHTML=(a.addF||a.sel?`<div class="swa add"><b>${a.cmp?"⇄":a.sel?"✓":"＋"}</b><span>${u.dataset.rl}</span></div>`:'<div></div>')+(a.favF?`<div class="swa fav"><span>${fv?"Unfavorite":"Favorite"}</span><b>${fv?"♡":"♥"}</b></div>`:'<div></div>');
   document.body.appendChild(u);r.classList.add("swing");return u};
  const clear=()=>{if(U){const u=U;U=null;u.style.opacity=0;setTimeout(()=>u.remove(),220)}};
  document.addEventListener("touchstart",e=>{if(st.sel)return;const r=e.target.closest(".row");if(!r||e.touches.length>1||e.target.closest("input,.chips,.tps,#map"))return;const a=acts(r);if(!a.left&&!a.right)return;const t=e.touches[0];S={r,a,x:t.clientX,y:t.clientY,dx:0,dir:0}},{passive:true});
@@ -1505,7 +1505,7 @@ function ohState(str,now=new Date()){const P=ohParse(str);if(!P)return null;if(P
   S.r.style.transition="none";S.r.style.transform=`translateX(${v}px)`;
   if(U){const go=Math.abs(v)>80,ad=U.querySelector(".add"),fv=U.querySelector(".fav");U.classList.toggle("R",v>0);U.classList.toggle("L",v<0);U.classList.toggle("go",go);
    if(ad){const rl=U.dataset.rl;ad.querySelector("span").textContent=(S.a.flip?v<-80:v>80)?(rl==="Add to meal"?"Release to add":"Release to "+rl.toLowerCase()):rl}
-   if(fv){const on=isFavRow(S.r),past=S.a.flip?v>80:v<-80;fv.querySelector("span").textContent=S.a.sel?(past?"Release to select":"Select"):past?(on?"Release to unfavorite":"Release to favorite"):(on?"Unfavorite":"Favorite")}}},{passive:false});
+   if(fv){const on=isFavRow(S.r),past=S.a.flip?v>80:v<-80;fv.querySelector("span").textContent=past?(on?"Release to unfavorite":"Release to favorite"):(on?"Unfavorite":"Favorite")}}},{passive:false});
  const end=ok=>{if(!S)return;const {r,a,dx}=S;S=null;r.style.transition="transform .22s";r.style.transform="";setTimeout(()=>r.classList.remove("swing"),230);clear();
   if(ok){if(dx>80&&a.right)a.right();else if(dx<-80&&a.left)a.left()}if(Math.abs(dx)>10){block=true;setTimeout(()=>block=false,350)}};
  document.addEventListener("touchend",()=>end(true));document.addEventListener("touchcancel",()=>end(false));

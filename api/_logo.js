@@ -77,8 +77,27 @@ const logoCands = (html, base, n) => {
   };
   imgs(head, "header");
   imgs(html.slice(0, 120000), "page");
+  // A logo made for dark backgrounds (white text) is invisible on a white tile: try the usual dark-text file names first.
+  const LIGHT = /(on[-_]?dark|[-_]white|[-_]light|[-_]inverse|[-_]reversed?|[-_]knockout)(?=[-_.])/i;
+  for (let i = out.length - 1; i >= 0; i--) {
+    const u = out[i].u; if (!LIGHT.test(u)) continue;
+    const g = [u.replace(/on([-_]?)dark/i, "on$1light"), u.replace(/([-_])white/i, "$1black"), u.replace(/([-_])white/i, "$1dark"), u.replace(/([-_])light/i, "$1dark"), u.replace(/([-_])(inverse|reversed?|knockout)/i, ""), u.replace(LIGHT, "")].filter(x => x !== u);
+    out.splice(i, 0, ...g.map(x => ({ u: x, why: out[i].why + "-darkvariant" })));
+  }
   const seen = new Set();
-  return out.filter(c => c.u && !seen.has(c.u) && seen.add(c.u) && !/sprite|placeholder|loader|spinner|favicon|apple-touch|payment|visa|mastercard|doordash|ubereats|grubhub|yelp|facebook|instagram|google/i.test(c.u)).slice(0, 6);
+  return out.filter(c => c.u && !seen.has(c.u) && seen.add(c.u) && !/sprite|placeholder|loader|spinner|favicon|apple-touch|payment|visa|mastercard|doordash|ubereats|grubhub|yelp|facebook|instagram|google/i.test(c.u)).slice(0, 10);
+};
+// Is an SVG drawn only in very light colors (white logo for dark backgrounds)?
+const svgIsLight = t => {
+  const cs = [...t.matchAll(/(?:fill|stroke|stop-color|color)\s*[:=]\s*["']?\s*(#[0-9a-f]{3,8}|rgba?\([^)]*\)|white|black)/gi)].map(m => m[1].toLowerCase()).filter(c => !/none|transparent/.test(c));
+  if (!cs.length) return false;
+  const lum = c => { if (c === "white") return 1; if (c === "black") return 0; let r, g, b; if (c[0] === "#") { let h = c.slice(1); if (h.length <= 4) h = h.split("").map(x => x + x).join(""); r = parseInt(h.slice(0, 2), 16); g = parseInt(h.slice(2, 4), 16); b = parseInt(h.slice(4, 6), 16); } else { [r, g, b] = (c.match(/[\d.]+/g) || [0, 0, 0]).map(Number); } return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255; };
+  return cs.every(c => lum(c) > 0.82);
+};
+// Put a light logo on a dark rounded square so it can be seen on the app's white tiles.
+const onDark = img => {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100"><rect width="100" height="100" fill="#1f1f1d"/><image x="10" y="10" width="80" height="80" preserveAspectRatio="xMidYMid meet" href="data:${img.ct.split(";")[0]};base64,${img.b.toString("base64")}" xlink:href="data:${img.ct.split(";")[0]};base64,${img.b.toString("base64")}"/></svg>`;
+  return { b: Buffer.from(svg), ct: "image/svg+xml", w: 0, why: (img.why || "") + "-ondark" };
 };
 const logoFromSite = async (d, n, dbg) => {
   for (const base of [`https://${d}/`, `https://www.${d}/`]) {
@@ -93,7 +112,8 @@ const logoFromSite = async (d, n, dbg) => {
         img.w = widthOf(img.b);
         if (img.w && img.w < 48) continue;
         img.why = x.why;
-        return img;
+        const light = /svg/.test(img.ct) ? svgIsLight(img.b.toString("utf8")) : /(on[-_]?dark|[-_]white|[-_]inverse|[-_]reversed?|[-_]knockout)(?=[-_.])/i.test(x.u);
+        return light ? onDark(img) : img;
       }
       return null;
     } catch (e) {}
@@ -216,12 +236,13 @@ module.exports = async (req, res) => {
     const siteP = cap(siteByName(n, ll[0], ll[1]), 6000);
     const siP = siteP.then(st => st ? cap(fromSite(st, 256), 9000) : null);
     const favP = siteP.then(st => st ? cap(getImg(`https://www.google.com/s2/favicons?domain=${st}&sz=256`, 1200), 6000) : null);
-    const wdP = cap(wdByName(n).then(q => q ? fromWikidata(q) : null), 10000);
+    const wdP = cap(Promise.resolve(siteP).then(() => wdByName(n)).then(q => q ? fromWikidata(q) : null), 10000);
     const isP = cap(byImageSearch(n), 16000);
     // A website was found: send the browser to Brandfetch for the brand's current official icon (it must load from their CDN).
     // If Brandfetch has no logo the app asks again with nobf=1 and gets the best one found here instead.
-    const st0 = await siteP;
-    if (st0 && !req.query.nobf && !SOCIAL.test(st0)) {
+    // Brandfetch only for known brands (a Wikidata entry with a logo): for small local places it just stores the site's tiny icon.
+    const st0 = await siteP, wdq = await cap(wdByName(n), 5000);
+    if (st0 && wdq && !req.query.nobf && !SOCIAL.test(st0)) {
       const dom = st0.split(".").slice(-2).join(".");
       res.setHeader("Cache-Control", "public, max-age=86400, s-maxage=604800");
       return res.redirect(302, `https://cdn.brandfetch.io/domain/${encodeURIComponent(dom)}/w/192/h/192/fallback/404/icon?c=${process.env.BRANDFETCH_CLIENT_ID || "1idV1osLGLw2CjgZvWv"}`);

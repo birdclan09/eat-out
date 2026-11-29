@@ -3,6 +3,8 @@ const gridFix = require("./_grid");
 // GET ?name=Five%20Guys&lat=..&lon=..  ->  { found, place:{name,addr,mi,la,lo,hours,phone,website,cuisine}, others:[...], count }
 const HOSTS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter"];
 module.exports = async (req, res) => {
+  // Hard time budget: the whole lookup answers within ~19 s (Vercel limit is 25 s, the app waits 26 s), so it never times out.
+  const T0 = Date.now(), BUDGET = 19000, left = () => BUDGET - (Date.now() - T0);
   res.setHeader("Cache-Control", "s-maxage=3600");
   const name = String(req.query.name || "").trim().slice(0, 60), la = +req.query.lat, lo = +req.query.lon;
   if (name.length < 2) return res.status(400).json({ error: "Missing restaurant name." });
@@ -16,6 +18,8 @@ module.exports = async (req, res) => {
     return { found: true, place: list[0], others: list.slice(1, 4).map(p => ({ name: p.name, addr: p.addr, mi: p.mi, la: p.la, lo: p.lo })), count: list.length, source };
   };
   const timed = async (u, opt, ms) => {
+    ms = Math.min(ms, left() - 300);
+    if (ms < 500) throw new Error("out of time");
     const c = new AbortController(), tm = setTimeout(() => c.abort(), ms);
     try { return await fetch(u, { ...opt, signal: c.signal }); } finally { clearTimeout(tm); }
   };
@@ -47,7 +51,7 @@ module.exports = async (req, res) => {
   const viaGeoapify = async () => {
     if (!key) return null;
     const u = `https://api.geoapify.com/v2/places?categories=catering.restaurant,catering.fast_food,catering.cafe&name=${encodeURIComponent(name)}&filter=circle:${lo},${la},${rad}&bias=proximity:${lo},${la}&limit=50&apiKey=${key}`;
-    const r = await timed(u, {}, 8000), j = await r.json().catch(() => null);
+    const r = await timed(u, {}, 6000), j = await r.json().catch(() => null);
     if (!r.ok || !j) throw new Error("Geoapify places " + r.status);
     const words = sq(name).split(/\s+/).filter(Boolean), list = [];
     for (const f of j.features || []) {
@@ -60,7 +64,7 @@ module.exports = async (req, res) => {
     const top = list[0];
     if (top.id) {
       try {
-        const d = await timed(`https://api.geoapify.com/v2/place-details?id=${encodeURIComponent(top.id)}&features=details&apiKey=${key}`, {}, 6000), dj = await d.json().catch(() => null);
+        const d = await timed(`https://api.geoapify.com/v2/place-details?id=${encodeURIComponent(top.id)}&features=details&apiKey=${key}`, {}, 4000), dj = await d.json().catch(() => null);
         if (d.ok && dj) for (const f of dj.features || []) {
           const p = f.properties || {};
           top.hours = top.hours || p.opening_hours || ""; top.phone = top.phone || (p.contact && p.contact.phone) || ""; top.website = top.website || p.website || "";
@@ -78,7 +82,7 @@ module.exports = async (req, res) => {
     const rx = name.replace(/[^A-Za-z0-9 ]/g, ".?");
     const q = `[out:json][timeout:12];nwr["amenity"~"^(restaurant|fast_food|cafe)$"]["name"~"${rx}",i](${bb});out center 300;`;
     const one = async u => {
-      const r = await timed(u, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json", "User-Agent": "eat-out-app/1.0 (personal nutrition finder)" }, body: "data=" + encodeURIComponent(q) }, 13000);
+      const r = await timed(u, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json", "User-Agent": "eat-out-app/1.0 (personal nutrition finder)" }, body: "data=" + encodeURIComponent(q) }, 9000);
       if (!r.ok) throw new Error(u.split("/")[2] + " " + r.status);
       return await r.json();
     };
@@ -160,8 +164,11 @@ module.exports = async (req, res) => {
   };
   const fillHours = async p => {
     if (!p || p.hours) return;
-    for (const f of [hoursGoogle, hoursSerper, hoursSite, hoursOsm]) {
-      try { const h = await f(p); if (h && h.hours) { p.hours = h.hours; p.phone = p.phone || h.phone || ""; p.website = p.website || h.website || ""; p.hoursFrom = f === hoursGoogle || f === hoursSerper ? "google" : f === hoursSite ? "website" : "osm"; return; } } catch (e) { /* try the next source */ }
+    const tag = f => f === hoursGoogle || f === hoursSerper ? "google" : f === hoursSite ? "website" : "osm";
+    const race = fs => Promise.any(fs.map(async f => { const h = await f(p); if (!h || !h.hours) throw new Error("none"); return [f, h]; }));
+    for (const group of [[hoursGoogle, hoursSerper], [hoursSite, hoursOsm]]) {
+      if (left() < 1500) break;
+      try { const [f, h] = await race(group); p.hours = h.hours; p.phone = p.phone || h.phone || ""; p.website = p.website || h.website || ""; p.hoursFrom = tag(f); return; } catch (e) { /* none in this group, try the next */ }
     }
   };
 
@@ -170,6 +177,8 @@ module.exports = async (req, res) => {
   try { out = await viaGeoapify(); } catch (e) { errs.push(String(e.message || e)); }
   if (!out) { try { out = await viaOverpass(); } catch (e) { errs.push(...(e.errors ? e.errors.map(x => x.message) : [e.message])); } }
   if (!out) { res.setHeader("Cache-Control", "no-store"); return res.status(502).json({ error: "Place lookup unreachable", detail: errs.join("; ").slice(0, 200) }); }
-  if (out.found) await fillHours(out.place);
+  if (out.found) { try { await fillHours(out.place); } catch (e) { /* the place still answers without hours */ } }
+  // Without hours, cache briefly so the next open tries again soon.
+  if (out.found && !out.place.hours) res.setHeader("Cache-Control", "s-maxage=300");
   res.status(200).json(out);
 };

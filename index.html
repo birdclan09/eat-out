@@ -302,6 +302,10 @@ html.th-l body.brand .hrow,html.th-l body.brand .hrow:has(#inf-t.open){column-ga
 html.th-l body.brand .hrow .chv{padding:0!important;margin-left:16px!important;line-height:1!important}
 /* Select mode: the check takes the + button's spot so the photo stays clear */
 #items .row.selm::after{display:none!important}#items .row.selm .addm{font-size:0!important;color:transparent!important;border-color:var(--ol)!important;background:var(--card)!important}#items .row.picked .addm{background:var(--accent)!important;border-color:var(--accent)!important}#items .row.picked .addm::before{content:"✓";font-size:20px;color:#fff;font-weight:800}
+/* Header logo tile: square logos fill the tile edge to edge; other shapes as large as fits */
+html.th-l body.brand .hrow #inf-t>.av.lg.sq,html.th-l body.brand .hrow:has(#inf-t.open) h1>.av.lg.sq{overflow:hidden}
+html.th-l body.brand .hrow #inf-t>.av.lg.sq img,html.th-l body.brand .hrow:has(#inf-t.open) h1>.av.lg.sq img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:0!important}
+html.th-l body.brand .hrow #inf-t>.av.lg:not(.sq) img,html.th-l body.brand .hrow:has(#inf-t.open) h1>.av.lg:not(.sq) img{width:56px!important;height:56px!important}
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head><body><div id="app"></div>
 <nav class="tabs" id="tabs">

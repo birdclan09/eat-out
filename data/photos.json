@@ -2363,8 +2363,8 @@
  "sonic": {
   "name": "Sonic",
   "site": "sonicdrivein.com",
-  "t": "2026-11-29T18:41:28.450Z",
-  "n": 39,
+  "t": "2026-11-29T18:43:26.349Z",
+  "n": 48,
   "p": {
    "crispytenders5pieces": "https://sonicpricesmenus.com/wp-content/uploads/2026/10/b2-29-banner.webp",
    "jrdoublecheeseburger": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/69546e16-cd1f-46ff-009b-28a3212d7400/download",
@@ -2404,7 +2404,16 @@
    "totssmall": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/cbb82088-e436-45d2-2f08-40a6d9b64c00/download",
    "groovyfriesmedium": "https://www.mashed.com/img/gallery/sonic-groovy-fries-and-groovy-sauce-review-the-sonic-menu-gets-a-solid-upgrade/intro-1717080348.jpg",
    "tots": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/cbb82088-e436-45d2-2f08-40a6d9b64c00/download",
-   "totslarge": "https://d2lnr5mha7bycj.cloudfront.net/product-image/file/large_9f8f6481-9663-4122-9bf0-0a7bbe2f6359.png"
+   "totslarge": "https://d2lnr5mha7bycj.cloudfront.net/product-image/file/large_9f8f6481-9663-4122-9bf0-0a7bbe2f6359.png",
+   "ranch": "https://m.media-amazon.com/images/M/MV5BYmJlNGI4ZjEtZTJlMi00MGFkLTk0ZGYtMzRhMzRjOGYwZmI0XkEyXkFqcGc@._V1_.jpg",
+   "ketchup": "https://i.ebayimg.com/images/g/4AUAAOSwEgJidW7i/s-l1200.jpg",
+   "grilledonions": "https://m.ftscrt.com/food/e52486b6-93a7-4c96-b2d8-218a6bb91e4f_lg_sq.jpg",
+   "lemonadeslushsmall": "https://fastfoodnutrition.org/item-photos/400x649/9012_s.jpg",
+   "groovyfriessmall": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/be7cfd1d-240f-4043-945a-d5cd7b761900/download",
+   "sweeticedtealarge": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/335ba53d-3e4d-4018-da92-2a482f8a1500/download",
+   "dietcherrylimeadelarge": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/54ae234a-542c-49f9-8176-ecb9d6c32500/download",
+   "lemonadeslushmedium": "https://fastfoodnutrition.org/item-photos/full/9012_s.jpg",
+   "cherrylimeademedium": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/54ae234a-542c-49f9-8176-ecb9d6c32500/download"
   },
   "th": {
    "crispytenders5pieces": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2MtR4Xj3C9nyDdkPR8WMiu56Xz3XyQOYTl7tWZRkcew&s=10",
@@ -2445,7 +2454,16 @@
    "totssmall": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnI1W031igzZmNx5obvydHX4ddQwapzkQVIMUNb7tCyA&s",
    "groovyfriesmedium": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5Lp5GQsadPF24nlvKyCOq1Ltv2ibUzGdk5kilJ3WtuQ&s=10",
    "tots": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnI1W031igzZmNx5obvydHX4ddQwapzkQVIMUNb7tCyA&s",
-   "totslarge": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJ5eqnmnF2wz90mgWAdPmfAOVmgx4uuHHFtUcKQteV5g&s=10"
+   "totslarge": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJ5eqnmnF2wz90mgWAdPmfAOVmgx4uuHHFtUcKQteV5g&s=10",
+   "ranch": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUK_KHUtWSDVT75-kFCctXJ2pXDq1ni5-fKRNkvs6JQg&s=10",
+   "ketchup": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTs5VHgoLJe4lyjDZK_HYqUpgwDkP0TPAUE0Atb8-xGOA&s=10",
+   "grilledonions": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHBiM50U3uR6kmnMJTghgRkyuyMMlKkb8AU24uAKLKEA&s=10",
+   "lemonadeslushsmall": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVnU65rn09QtTJHkGzQ_9tJsbUyDsUe2vTuJ3Nm0IJPQ&s=10",
+   "groovyfriessmall": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFTHe4TvfAgdVcUH6pEd7TH4mcKHHaIKncViQvh96h6g&s=10",
+   "sweeticedtealarge": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5LjdJ9cR5trbXJxHx0MLiO8fP5ZdWWM_z1CpOuNp5MQ&s=10",
+   "dietcherrylimeadelarge": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHmeF3pDijI6qnP4LZrpxQd54zwceziCGjlWJP1bR-DA&s=10",
+   "lemonadeslushmedium": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9_ODANuewDfbr1CNDKsNrgbf6NFa0U-ilMKB_v2N3GA&s=10",
+   "cherrylimeademedium": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHmeF3pDijI6qnP4LZrpxQd54zwceziCGjlWJP1bR-DA&s=10"
   },
   "miss": {
    "mozzarellastickssmall4pieces": "2026-11-29T18:41:25.347Z"

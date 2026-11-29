@@ -5,6 +5,9 @@
 const { readState, writeState } = require("./_state");
 const isObj = v => v && typeof v === "object" && !Array.isArray(v);
 const int = (v, hi) => { const x = Math.round(+v); return Number.isFinite(x) && x > 0 && x <= hi ? x : 0; };
+const str = (v, n) => String(v == null ? "" : v).slice(0, n);
+const crv = c => { c = isObj(c) ? c : {};
+  return { h: Array.isArray(c.h) ? c.h.slice(0, 60).map(x => str(x, 40)) : [], a: Array.isArray(c.a) ? c.a.filter(Array.isArray).slice(0, 40).map(x => [str(x[0], 40), str(x[1], 20)]) : [] }; };
 function clean(s) {
   s = isObj(s) ? s : {};
   const fav = isObj(s.fav) ? s.fav : {}, meal = isObj(s.meal) ? s.meal : {}, goals = isObj(s.goals) ? s.goals : {}, prefs = isObj(s.prefs) ? s.prefs : {};
@@ -12,7 +15,7 @@ function clean(s) {
     fav: { f: isObj(fav.f) ? fav.f : {}, r: isObj(fav.r) ? fav.r : {}, m: isObj(fav.m) ? fav.m : {} },
     meal: { r: String(meal.r || "").slice(0, 120), items: Array.isArray(meal.items) ? meal.items.slice(0, 200) : [] },
     goals: { p: int(goals.p, 500), c: int(goals.c, 10000), cb: int(goals.cb, 1000), f: int(goals.f, 500) },
-    prefs: { fo: !!prefs.fo, mo: !!prefs.mo },
+    prefs: { fo: !!prefs.fo, mo: !!prefs.mo, crv: crv(prefs.crv) },
   };
 }
 module.exports = async (req, res) => {

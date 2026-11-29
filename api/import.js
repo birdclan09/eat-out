@@ -74,13 +74,14 @@ async function ask(content, tools) {
 const { candidates, isOwn } = require("./_find");
 const BLOCK = d => d.kind === "pdf" ? { type: "document", source: { type: "base64", media_type: "application/pdf", data: d.data } } : d.kind === "image" ? { type: "image", source: { type: "base64", media_type: d.mime, data: d.data } } : { type: "text", text: "SOURCE PAGE TEXT:\n" + d.text };
 // Step 1: a small web search only to locate the restaurant's official site / guide. Step 2: read its newest nutrition guide in full.
-async function findOfficial(name, near, emit, prompt) {
+async function findOfficial(name, near, emit, prompt, seen) {
   const t0 = Date.now();
   emit({ step: 1, msg: "Looking for the official website" });
   const r = await run([{ type: "text", text: `Find the official website of the restaurant "${name}"${near ? " near " + String(near).slice(0, 60) : ""} and its own published nutrition (or nutrition and allergen) guide, usually a PDF on the restaurant's own domain. Reply with ONLY URLs, one per line: any official nutrition guide PDF or nutrition page first, then the official homepage. No other text.` }], [{ type: "web_search_20250305", name: "web_search", max_uses: 3 }]);
   const said = (r.text.match(/https?:\/\/[^\s)"'<>\]]+/g) || []).map(u => u.replace(/[.,;]+$/, ""));
   emit({ step: 1, msg: "Checking the official site for its nutrition guide" });
   const cands = await candidates(name, [...said, ...(r.trace.urls || [])], loadUrl);
+  if (seen) seen.push(...cands, ...said.filter(u => isOwn(name, u)));
   let best = null;
   // Read the two newest guides and keep the one with more items: the newest file can be a seasonal or regional edition.
   for (const u of cands.slice(0, 2)) {
@@ -148,15 +149,15 @@ module.exports = async (req, res) => {
       else content = [{ type: "text", text: `Find published nutrition information (calories, protein, carbs, fat) for the menu of the restaurant "${name}"${b.near ? " near " + String(b.near).slice(0, 60) : ""}. First choice: the restaurant's own website or official nutrition PDF. If it has no nutrition numbers, you may use a third-party page that republishes the restaurant's published nutrition numbers (for example a nutrition database or a delivery/menu listing that shows calories and protein). Never use pages that say their numbers are estimates or AI-generated, and skip reviews and forums. Make sure the page is for this restaurant, not a grocery or packaged product that shares its brand name (for example Spitz the Mediterranean restaurant, not Spitz sunflower seeds). Use ONE best page for all items, and copy numbers exactly as printed there. Add "source":"<the exact URL you used>" to the JSON. If no page has real nutrition numbers, return {"items":[],"notes":["No page with published nutrition numbers was found."]} and do not guess.\n\n${PROMPT}` }];
     } else if (b.mode === "file") {
       if (!b.data || !/^(application\/pdf|image\/(png|jpeg|gif|webp))$/.test(b.mime)) return send(400, { error: "Upload a PDF, PNG or JPEG." });
-      content = [b.mime === "application/pdf" ? { type: "document", source: { type: "base64", media_type: b.mime, data: b.data } } : { type: "image", source: { type: "base64", media_type: b.mime, data: b.data } }, { type: "text", text: `Restaurant: ${name}\n\n${PROMPT}` }];
+      content = [b.mime === "application/pdf" ? { type: "document", source: { type: "base64", media_type: b.mime, data: b.data } } : { type: "image", source: { type: "base64", media_type: b.mime, data: b.data } }, ...(Array.isArray(b.more) ? b.more : []).filter(m => m && m.data && /^image\/(png|jpeg|gif|webp)$/.test(m.mime)).slice(0, 5).map(m => ({ type: "image", source: { type: "base64", media_type: m.mime, data: m.data } })), { type: "text", text: `Restaurant: ${name}\n\n${PROMPT}` }];
       source = { kind: "file" };
     } else {
       const d = await loadUrl(String(b.url || ""));
       source = { url: String(b.url), kind: d.kind === "text" ? "page" : d.kind };
       content = [d.kind === "pdf" ? { type: "document", source: { type: "base64", media_type: "application/pdf", data: d.data } } : d.kind === "image" ? { type: "image", source: { type: "base64", media_type: d.mime, data: d.data } } : { type: "text", text: "SOURCE PAGE TEXT:\n" + d.text }, { type: "text", text: `Restaurant: ${name}\n\n${PROMPT}` }];
     }
-    let out, official = null;
-    if (b.mode === "search") { try { official = await findOfficial(name, b.near, emit, matchPrompt); } catch (e) { official = null; } }
+    let out, official = null; const seenOwn = [];
+    if (b.mode === "search") { try { official = await findOfficial(name, b.near, emit, matchPrompt, seenOwn); } catch (e) { official = null; } }
     if (b.mode !== "search") emit({ step: 2, msg: b.mode === "file" ? "Reading your file" : "Reading the page" });
     if (official) out = official.out;
     else if (b.mode === "search") { emit({ step: 1, msg: "Searching the web for nutrition numbers" }); out = await ask(content, tools).catch(e => (e.trace ? { items: [], notes: [], trace: e.trace } : Promise.reject(e))); }
@@ -177,7 +178,14 @@ module.exports = async (req, res) => {
     if (official) { source = { url: official.url, kind: official.kind === "pdf" ? "pdf" : "page" }; let h = ""; try { h = new URL(official.url).hostname.replace(/^www\./, ""); } catch (e) {} notes.unshift("Found the restaurant's own nutrition guide" + (h ? " on " + h : "") + " and read it in full."); }
     const tr = out.trace;
     if (b.mode === "search" && tr && !opened && !official) notes.push(!tr.queries.length ? "The search tool did not run a single search." : "Searched " + tr.queries.length + " time" + (tr.queries.length > 1 ? "s" : "") + (tr.hosts.length ? ", saw: " + tr.hosts.join(", ") : ", no pages came back") + "." + (tr.errors.length ? " Search error: " + [...new Set(tr.errors)].join(", ") + "." : ""));
-    if (!items.length) return send(200, { items: [], notes: notes.length ? notes : ["No items with calories and protein were found."], source });
+    if (!items.length) {
+      // The restaurant's own nutrition page that we could open but not read (numbers drawn in by JavaScript, like Zao's): the app then guides
+      // the user to screenshot it and import the screenshots.
+      const nut = u => /nutrition|calorie|allergen/i.test(u);
+      let guide = b.mode === "url" && source && source.kind === "page" ? String(b.url) : "";
+      if (b.mode === "search") guide = [...seenOwn, ...((out.trace && out.trace.urls) || [])].find(u => { try { return isOwn(name, u) && nut(u) && !/\.pdf$/i.test(new URL(u).pathname); } catch (e) { return false; } }) || "";
+      return send(200, { items: [], notes: notes.length ? notes : ["No items with calories and protein were found."], source, guide });
+    }
     return send(200, { items, notes, source });
   } catch (e) {
     const t = e.trace;

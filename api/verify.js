@@ -28,7 +28,7 @@ module.exports = async (req, res) => {
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-      body: JSON.stringify({ model: MODEL, max_tokens: 6000, messages: [{ role: "user", content: [src, { type: "text", text: PROMPT + "\n\nEXTRACTED ITEMS:\n" + list }] }] }),
+      body: JSON.stringify({ model: MODEL, max_tokens: 6000, messages: [{ role: "user", content: [src, ...(b.mode === "file" ? (Array.isArray(b.more) ? b.more : []).filter(m => m && m.data && /^image\/(png|jpeg|gif|webp)$/.test(m.mime)).slice(0, 5).map(m => ({ type: "image", source: { type: "base64", media_type: m.mime, data: m.data } })) : []), { type: "text", text: PROMPT + "\n\nEXTRACTED ITEMS:\n" + list }] }] }),
     });
     const j = await r.json().catch(() => null);
     if (!r.ok || !j) throw new Error("Claude API: " + ((j && j.error && j.error.message) || r.status));

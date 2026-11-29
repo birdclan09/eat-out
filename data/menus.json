@@ -13862,5 +13862,209 @@
    "kept": 0,
    "t": "2026-11-29T19:02:40.420Z"
   }
+ },
+ "roxberryjuiceco": {
+  "name": "Roxberry Juice Co.",
+  "items": [
+   {
+    "n": "Berry Crunch Bowl, 16 oz",
+    "c": "Healthy Bowls",
+    "cal": 340,
+    "p": 10,
+    "cb": 72,
+    "f": 4,
+    "b": "16 oz",
+    "v": 2
+   },
+   {
+    "n": "Berry Crunch Bowl, 24 oz",
+    "c": "Healthy Bowls",
+    "cal": 530,
+    "p": 15,
+    "cb": 113,
+    "f": 6,
+    "b": "24 oz",
+    "v": 2
+   },
+   {
+    "n": "Classic Acai Bowl, 16 oz",
+    "c": "Healthy Bowls",
+    "cal": 500,
+    "p": 6,
+    "cb": 107,
+    "f": 10,
+    "b": "16 oz",
+    "v": 2
+   },
+   {
+    "n": "Classic Acai Bowl, 24 oz",
+    "c": "Healthy Bowls",
+    "cal": 790,
+    "p": 10,
+    "cb": 167,
+    "f": 16,
+    "b": "24 oz",
+    "v": 2
+   },
+   {
+    "n": "Classic Pitaya Bowl, 16 oz",
+    "c": "Healthy Bowls",
+    "cal": 410,
+    "p": 6,
+    "cb": 88,
+    "f": 8,
+    "b": "16 oz",
+    "v": 2
+   },
+   {
+    "n": "Classic Pitaya Bowl, 24 oz",
+    "c": "Healthy Bowls",
+    "cal": 590,
+    "p": 11,
+    "cb": 125,
+    "f": 9,
+    "b": "24 oz",
+    "v": 2
+   },
+   {
+    "n": "Dominator Bowl, 16 oz",
+    "c": "Healthy Bowls",
+    "cal": 790,
+    "p": 17,
+    "cb": 114,
+    "f": 38,
+    "b": "16 oz",
+    "v": 2
+   },
+   {
+    "n": "Flu Fighter Smoothie, 24 oz",
+    "c": "Smoothies",
+    "cal": 320,
+    "p": 4,
+    "cb": 72,
+    "f": 3,
+    "b": "24 oz",
+    "v": 2
+   },
+   {
+    "n": "Flu Fighter Smoothie, 32 oz",
+    "c": "Smoothies",
+    "cal": 470,
+    "p": 5,
+    "cb": 111,
+    "f": 3,
+    "b": "32 oz",
+    "v": 2
+   },
+   {
+    "n": "Heart Helper Smoothie, 16 oz",
+    "c": "Smoothies",
+    "cal": 180,
+    "p": 5,
+    "cb": 56,
+    "f": 2,
+    "b": "16 oz",
+    "v": 2
+   },
+   {
+    "n": "Heart Helper Smoothie, 24 oz",
+    "c": "Smoothies",
+    "cal": 250,
+    "p": 7,
+    "cb": 77,
+    "f": 2,
+    "b": "24 oz",
+    "v": 2
+   },
+   {
+    "n": "Heart Helper Smoothie, 32 oz",
+    "c": "Smoothies",
+    "cal": 320,
+    "p": 9,
+    "cb": 98,
+    "f": 3,
+    "b": "32 oz",
+    "v": 2
+   },
+   {
+    "n": "Iron Strong Smoothie, 16 oz",
+    "c": "Smoothies",
+    "cal": 190,
+    "p": 2,
+    "cb": 48,
+    "f": 0,
+    "b": "16 oz",
+    "v": 2
+   },
+   {
+    "n": "Iron Strong Smoothie, 24 oz",
+    "c": "Smoothies",
+    "cal": 290,
+    "p": 3,
+    "cb": 73,
+    "f": 1,
+    "b": "24 oz",
+    "v": 2
+   },
+   {
+    "n": "Iron Strong Smoothie, 32 oz",
+    "c": "Smoothies",
+    "cal": 350,
+    "p": 4,
+    "cb": 88,
+    "f": 1,
+    "b": "32 oz",
+    "v": 2
+   },
+   {
+    "n": "Lean Machine Smoothie, 16 oz",
+    "c": "Smoothies",
+    "cal": 250,
+    "p": 1,
+    "cb": 62,
+    "f": 1,
+    "b": "16 oz",
+    "v": 2
+   },
+   {
+    "n": "Lean Machine Smoothie, 24 oz",
+    "c": "Smoothies",
+    "cal": 400,
+    "p": 1,
+    "cb": 97,
+    "f": 2,
+    "b": "24 oz",
+    "v": 2
+   }
+  ],
+  "source": {
+   "url": "https://www.nutritionix.com/roxberry-juice/menu/premium",
+   "kind": "search",
+   "t": "2026-11-29T22:19:28.554Z",
+   "official": false
+  },
+  "updated": "2026-11-29T22:19:28.554Z",
+  "log": [
+   {
+    "t": "2026-11-29T22:19:28.554Z",
+    "n": 17,
+    "how": "search",
+    "replace": false,
+    "check": {
+     "ok": true,
+     "n": 18,
+     "held": 0,
+     "kept": 0,
+     "t": "2026-11-29T22:19:28.554Z"
+    }
+   }
+  ],
+  "check": {
+   "ok": true,
+   "n": 18,
+   "held": 0,
+   "kept": 0,
+   "t": "2026-11-29T22:19:28.554Z"
+  }
  }
 }

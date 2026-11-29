@@ -11554,5 +11554,1819 @@
     "replace": false
    }
   ]
+ },
+ "spitz": {
+  "name": "Spitz",
+  "items": [
+   {
+    "n": "Berliner Doner Wrap - Beef & Lamb",
+    "c": "Wraps",
+    "cal": 960,
+    "p": 38,
+    "cb": 89,
+    "f": 50,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Berliner Doner Wrap - Chicken Shawarma",
+    "c": "Wraps",
+    "cal": 670,
+    "p": 41,
+    "cb": 81,
+    "f": 19,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Berliner Doner Wrap - Mixed Meat",
+    "c": "Wraps",
+    "cal": 810,
+    "p": 40,
+    "cb": 85,
+    "f": 35,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Berliner Doner Wrap - Falafel",
+    "c": "Wraps",
+    "cal": 760,
+    "p": 28,
+    "cb": 105,
+    "f": 26,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Berliner Doner Wrap - Veggie",
+    "c": "Wraps",
+    "cal": 540,
+    "p": 21,
+    "cb": 80,
+    "f": 15,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Street Cart Doner Wrap - Beef & Lamb",
+    "c": "Wraps",
+    "cal": 1060,
+    "p": 32,
+    "cb": 79,
+    "f": 69,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Street Cart Doner Wrap - Chicken Shawarma",
+    "c": "Wraps",
+    "cal": 770,
+    "p": 35,
+    "cb": 71,
+    "f": 39,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Street Cart Doner Wrap - Mixed Meat",
+    "c": "Wraps",
+    "cal": 920,
+    "p": 34,
+    "cb": 75,
+    "f": 54,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Street Cart Doner Wrap - Falafel",
+    "c": "Wraps",
+    "cal": 860,
+    "p": 23,
+    "cb": 94,
+    "f": 46,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Street Cart Doner Wrap - Veggie",
+    "c": "Wraps",
+    "cal": 630,
+    "p": 15,
+    "cb": 70,
+    "f": 34,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Zesty Feta Doner Wrap - Beef & Lamb",
+    "c": "Wraps",
+    "cal": 870,
+    "p": 34,
+    "cb": 78,
+    "f": 48,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Zesty Feta Doner Wrap - Chicken Shawarma",
+    "c": "Wraps",
+    "cal": 590,
+    "p": 37,
+    "cb": 70,
+    "f": 17,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Zesty Feta Doner Wrap - Mixed Meat",
+    "c": "Wraps",
+    "cal": 730,
+    "p": 35,
+    "cb": 74,
+    "f": 33,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Zesty Feta Doner Wrap - Falafel",
+    "c": "Wraps",
+    "cal": 670,
+    "p": 24,
+    "cb": 93,
+    "f": 24,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Zesty Feta Doner Wrap - Veggie",
+    "c": "Wraps",
+    "cal": 460,
+    "p": 17,
+    "cb": 69,
+    "f": 13,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Mediterranean Doner Wrap - Beef & Lamb",
+    "c": "Wraps",
+    "cal": 990,
+    "p": 40,
+    "cb": 87,
+    "f": 55,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Mediterranean Doner Wrap - Chicken Shawarma",
+    "c": "Wraps",
+    "cal": 710,
+    "p": 43,
+    "cb": 80,
+    "f": 24,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Mediterranean Doner Wrap - Mixed Meat",
+    "c": "Wraps",
+    "cal": 850,
+    "p": 42,
+    "cb": 83,
+    "f": 39,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Mediterranean Doner Wrap - Falafel",
+    "c": "Wraps",
+    "cal": 790,
+    "p": 30,
+    "cb": 103,
+    "f": 31,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Mediterranean Doner Wrap - Veggie",
+    "c": "Wraps",
+    "cal": 570,
+    "p": 23,
+    "cb": 78,
+    "f": 20,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Vegan Wrap - Falafel",
+    "c": "Wraps",
+    "cal": 950,
+    "p": 31,
+    "cb": 119,
+    "f": 43,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Vegan Wrap - Quinoa",
+    "c": "Wraps",
+    "cal": 860,
+    "p": 29,
+    "cb": 119,
+    "f": 33,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Regular Fries",
+    "c": "Add-Ons",
+    "cal": 103,
+    "p": 1,
+    "cb": 10,
+    "f": 7,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Sweet Fries",
+    "c": "Add-Ons",
+    "cal": 88,
+    "p": 1,
+    "cb": 9,
+    "f": 6,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Pickled Onions & Carrots",
+    "c": "Add-Ons",
+    "cal": 14,
+    "p": 0,
+    "cb": 3,
+    "f": 0,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Extra Meat - Beef & Lamb (50%)",
+    "c": "Add-Ons",
+    "cal": 210,
+    "p": 9,
+    "cb": 4.5,
+    "f": 17.5,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Extra Meat - Chicken Shawarma (50%)",
+    "c": "Add-Ons",
+    "cal": 65,
+    "p": 10,
+    "cb": 0.5,
+    "f": 2.3,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Extra Meat - Mixed Meat (50%)",
+    "c": "Add-Ons",
+    "cal": 140,
+    "p": 9.5,
+    "cb": 2.5,
+    "f": 10,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Extra Meat - Beef & Lamb (Double)",
+    "c": "Add-Ons",
+    "cal": 420,
+    "p": 18,
+    "cb": 9,
+    "f": 35,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Extra Meat - Chicken Shawarma (Double)",
+    "c": "Add-Ons",
+    "cal": 130,
+    "p": 20,
+    "cb": 1,
+    "f": 4.5,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Extra Meat - Mixed Meat (Double)",
+    "c": "Add-Ons",
+    "cal": 280,
+    "p": 19,
+    "cb": 5,
+    "f": 20,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Doner Salad - Beef & Lamb",
+    "c": "Salads & Bowls",
+    "cal": 720,
+    "p": 30,
+    "cb": 31,
+    "f": 48,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Doner Salad - Chicken Shawarma",
+    "c": "Salads & Bowls",
+    "cal": 440,
+    "p": 33,
+    "cb": 23,
+    "f": 18,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Doner Salad - Mixed Meat",
+    "c": "Salads & Bowls",
+    "cal": 580,
+    "p": 32,
+    "cb": 27,
+    "f": 33,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Doner Salad - Falafel",
+    "c": "Salads & Bowls",
+    "cal": 560,
+    "p": 22,
+    "cb": 50,
+    "f": 27,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Doner Salad - Veggie",
+    "c": "Salads & Bowls",
+    "cal": 290,
+    "p": 13,
+    "cb": 21,
+    "f": 13,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Remix Bowl - Beef & Lamb - Quinoa",
+    "c": "Salads & Bowls",
+    "cal": 1060,
+    "p": 40,
+    "cb": 90,
+    "f": 65,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Remix Bowl - Beef & Lamb - Rice",
+    "c": "Salads & Bowls",
+    "cal": 1000,
+    "p": 36,
+    "cb": 81,
+    "f": 63,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Remix Bowl - Chicken Shawarma - Quinoa",
+    "c": "Salads & Bowls",
+    "cal": 810,
+    "p": 42,
+    "cb": 84,
+    "f": 38,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Remix Bowl - Chicken Shawarma - Rice",
+    "c": "Salads & Bowls",
+    "cal": 740,
+    "p": 39,
+    "cb": 74,
+    "f": 37,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Remix Bowl - Mixed Meat - Quinoa",
+    "c": "Salads & Bowls",
+    "cal": 940,
+    "p": 41,
+    "cb": 87,
+    "f": 51,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Remix Bowl - Mixed Meat - Rice",
+    "c": "Salads & Bowls",
+    "cal": 840,
+    "p": 35,
+    "cb": 77,
+    "f": 48,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Remix Bowl - Falafel - Quinoa",
+    "c": "Salads & Bowls",
+    "cal": 910,
+    "p": 32,
+    "cb": 107,
+    "f": 46,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Remix Bowl - Falafel - Rice",
+    "c": "Salads & Bowls",
+    "cal": 850,
+    "p": 28,
+    "cb": 98,
+    "f": 44,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Remix Bowl - Veggie - Quinoa",
+    "c": "Salads & Bowls",
+    "cal": 690,
+    "p": 25,
+    "cb": 82,
+    "f": 34,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Remix Bowl - Veggie - Rice",
+    "c": "Salads & Bowls",
+    "cal": 630,
+    "p": 21,
+    "cb": 73,
+    "f": 33,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Berliner Bowl - Beef & Lamb - Quinoa",
+    "c": "Salads & Bowls",
+    "cal": 990,
+    "p": 44,
+    "cb": 90,
+    "f": 54,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Berliner Bowl - Beef & Lamb - Rice",
+    "c": "Salads & Bowls",
+    "cal": 920,
+    "p": 40,
+    "cb": 80,
+    "f": 53,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Berliner Bowl - Chicken Shawarma - Quinoa",
+    "c": "Salads & Bowls",
+    "cal": 740,
+    "p": 46,
+    "cb": 83,
+    "f": 28,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Berliner Bowl - Chicken Shawarma - Rice",
+    "c": "Salads & Bowls",
+    "cal": 670,
+    "p": 43,
+    "cb": 74,
+    "f": 26,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Berliner Bowl - Mixed Meat - Quinoa",
+    "c": "Salads & Bowls",
+    "cal": 860,
+    "p": 45,
+    "cb": 87,
+    "f": 41,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Berliner Bowl - Mixed Meat - Rice",
+    "c": "Salads & Bowls",
+    "cal": 800,
+    "p": 41,
+    "cb": 77,
+    "f": 40,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Berliner Bowl - Falafel - Quinoa",
+    "c": "Salads & Bowls",
+    "cal": 840,
+    "p": 36,
+    "cb": 107,
+    "f": 35,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Berliner Bowl - Falafel - Rice",
+    "c": "Salads & Bowls",
+    "cal": 770,
+    "p": 32,
+    "cb": 97,
+    "f": 34,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Berliner Bowl - Veggie - Quinoa",
+    "c": "Salads & Bowls",
+    "cal": 620,
+    "p": 29,
+    "cb": 82,
+    "f": 6,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Berliner Bowl - Veggie - Rice",
+    "c": "Salads & Bowls",
+    "cal": 550,
+    "p": 25,
+    "cb": 73,
+    "f": 22,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Medi Bowl - Beef & Lamb - Quinoa",
+    "c": "Salads & Bowls",
+    "cal": 980,
+    "p": 43,
+    "cb": 71,
+    "f": 61,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Medi Bowl - Beef & Lamb - Rice",
+    "c": "Salads & Bowls",
+    "cal": 920,
+    "p": 42,
+    "cb": 64,
+    "f": 60,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Medi Bowl - Chicken Shawarma - Quinoa",
+    "c": "Salads & Bowls",
+    "cal": 730,
+    "p": 49,
+    "cb": 67,
+    "f": 35,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Medi Bowl - Chicken Shawarma - Rice",
+    "c": "Salads & Bowls",
+    "cal": 670,
+    "p": 45,
+    "cb": 57,
+    "f": 33,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Medi Bowl - Mixed Meat - Quinoa",
+    "c": "Salads & Bowls",
+    "cal": 860,
+    "p": 47,
+    "cb": 70,
+    "f": 48,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Medi Bowl - Mixed Meat - Rice",
+    "c": "Salads & Bowls",
+    "cal": 790,
+    "p": 44,
+    "cb": 61,
+    "f": 47,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Medi Bowl - Falafel - Quinoa",
+    "c": "Salads & Bowls",
+    "cal": 840,
+    "p": 38,
+    "cb": 91,
+    "f": 42,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Medi Bowl - Falafel - Rice",
+    "c": "Salads & Bowls",
+    "cal": 770,
+    "p": 35,
+    "cb": 81,
+    "f": 41,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Medi Bowl - Veggie - Quinoa",
+    "c": "Salads & Bowls",
+    "cal": 620,
+    "p": 31,
+    "cb": 66,
+    "f": 31,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Medi Bowl - Veggie - Rice",
+    "c": "Salads & Bowls",
+    "cal": 550,
+    "p": 27,
+    "cb": 56,
+    "f": 29,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Street Cart Fries - Regular Fries",
+    "c": "House Favorites",
+    "cal": 1080,
+    "p": 16,
+    "cb": 82,
+    "f": 78,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Street Cart Fries - Sweet Fries",
+    "c": "House Favorites",
+    "cal": 1040,
+    "p": 14,
+    "cb": 80,
+    "f": 77,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Street Cart Fries - Mixed Fries",
+    "c": "House Favorites",
+    "cal": 1000,
+    "p": 15,
+    "cb": 75,
+    "f": 73,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Street Cart Fries - ADD Beef & Lamb",
+    "c": "House Favorites",
+    "cal": 420,
+    "p": 18,
+    "cb": 9,
+    "f": 35,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Street Cart Fries - ADD Chicken Shawarma",
+    "c": "House Favorites",
+    "cal": 130,
+    "p": 20,
+    "cb": 1,
+    "f": 4.5,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Street Cart Fries - ADD Mixed Meat",
+    "c": "House Favorites",
+    "cal": 280,
+    "p": 19,
+    "cb": 5,
+    "f": 20,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Street Cart Fries - ADD Falafel Only",
+    "c": "House Favorites",
+    "cal": 222,
+    "p": 7,
+    "cb": 25,
+    "f": 12,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Berliner Fries - Regular Fries",
+    "c": "House Favorites",
+    "cal": 1045,
+    "p": 23,
+    "cb": 81,
+    "f": 71,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Berliner Fries - Sweet Fries",
+    "c": "House Favorites",
+    "cal": 977,
+    "p": 22,
+    "cb": 77,
+    "f": 68,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Berliner Fries - Mixed Fries",
+    "c": "House Favorites",
+    "cal": 1046,
+    "p": 23,
+    "cb": 82,
+    "f": 72,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Berliner Fries - ADD Beef & Lamb",
+    "c": "House Favorites",
+    "cal": 420,
+    "p": 18,
+    "cb": 9,
+    "f": 35,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Berliner Fries - ADD Chicken Shawarma",
+    "c": "House Favorites",
+    "cal": 130,
+    "p": 20,
+    "cb": 1,
+    "f": 4.5,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Berliner Fries - ADD Mixed Meat",
+    "c": "House Favorites",
+    "cal": 280,
+    "p": 19,
+    "cb": 5,
+    "f": 20,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Berliner Fries - ADD Falafel Only",
+    "c": "House Favorites",
+    "cal": 222,
+    "p": 7,
+    "cb": 25,
+    "f": 12,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Doquitos - Beef & Lamb",
+    "c": "House Favorites",
+    "cal": 1031,
+    "p": 31,
+    "cb": 64,
+    "f": 72,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Doquitos - Chicken Shawarma",
+    "c": "House Favorites",
+    "cal": 926,
+    "p": 32,
+    "cb": 63,
+    "f": 61,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Doquitos - Cheese",
+    "c": "House Favorites",
+    "cal": 890,
+    "p": 27,
+    "cb": 63,
+    "f": 60,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Doquitos - Beef & Lamb (1/2 order)",
+    "c": "House Favorites",
+    "cal": 516,
+    "p": 16,
+    "cb": 33,
+    "f": 36,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Doquitos - Chicken Shawarma (1/2 order)",
+    "c": "House Favorites",
+    "cal": 463,
+    "p": 16,
+    "cb": 30,
+    "f": 31,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Doquitos - Cheese (1/2 order)",
+    "c": "House Favorites",
+    "cal": 445,
+    "p": 13,
+    "cb": 32,
+    "f": 30,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Doner Basket - Regular Fries",
+    "c": "House Favorites",
+    "cal": 920,
+    "p": 22,
+    "cb": 74,
+    "f": 58,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Doner Basket - Sweet Fries",
+    "c": "House Favorites",
+    "cal": 830,
+    "p": 21,
+    "cb": 64,
+    "f": 52,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Doner Basket - Mixed Fries",
+    "c": "House Favorites",
+    "cal": 850,
+    "p": 21,
+    "cb": 67,
+    "f": 54,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Doner Basket - ADD Beef & Lamb",
+    "c": "House Favorites",
+    "cal": 420,
+    "p": 18,
+    "cb": 9,
+    "f": 35,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Doner Basket - ADD Chicken Shawarma",
+    "c": "House Favorites",
+    "cal": 130,
+    "p": 20,
+    "cb": 1,
+    "f": 4.5,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Doner Basket - ADD Mixed Meat",
+    "c": "House Favorites",
+    "cal": 280,
+    "p": 19,
+    "cb": 5,
+    "f": 20,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Doner Basket - ADD Falafel",
+    "c": "House Favorites",
+    "cal": 148,
+    "p": 5,
+    "cb": 17,
+    "f": 8,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "The Gyro - Beef & Lamb",
+    "c": "Gyro",
+    "cal": 780,
+    "p": 25,
+    "cb": 59,
+    "f": 49,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "The Gyro - Chicken Shawarma",
+    "c": "Gyro",
+    "cal": 570,
+    "p": 27,
+    "cb": 54,
+    "f": 27,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "The Gyro - Mixed Meat",
+    "c": "Gyro",
+    "cal": 670,
+    "p": 26,
+    "cb": 57,
+    "f": 38,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "The Gyro - Falafel",
+    "c": "Gyro",
+    "cal": 610,
+    "p": 17,
+    "cb": 69,
+    "f": 31,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Vegan Doner Salad - Falafel",
+    "c": "Vegan Menu",
+    "cal": 750,
+    "p": 16,
+    "cb": 55,
+    "f": 49,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Vegan Doner Salad - Veggies",
+    "c": "Vegan Menu",
+    "cal": 530,
+    "p": 9,
+    "cb": 30,
+    "f": 38,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Vegan Doner Basket - Regular Fries",
+    "c": "Vegan Menu",
+    "cal": 1040,
+    "p": 19,
+    "cb": 86,
+    "f": 68,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Vegan Doner Basket - Sweet Fries",
+    "c": "Vegan Menu",
+    "cal": 940,
+    "p": 18,
+    "cb": 77,
+    "f": 62,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Vegan Doner Basket - Mixed Fries",
+    "c": "Vegan Menu",
+    "cal": 970,
+    "p": 19,
+    "cb": 79,
+    "f": 64,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Vegan Berliner Bowl - Falafel - Quinoa",
+    "c": "Vegan Menu",
+    "cal": 800,
+    "p": 28,
+    "cb": 104,
+    "f": 36,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Vegan Berliner Bowl - Falafel - Rice",
+    "c": "Vegan Menu",
+    "cal": 740,
+    "p": 24,
+    "cb": 95,
+    "f": 35,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Vegan Medi Bowl - Falafel - Quinoa",
+    "c": "Vegan Menu",
+    "cal": 760,
+    "p": 28,
+    "cb": 85,
+    "f": 41,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Vegan Medi Bowl - Falafel - Rice",
+    "c": "Vegan Menu",
+    "cal": 700,
+    "p": 25,
+    "cb": 75,
+    "f": 40,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Vegan Remix Bowl - Falafel - Quinoa",
+    "c": "Vegan Menu",
+    "cal": 840,
+    "p": 24,
+    "cb": 105,
+    "f": 42,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Vegan Remix Bowl - Falafel - Rice",
+    "c": "Vegan Menu",
+    "cal": 770,
+    "p": 20,
+    "cb": 95,
+    "f": 41,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Vegan Gyro - Falafel",
+    "c": "Vegan Menu",
+    "cal": 670,
+    "p": 21,
+    "cb": 87,
+    "f": 29,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Regular Fries (w/ Cup of Aioli)",
+    "c": "A La Carte & Combo Sides",
+    "cal": 660,
+    "p": 6,
+    "cb": 66,
+    "f": 52,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Sweet Fries (w/ Cup of Aioli)",
+    "c": "A La Carte & Combo Sides",
+    "cal": 620,
+    "p": 4,
+    "cb": 41,
+    "f": 50,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Mixed Fries (w/ Cup of Aioli)",
+    "c": "A La Carte & Combo Sides",
+    "cal": 630,
+    "p": 5,
+    "cb": 42,
+    "f": 51,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Crispy Garbanzo with Olives",
+    "c": "A La Carte & Combo Sides",
+    "cal": 390,
+    "p": 8,
+    "cb": 31,
+    "f": 28,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Falafel Ball with Hummus",
+    "c": "A La Carte & Combo Sides",
+    "cal": 220,
+    "p": 7,
+    "cb": 21,
+    "f": 13,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Greek Side Salad",
+    "c": "A La Carte & Combo Sides",
+    "cal": 176,
+    "p": 9,
+    "cb": 15,
+    "f": 9,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Pita Strips with Hummus",
+    "c": "A La Carte & Combo Sides",
+    "cal": 484,
+    "p": 13,
+    "cb": 61,
+    "f": 23,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Berliner Regular Fries",
+    "c": "A La Carte & Combo Sides",
+    "cal": 826,
+    "p": 15,
+    "cb": 69,
+    "f": 55,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Berliner Sweet Fries",
+    "c": "A La Carte & Combo Sides",
+    "cal": 721,
+    "p": 14,
+    "cb": 60,
+    "f": 49,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Street Cart Regular Fries",
+    "c": "A La Carte & Combo Sides",
+    "cal": 820,
+    "p": 11,
+    "cb": 58,
+    "f": 62,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Street Cart Sweet Fries",
+    "c": "A La Carte & Combo Sides",
+    "cal": 714,
+    "p": 9,
+    "cb": 50,
+    "f": 56,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Quinoa Salad",
+    "c": "A La Carte & Combo Sides",
+    "cal": 796,
+    "p": 24,
+    "cb": 94,
+    "f": 36,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Large Regular Fries (w/ 2 Aioli's)",
+    "c": "A La Carte & Combo Sides",
+    "cal": 1151,
+    "p": 10,
+    "cb": 73,
+    "f": 94,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Large Sweet Fries (w/ 2 Aioli's)",
+    "c": "A La Carte & Combo Sides",
+    "cal": 1158,
+    "p": 9,
+    "cb": 78,
+    "f": 95,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Large Mixed Fries (w/ 2 Aioli's)",
+    "c": "A La Carte & Combo Sides",
+    "cal": 883,
+    "p": 8,
+    "cb": 69,
+    "f": 67,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Large Crispy Garbanzo with Olives",
+    "c": "A La Carte & Combo Sides",
+    "cal": 462,
+    "p": 8.2,
+    "cb": 33.2,
+    "f": 35.1,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Large Greek Side Salad",
+    "c": "A La Carte & Combo Sides",
+    "cal": 230,
+    "p": 11,
+    "cb": 20,
+    "f": 13,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Large Pita Strips with Hummus",
+    "c": "A La Carte & Combo Sides",
+    "cal": 968,
+    "p": 26,
+    "cb": 121,
+    "f": 45,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Balsamic Vinaigrette",
+    "c": "Sauces",
+    "cal": 162,
+    "p": 0,
+    "cb": 2,
+    "f": 17,
+    "b": "2 oz",
+    "v": 2
+   },
+   {
+    "n": "Berliner Sauce",
+    "c": "Sauces",
+    "cal": 61,
+    "p": 0,
+    "cb": 4,
+    "f": 5,
+    "b": "2 oz",
+    "v": 2
+   },
+   {
+    "n": "Garlic Aioli",
+    "c": "Sauces",
+    "cal": 220,
+    "p": 1,
+    "cb": 1,
+    "f": 24,
+    "b": "2 oz",
+    "v": 2
+   },
+   {
+    "n": "Harissa",
+    "c": "Sauces",
+    "cal": 34,
+    "p": 0,
+    "cb": 3,
+    "f": 2,
+    "b": "2 oz",
+    "v": 2
+   },
+   {
+    "n": "Hummus",
+    "c": "Sauces",
+    "cal": 112,
+    "p": 3,
+    "cb": 11,
+    "f": 6,
+    "b": "2 oz",
+    "v": 2
+   },
+   {
+    "n": "Lemon Herb Tahini",
+    "c": "Sauces",
+    "cal": 34,
+    "p": 0,
+    "cb": 3,
+    "f": 2,
+    "b": "2 oz",
+    "v": 2
+   },
+   {
+    "n": "Tzatziki",
+    "c": "Sauces",
+    "cal": 45,
+    "p": 1,
+    "cb": 2,
+    "f": 4,
+    "b": "2 oz",
+    "v": 2
+   },
+   {
+    "n": "Zesty Feta",
+    "c": "Sauces",
+    "cal": 74,
+    "p": 5,
+    "cb": 1,
+    "f": 5,
+    "b": "2 oz",
+    "v": 2
+   },
+   {
+    "n": "Zhoug",
+    "c": "Sauces",
+    "cal": 124,
+    "p": 1,
+    "cb": 2,
+    "f": 14,
+    "b": "2 oz",
+    "v": 2
+   },
+   {
+    "n": "Tzatziki Ranch",
+    "c": "Sauces",
+    "cal": 60,
+    "p": 1,
+    "cb": 2,
+    "f": 6,
+    "b": "2 oz",
+    "v": 2
+   },
+   {
+    "n": "Buffalo Berlin",
+    "c": "Sauces",
+    "cal": 50,
+    "p": 0,
+    "cb": 4,
+    "f": 4,
+    "b": "2 oz",
+    "v": 2
+   },
+   {
+    "n": "Kids Wrap - Beef & Lamb",
+    "c": "Kids Meals",
+    "cal": 450,
+    "p": 18,
+    "cb": 33,
+    "f": 27,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Kids Wrap - Chicken Shawarma",
+    "c": "Kids Meals",
+    "cal": 230,
+    "p": 20,
+    "cb": 27,
+    "f": 4,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Kids Wrap - Mixed Meat",
+    "c": "Kids Meals",
+    "cal": 340,
+    "p": 19,
+    "cb": 30,
+    "f": 16,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Kids Quesadoner - Beef & Lamb",
+    "c": "Kids Meals",
+    "cal": 410,
+    "p": 23,
+    "cb": 35,
+    "f": 19,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Kids Quesadoner - Chicken Shawarma",
+    "c": "Kids Meals",
+    "cal": 260,
+    "p": 25,
+    "cb": 32,
+    "f": 3.5,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Kids Quesadoner - Mixed Meat",
+    "c": "Kids Meals",
+    "cal": 330,
+    "p": 24,
+    "cb": 34,
+    "f": 11,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Kids Quesadoner - Cheese",
+    "c": "Kids Meals",
+    "cal": 230,
+    "p": 19,
+    "cb": 33,
+    "f": 1.5,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Kids Quesadoner - Falafel",
+    "c": "Kids Meals",
+    "cal": 340,
+    "p": 19,
+    "cb": 47,
+    "f": 9,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Kids Regular Fries",
+    "c": "Kids Sides",
+    "cal": 570,
+    "p": 5,
+    "cb": 35,
+    "f": 45,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Kids Sweet Fries",
+    "c": "Kids Sides",
+    "cal": 550,
+    "p": 4,
+    "cb": 33,
+    "f": 45,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Kids Mixed Fries",
+    "c": "Kids Sides",
+    "cal": 540,
+    "p": 4,
+    "cb": 32,
+    "f": 45,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Kids Greek Side Salad",
+    "c": "Kids Sides",
+    "cal": 100,
+    "p": 7,
+    "cb": 4,
+    "f": 6,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Kids Pita Strips with Hummus",
+    "c": "Kids Sides",
+    "cal": 247,
+    "p": 7,
+    "cb": 23,
+    "f": 15,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Kids Quinoa Salad",
+    "c": "Kids Sides",
+    "cal": 796,
+    "p": 24,
+    "cb": 94,
+    "f": 36,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Baklava Nut Roll",
+    "c": "Desserts",
+    "cal": 132,
+    "p": 2,
+    "cb": 15,
+    "f": 8,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Cinnamon Sugar Pita Strips",
+    "c": "Desserts",
+    "cal": 549,
+    "p": 8,
+    "cb": 87,
+    "f": 19,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Coke (12 oz)",
+    "c": "Non-Alcoholic Beverages",
+    "cal": 140,
+    "p": 0,
+    "cb": 39,
+    "f": 0,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Dr. Pepper (12 oz)",
+    "c": "Non-Alcoholic Beverages",
+    "cal": 150,
+    "p": 0,
+    "cb": 40,
+    "f": 0,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Ginger Ale (12 oz)",
+    "c": "Non-Alcoholic Beverages",
+    "cal": 140,
+    "p": 0,
+    "cb": 36,
+    "f": 0,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Juice Box",
+    "c": "Non-Alcoholic Beverages",
+    "cal": 40,
+    "p": 0,
+    "cb": 9,
+    "f": 0,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Root Beer (Barq's 12 oz)",
+    "c": "Non-Alcoholic Beverages",
+    "cal": 160,
+    "p": 0,
+    "cb": 44,
+    "f": 0,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Sprite (12 oz)",
+    "c": "Non-Alcoholic Beverages",
+    "cal": 140,
+    "p": 0,
+    "cb": 38,
+    "f": 0,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Topo Chico (12 oz)",
+    "c": "Non-Alcoholic Beverages",
+    "cal": 100,
+    "p": 0,
+    "cb": 2,
+    "f": 0,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Red Sangria (12 oz)",
+    "c": "Alcoholic Beverages",
+    "cal": 281,
+    "p": 0,
+    "cb": 26,
+    "f": 0,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Rosé Mint/Apple Sangria (12 oz)",
+    "c": "Alcoholic Beverages",
+    "cal": 272,
+    "p": 0,
+    "cb": 35,
+    "f": 0,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "White Basil/Peach Sangria (12 oz)",
+    "c": "Alcoholic Beverages",
+    "cal": 291,
+    "p": 0,
+    "cb": 38,
+    "f": 0,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Half Dozen (Half Order) of Wings",
+    "c": "Wings",
+    "cal": 760,
+    "p": 45,
+    "cb": 6,
+    "f": 62,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Dozen (Full Order) of Wings",
+    "c": "Wings",
+    "cal": 1510,
+    "p": 90,
+    "cb": 12,
+    "f": 122,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Half Dozen + Regular Fries",
+    "c": "Wings",
+    "cal": 1260,
+    "p": 50,
+    "cb": 57,
+    "f": 93,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Half Dozen + Sweet Fries",
+    "c": "Wings",
+    "cal": 1170,
+    "p": 48,
+    "cb": 48,
+    "f": 88,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Sparky Bowl - Beef & Lamb",
+    "c": "ASU Exclusive",
+    "cal": 1330,
+    "p": 33,
+    "cb": 148,
+    "f": 73,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Sparky Bowl - Chicken Shawarma",
+    "c": "ASU Exclusive",
+    "cal": 1110,
+    "p": 35,
+    "cb": 143,
+    "f": 50,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Sparky Bowl - Mixed Meat",
+    "c": "ASU Exclusive",
+    "cal": 1220,
+    "p": 34,
+    "cb": 145,
+    "f": 62,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Sparky Bowl - Falafel",
+    "c": "ASU Exclusive",
+    "cal": 1230,
+    "p": 27,
+    "cb": 166,
+    "f": 58,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Sparky Bowl - No Meat",
+    "c": "ASU Exclusive",
+    "cal": 1010,
+    "p": 20,
+    "cb": 142,
+    "f": 47,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Quesadilla (only) - Beef & Lamb",
+    "c": "ASU Exclusive",
+    "cal": 880,
+    "p": 56,
+    "cb": 76,
+    "f": 38,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Quesadilla (only) - Chicken Shawarma",
+    "c": "ASU Exclusive",
+    "cal": 590,
+    "p": 59,
+    "cb": 68,
+    "f": 7,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Quesadilla (only) - Mixed Meat",
+    "c": "ASU Exclusive",
+    "cal": 730,
+    "p": 57,
+    "cb": 72,
+    "f": 23,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Quesadilla (only) - Falafel",
+    "c": "ASU Exclusive",
+    "cal": 600,
+    "p": 43,
+    "cb": 83,
+    "f": 10,
+    "b": "",
+    "v": 2
+   },
+   {
+    "n": "Quesadilla (only) - No Meat",
+    "c": "ASU Exclusive",
+    "cal": 450,
+    "p": 39,
+    "cb": 67,
+    "f": 2.5,
+    "b": "",
+    "v": 2
+   }
+  ],
+  "source": {
+   "url": "https://spitz-nutrient-calc.replit.app/",
+   "kind": "page",
+   "t": "2026-11-29T15:55:47.912Z",
+   "official": false
+  },
+  "updated": "2026-11-29T15:55:47.912Z",
+  "log": [
+   {
+    "t": "2026-11-29T15:55:47.912Z",
+    "n": 178,
+    "how": "page",
+    "replace": false,
+    "check": {
+     "ok": true,
+     "n": 178,
+     "held": 0,
+     "kept": 0,
+     "t": "2026-11-29T15:55:47.912Z"
+    }
+   }
+  ],
+  "check": {
+   "ok": true,
+   "n": 178,
+   "held": 0,
+   "kept": 0,
+   "t": "2026-11-29T15:55:47.912Z"
+  }
  }
 }

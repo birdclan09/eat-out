@@ -2805,8 +2805,8 @@
  "pandaexpress": {
   "name": "Panda Express",
   "site": "pandaexpress.com",
-  "t": "2026-11-29T20:53:37.556Z",
-  "n": 40,
+  "t": "2026-11-29T20:54:02.840Z",
+  "n": 50,
   "p": {
    "grilledteriyakichickencubmeal": "https://s3.amazonaws.com/PandaExpressWebsite/www/cub-meal/pcm-food-items.png",
    "blackpepperangussteakentree": "https://iheartumami.com/wp-content/uploads/2024/03/black-pepper-angus-steak-panda-express-recipe.jpg",
@@ -2847,7 +2847,17 @@
    "whitesteamedricecubmeal": "https://s3.amazonaws.com/PandaExpressWebsite/www/cub-meal/pcm-food-items.png",
    "chowfun": "https://palatablepastime.com/wp-content/uploads/2022/05/copycat-panda-express-chow-mein-sq.jpg",
    "creamcheeserangoon3pcs": "https://savortheflavour.com/wp-content/uploads/2021/02/Panda-Express-Cream-Cheese-Rangoons-3.jpg",
-   "whitesteamedrice": "https://pandaexpressmenus.us/wp-content/uploads/2026/10/white-steamed-rice-1.webp"
+   "whitesteamedrice": "https://pandaexpressmenus.us/wp-content/uploads/2026/10/white-steamed-rice-1.webp",
+   "friedricecubmeal": "https://s3.amazonaws.com/PandaExpressWebsite/www/cub-meal/pcm-food-items.png",
+   "soysauce": "https://i.ebayimg.com/images/g/dkYAAeSwASBpvYbo/s-l1200.jpg",
+   "hotmustard": "https://tb-static.uber.com/prod/image-proc/processed_images/605afeb0ad40e084f67e0994a090bc51/d03e52b3c8af19d8fa8222e23efd9cfa.jpeg",
+   "teriyakisauce": "https://www.instacart.com/assets/domains/product-image/file/large_2019032e-ba69-4ff0-be38-47ea46a9ac1a.png",
+   "sweetsoursauce": "https://i5.walmartimages.com/asr/077db702-b6fe-4a37-a72e-e291e921acc2.c0d8e0b47a9f0f9c9f1d6d09810d94f5.jpeg",
+   "fortunecookie": "https://i.ebayimg.com/images/g/8hkAAeSw~SJnz2ww/s-l1200.jpg",
+   "chilisauce": "https://i5.walmartimages.com/seo/Panda-Express-Sweet-Chili-20-75-oz-Liquid_72f0201a-a865-4e95-82ec-b347b2160826.81b5a590eff9a1f352ab4749547d0862.jpeg",
+   "vegetablespringroll2rolls": "https://pandaexpressmenus.us/wp-content/uploads/2026/10/veggie-spring-roll-2-pcs-1.webp",
+   "watermelonmangorefresher": "https://pandaexpressmenus.us/wp-content/uploads/2026/10/watermelon-mango-refresher-1.webp",
+   "peachlycheerefresher": "https://www.lemon8-app.com/seo/image?item_id=7512210858198499883&index=0&sign=c03bf4b2ca438ce9b5744b48f1a77f4e"
   },
   "th": {
    "grilledteriyakichickencubmeal": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRyxy5GkHrUXvFjzZuT2ltFEVOrehBsn7p1OGaBOYY3fA&s=10",
@@ -2889,7 +2899,17 @@
    "whitesteamedricecubmeal": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRyxy5GkHrUXvFjzZuT2ltFEVOrehBsn7p1OGaBOYY3fA&s=10",
    "chowfun": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQQN5RUJk89Rpqn6ID561qAnsu_FtsfRFu70EuqDgJdw&s=10",
    "creamcheeserangoon3pcs": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShBOUwmzZus1q_7YhpPo0HlpO480YPcWN2kZ6zpx8HuQ&s=10",
-   "whitesteamedrice": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShEyAzVHj307P7jxhZISLAOHkK6BPCWEn8SHAftreh2g&s=10"
+   "whitesteamedrice": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShEyAzVHj307P7jxhZISLAOHkK6BPCWEn8SHAftreh2g&s=10",
+   "friedricecubmeal": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRyxy5GkHrUXvFjzZuT2ltFEVOrehBsn7p1OGaBOYY3fA&s=10",
+   "soysauce": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQZlJxTEI6V3K32gCKNBD5GjF05J_Dj-bwTyyiTkEiDg&s=10",
+   "hotmustard": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIbjiVvCa2vEF1agnTzwkHXySHUY8PwGOEJtZN-KYauw&s",
+   "teriyakisauce": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2YZG_BZj46v9prUhoj5hGYguejTyIuteQw3yjYfYASA&s=10",
+   "sweetsoursauce": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPQMv9AIjdEGhSrisfVCZVc6xJ9GpJVZL7CmhckhgZ0w&s=10",
+   "fortunecookie": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6msQvrX3Mp1dYM73TOQE_4GCYS308MyY9p7stFlxteA&s=10",
+   "chilisauce": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQL8B9zG08U72EHwQ1jGy1K60klBDKzpmcVM1IcTQVNNg&s=10",
+   "vegetablespringroll2rolls": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwkYOjGraJdw_BOn5_Lf_MGp-qVKcW-idG-M6h4GyBsg&s=10",
+   "watermelonmangorefresher": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRr0jPXsiNP5neyF8fB7zEYTYf557-nnqhfooG55RFL2w&s=10",
+   "peachlycheerefresher": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXfdUKX2hfluo-crD3y88N-_pKPateFoxnhb3xixtzBA&s=10"
   },
   "miss": {},
   "src": "search"

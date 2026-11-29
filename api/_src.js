@@ -2,6 +2,41 @@
 const bad = h => /^(localhost|0\.0\.0\.0|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|\[?::1)/i.test(h) || !h.includes(".");
 const strip = html => html.replace(/<(script|style|noscript)[\s\S]*?<\/\1>/gi, " ").replace(/<\/(tr|p|div|li|h\d)>/gi, "\n").replace(/<\/(td|th)>/gi, " | ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n").trim();
 
+async function get(u, ms) {
+  const c = new AbortController(), tm = setTimeout(() => c.abort(), ms || 10000);
+  try { const r = await fetch(u, { signal: c.signal, redirect: "follow", headers: { "User-Agent": "Mozilla/5.0 (compatible; eat-out-app)" } }); return r.ok ? (await r.text()).slice(0, 8e6) : ""; } catch (e) { return ""; } finally { clearTimeout(tm); }
+}
+const NUT = /calori|protein|"kcal"|\bcal\b/i;
+// Pull the parts of a JavaScript app's bundle (and any same-site JSON it fetches) that mention nutrition.
+async function appData(html, base) {
+  const srcs = [];
+  html.replace(/<script[^>]+src=["']([^"']+)["']/gi, (m, s) => { try { const a = new URL(s, base); if (a.origin === base.origin) srcs.push(a.href); } catch (e) {} return m; });
+  html.replace(/<link[^>]+href=["']([^"']+\.js)["']/gi, (m, s) => { try { const a = new URL(s, base); if (a.origin === base.origin) srcs.push(a.href); } catch (e) {} return m; });
+  const out = [], seen = new Set(), apis = new Set();
+  const take = code => {
+    code.replace(/["'`](\/(?:api|data)\/[\w\/.-]{1,80}|\/[\w\/.-]{1,80}\.json)["'`]/g, (m, p) => { apis.add(p); return m; });
+    // Score 3,000-character slices: menu data looks like quoted dish names next to lots of small numbers; library code doesn't.
+    const W = 3000, sc = [];
+    for (let i = 0; i < code.length; i += W) {
+      const t = code.slice(i, i + W);
+      const names = (t.match(/["'`][A-Z][a-z]+(?:[ -][A-Za-z&']+){0,6}["'`]/g) || []).length;
+      const nums = (t.match(/[:,\[]\s*\d{1,4}(?:\.\d+)?(?=\s*[,}\]])/g) || []).length;
+      const nut = (t.match(/calori|protein|carb|sodium|\bfat\b/gi) || []).length;
+      sc.push({ i, v: names * 3 + nums + nut * 5, ok: nums >= 15 && names >= 3 || nut >= 3 });
+    }
+    const pick = sc.filter(x => x.ok).sort((a, b) => b.v - a.v).slice(0, 45).sort((a, b) => a.i - b.i);
+    for (const x of pick) if (out.join("").length < 140000) out.push(code.slice(x.i, x.i + W));
+  };
+  for (const s of [...new Set(srcs)].slice(0, 6)) {
+    if (seen.has(s)) continue; seen.add(s);
+    const code = await get(s, 12000); take(code);
+    // Vite/webpack split chunks: follow imported same-site chunks once.
+    code.replace(/["'`]((?:\.{0,2}\/)?(?:assets|static\/js|_next\/static\/chunks)\/[\w.\-\/]+\.js)["'`]/g, (m, p) => { try { const a = new URL(p, s).href; if (!seen.has(a) && srcs.length < 14) srcs.push(a); } catch (e) {} return m; });
+  }
+  for (const p of [...apis].slice(0, 6)) { const t = await get(new URL(p, base).href, 10000); if (NUT.test(t)) out.push(t.slice(0, 60000)); }
+  return out.join("\n...\n").slice(0, 150000);
+}
+
 async function loadUrl(u) {
   let url; try { url = new URL(u); } catch (e) { throw new Error("That doesn't look like a web link."); }
   if (!/^https?:$/.test(url.protocol) || bad(url.hostname)) throw new Error("That link can't be used.");
@@ -20,8 +55,13 @@ async function loadUrl(u) {
       try { const a = new URL(h, url); if (/^https?:$/.test(a.protocol) && /nutrition|calorie|allergen|menu|\.pdf($|\?)/i.test(a.pathname + " " + t.replace(/<[^>]+>/g, " "))) links.push(a.href); } catch (e) { /* skip */ }
       return m;
     });
-    const text = strip(html).slice(0, 150000);
-    if (text.length < 200) throw new Error("That page has almost no readable text (it may load its menu with JavaScript). Upload the PDF or a screenshot instead.");
+    let text = strip(html).slice(0, 150000);
+    if (text.length < 200) {
+      // JavaScript app (React/Vite/Replit etc.): the menu lives in its script files or a JSON endpoint they call. Read those.
+      const js = await appData(html, url).catch(() => "");
+      if (js.length < 200) throw new Error("That page has almost no readable text (it loads its menu with JavaScript and the numbers weren't in its code). Upload the PDF or a screenshot instead.");
+      text = "Nutrition data found inside this web app's code (field names may be abbreviated):\n" + js;
+    }
     return { kind: "text", text, links: [...new Set(links)].slice(0, 12) };
   } finally { clearTimeout(tm); }
 }

@@ -652,9 +652,11 @@ function toggleFavR(name,k){const id=norm(name);if(FAV.r[id])delete FAV.r[id];el
 const heartH=(name,k)=>`<div class="hrow"><h1>${esc(name)}</h1><button class="heart${isFavR(name)?" on":""}" data-fr="${esc(name)}" data-k="${k||""}" aria-label="Favorite restaurant">${isFavR(name)?"♥":"♡"}</button></div>`;
 function favWire(){document.querySelectorAll(".heart").forEach(b=>b.onclick=()=>{const on=toggleFavR(b.dataset.fr,b.dataset.k);b.classList.toggle("on",on);b.textContent=on?"♥":"♡"})}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-rest]");if(!t)return;e.preventDefault();e.stopPropagation();const nm=t.dataset.rest,k=Object.keys(R).find(k=>norm(R[k].n)===norm(nm));openRest(k?{k,name:nm}:{name:nm})},true);
-function backRest(){const f=st.from;st.from=null;st.view=null;st.web=null;st.cat="All";if(f){st.tab="find";st.iq=f.q;st.iqRaw=f.raw;render();setTimeout(()=>window.scrollTo(0,f.y||0),60)}else{st.iq="";render()}}
+function getY(){return Math.max(window.scrollY||0,document.body.scrollTop||0,document.documentElement.scrollTop||0)}
+function setY(y){window.scrollTo(0,y);document.body.scrollTop=y;document.documentElement.scrollTop=y}
+function backRest(){const f=st.from;st.from=null;st.view=null;st.web=null;st.cat="All";if(f){st.tab="find";st.iq=f.q;st.iqRaw=f.raw;render();setTimeout(()=>setY(f.y||0),60)}else{st.iq="";render();const y=st.nearY||0;st.nearY=0;if(y)setTimeout(()=>setY(y),60)}}
 const backLbl=()=>st.from?"‹ Search":"‹ Nearby";
-function openRest(x){st.from=st.tab==="find"?{q:st.iq,raw:st.iqRaw,y:window.scrollY}:st.from&&(st.view||st.web)?st.from:null;st.tab="rest";st.cv=false;st.iq="";st.cat="All";if(x.k&&R[x.k]){st.view=x.k;st.web=null}else{st.view=null;st.web={name:x.name}}render()}
+function openRest(x){st.from=st.tab==="find"?{q:st.iq,raw:st.iqRaw,y:getY()}:st.from&&(st.view||st.web)?st.from:null;st.tab="rest";st.cv=false;st.iq="";st.cat="All";if(x.k&&R[x.k]){st.view=x.k;st.web=null}else{st.view=null;st.web={name:x.name}}render();setY(0)}
 function metricFn(SC,FS,P,dfn){let key=null;for(const z of SC){const v=FS[z[0]];if(!v||z[0]==="g"||z[0]==="a")continue;key=z[0]==="p"?(v==="r"?"ratio":"grams"):z[0]==="l"?"cal":z[0]==="c"?"dist":z[0]==="d"?"date":null;if(key)break}
  if(!key)key=P&&P===PICKS.meal?"grams":"ratio";
  return i=>{if(key==="grams")return[i.p+" g","protein"];if(key==="ratio")return[i.ra+" g","per 100 cal"];if(key==="cal")return[i.cal,"calories"];
@@ -1112,10 +1114,13 @@ const loadPlace=async nm=>{const key=norm(nm)+"|"+HOME.la.toFixed(2)+","+HOME.lo
  PLP.set(key,pr);try{return await pr}finally{PLP.delete(key)}};
 function infWire(){const t=$("#inf-t");if(!t)return;t.onclick=async()=>{const b=$("#inf-b"),open=b.hidden;b.hidden=!open;t.classList.toggle("open",open);if(!open||b.dataset.l)return;b.dataset.l=1;
  const pc=$("#inf-pc"),nm=curName(),r=st.view&&R[st.view];
- if(r)showPlace({found:true,count:1,others:[],place:{name:r.n,addr:r.a,mi:dist(r),la:r.la,lo:r.lo,hours:"",phone:"",website:""}},"",pc,"m");
-  let x=null;if(!r){const k=norm(nm);x=((st.near&&st.near.items)||[]).concat((st.snear&&st.snear.items)||[]).filter(o=>norm(o.name)===k&&o.la!=null).sort((a,b)=>a.mi-b.mi)[0]||null;
-   if(x)showPlace({found:true,loading:1,count:1,others:[],place:{name:x.name,addr:x.addr||"",mi:x.mi,la:x.la,lo:x.lo,hours:x.hours||"",phone:"",website:""}},"",pc,"m");else pc.innerHTML=ldH(nm)}
- try{const j=await loadPlace(nm);if(!pc.isConnected)return;if(j.found)showPlace(j,"",pc,"m");else if(!r&&!x)pc.innerHTML='<div class="mu">No location details found for this restaurant.</div>';else if(x)showPlace({found:true,count:1,others:[],place:{name:x.name,addr:x.addr||"",mi:x.mi,la:x.la,lo:x.lo,hours:x.hours||"",phone:"",website:""}},"",pc,"m")}catch(e){if(x&&pc.isConnected){showPlace({found:true,fallback:1,count:1,others:[],place:{name:x.name,addr:x.addr||"",mi:x.mi,la:x.la,lo:x.lo,hours:x.hours||"",phone:"",website:""}},"",pc,"m");return}if(!r&&pc.isConnected)pc.innerHTML='<div class="mu">Couldn\'t look up the location. '+esc(String(e.message||e).slice(0,100))+'</div>'}}}
+  /* One draw only: a placeholder the size of the map until the detailed lookup answers (max 5 s), then the map once. */
+  const k=norm(nm),x=r?null:((st.near&&st.near.items)||[]).concat((st.snear&&st.snear.items)||[]).filter(o=>norm(o.name)===k&&o.la!=null).sort((a,b)=>a.mi-b.mi)[0]||null;
+  const pre=r?{found:true,count:1,others:[],place:{name:r.n,addr:r.a,mi:dist(r),la:r.la,lo:r.lo,hours:"",phone:"",website:""}}:x?{found:true,fallback:1,count:1,others:[],place:{name:x.name,addr:x.addr||"",mi:x.mi,la:x.la,lo:x.lo,hours:x.hours||"",phone:"",website:""}}:null;
+  pc.innerHTML='<div class="pl"><div class="pl-map"><div class="sk" style="height:170px;border-radius:16px"></div></div><div class="pl-top" style="margin-top:12px"><span class="sk" style="width:58px;height:58px;border-radius:16px;flex:none"></span><div class="skt"><span class="sk skl"></span><span class="sk sks"></span></div></div></div>';
+  let j=null,err=null;try{j=await Promise.race([loadPlace(nm),new Promise(res=>setTimeout(()=>res(null),5000))])}catch(e){err=e}
+  if(!pc.isConnected)return;
+  if(j&&j.found)showPlace(j,"",pc,"m");else if(pre)showPlace(pre,"",pc,"m");else pc.innerHTML=err?'<div class="mu">Couldn\'t look up the location. '+esc(String(err.message||err).slice(0,100))+'</div>':'<div class="mu">No location details found for this restaurant.</div>'}}
 function render(){
  document.querySelectorAll("body>.mwrap").forEach(o=>o.remove());
  if(st.sel&&!(st.tab==="rest"&&(st.web||st.view)))st.sel=null;if(!(st.tab==="rest"&&(st.web||st.view)))st.onl=0;selBar();
@@ -1161,7 +1166,7 @@ function wire(){
    if(window.L){map=L.map("map",{zoomControl:false,attributionControl:false}).setView([HOME.la,HOME.lo],zoomFor());tiles().addTo(map);layer=L.layerGroup().addTo(map);lg=L.layerGroup().addTo(map);map.on("zoomend",()=>placeLabels());
     map.on("moveend",()=>{if(prog)return;clearTimeout(pt);pt=setTimeout(()=>{if(my!==st.run)return;const c=map.getCenter(),t=Math.PI/180,dx=(c.lng-HOME.lo)*t*Math.cos(HOME.la*t),dy=(c.lat-HOME.la)*t;
      if(Math.sqrt(dx*dx+dy*dy)*6371000>st.rad*.25){HOME={la:c.lat,lo:c.lng,label:"map area"};load(false,true)}},700)})}else $("#map").style.display="none";
-   const open=x=>{if(x.ok)st.view=x.k;else st.web={name:x.name};render()};
+   const open=x=>{st.nearY=getY();if(x.ok)st.view=x.k;else st.web={name:x.name};render();setY(0)};
    let ord=new Map(),lockOrd=false,touching=false,pend=false;const kk=x=>norm(x.name)+"|"+x.la+"|"+x.lo;
    const draw=force=>{if(my!==st.run||!$("#rl"))return;if(touching&&!force){pend=true;return}pend=false;const ready=!!st.near&&!!(st.near.err||st.nearOk);const have=new Set(Object.keys(R).map(k=>norm(R[k].n)));
     E=Object.keys(R).filter(k=>dist(R[k])*1609.34<=st.rad).map(k=>({k,name:R[k].n,mi:dist(R[k]),la:R[k].la,lo:R[k].lo,has:Math.max(1,ITEMS.filter(i=>i.k===k).length),sub:R[k].a,ok:1}));

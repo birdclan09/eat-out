@@ -1,4 +1,4 @@
-// Is this place still open? Asks Google Places (Text Search Pro: name, location, business status) once per place,
+// Is this place still open, and its weekly hours? Asks Google Places (Text Search Enterprise because of opening hours: name, location, business status, hours) once per place,
 // and the answer is cached at the edge for 30 days so each place costs about one call a month.
 // Answers: "open", "closed" (Google marks it permanently closed), "missing" (Google has nothing by that name there),
 // or "unknown" (no key, or Google failed; never used to hide anything).
@@ -15,13 +15,15 @@ module.exports = async (req, res) => {
   if (!gk) return send("unknown", { why: "no key" });
   try {
     const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 6000);
-    const r = await fetch("https://places.googleapis.com/v1/places:searchText", { signal: ac.signal, method: "POST", headers: { "Content-Type": "application/json", "X-Goog-Api-Key": gk, "X-Goog-FieldMask": "places.displayName,places.location,places.businessStatus" }, body: JSON.stringify({ textQuery: n, locationBias: { circle: { center: { latitude: la, longitude: lo }, radius: 300 } }, maxResultCount: 5 }) });
+    const r = await fetch("https://places.googleapis.com/v1/places:searchText", { signal: ac.signal, method: "POST", headers: { "Content-Type": "application/json", "X-Goog-Api-Key": gk, "X-Goog-FieldMask": "places.displayName,places.location,places.businessStatus,places.regularOpeningHours.periods" }, body: JSON.stringify({ textQuery: n, locationBias: { circle: { center: { latitude: la, longitude: lo }, radius: 300 } }, maxResultCount: 5 }) });
     clearTimeout(tm);
     if (!r.ok) return send("unknown", { why: "google " + r.status });
     const j = await r.json();
-    const near = (j.places || []).map(p => ({ name: p.displayName && p.displayName.text || "", bs: p.businessStatus || "", m: p.location ? meters(la, lo, p.location.latitude, p.location.longitude) : 1e9 })).filter(p => p.m <= 250 && sameName(n, p.name)).sort((a, b) => a.m - b.m);
+    const near = (j.places || []).map(p => ({ name: p.displayName && p.displayName.text || "", bs: p.businessStatus || "", per: p.regularOpeningHours && p.regularOpeningHours.periods, m: p.location ? meters(la, lo, p.location.latitude, p.location.longitude) : 1e9 })).filter(p => p.m <= 250 && sameName(n, p.name)).sort((a, b) => a.m - b.m);
     if (!near.length) return send("missing", { seen: (j.places || []).map(p => p.displayName && p.displayName.text).slice(0, 5) }, true);
     const p = near[0];
-    send(p.bs === "CLOSED_PERMANENTLY" ? "closed" : "open", { google: p.name, businessStatus: p.bs, m: Math.round(p.m) }, true);
+    // Weekly hours as [day 0=Sun, hour, minute] pairs; the phone works out "Closed now" in local time. No close = open 24 hours.
+    const P = (p.per || []).map(q => ({ o: [q.open.day, q.open.hour || 0, q.open.minute || 0], c: q.close ? [q.close.day, q.close.hour || 0, q.close.minute || 0] : null })).filter(q => q.o[0] != null);
+    send(p.bs === "CLOSED_PERMANENTLY" ? "closed" : p.bs === "CLOSED_TEMPORARILY" ? "temp" : "open", { google: p.name, businessStatus: p.bs, m: Math.round(p.m), hours: P.length ? P : null }, true);
   } catch (e) { send("unknown", { why: String(e.message || e).slice(0, 80) }); }
 };

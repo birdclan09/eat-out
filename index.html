@@ -306,6 +306,9 @@ html.th-l body.brand .hrow .chv{padding:0!important;margin-left:16px!important;l
 html.th-l body.brand .hrow #inf-t>.av.lg.sq,html.th-l body.brand .hrow:has(#inf-t.open) h1>.av.lg.sq{overflow:hidden}
 html.th-l body.brand .hrow #inf-t>.av.lg.sq img,html.th-l body.brand .hrow:has(#inf-t.open) h1>.av.lg.sq img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:0!important}
 html.th-l body.brand .hrow #inf-t>.av.lg:not(.sq) img,html.th-l body.brand .hrow:has(#inf-t.open) h1>.av.lg:not(.sq) img{width:56px!important;height:56px!important}
+/* Select bar with items picked: two rows — Add to meal + Favorite, then Verify online + Cancel */
+#vbar.two{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}#vbar.two button{flex:none;min-width:0}
+#vbar #vfav{background:var(--card);color:var(--accent);border:1.5px solid var(--accent)}
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head><body><div id="app"></div>
 <nav class="tabs" id="tabs">
@@ -865,13 +868,18 @@ const HID=new Set((()=>{try{return JSON.parse(localStorage.getItem("eo_hid")||"[
 function selBar(){document.body.classList.toggle("selmode",!!st.sel);let b=$("#vbar");if(!st.sel){if(b)b.remove();return}
  {const sa=$("#s-selall"),tot=document.querySelectorAll("#items .row[data-sid]").length;if(sa)sa.textContent=tot&&st.sel.size>=Math.min(tot,100)?"Clear Selection":"Select All Items"}
  if(!b){b=document.createElement("div");b.id="vbar";document.body.appendChild(b)}
- const n=st.sel.size;b.innerHTML=(n?`<button id="vadd">Add ${n>1?n+" ":""}to meal</button><button id="vgo">Verify online</button>`:`<span class="vhint">Tap items to select</span>`)+`<button id="vx" aria-label="Cancel">Cancel</button>`;
- if(n){$("#vgo").onclick=vRun;$("#vadd").onclick=()=>selAddMeal()}$("#vx").onclick=()=>{st.sel=null;selBar();const y=scrollY;render();scrollTo(0,y)}}
+ const n=st.sel.size;const selIts=[...st.sel].map(k=>SIDREG[k]).filter(Boolean),allFav=selIts.length&&selIts.every(i=>FAV.f[fkey(i)]);
+ b.innerHTML=(n?`<button id="vadd">Add ${n>1?n+" ":""}to meal</button><button id="vfav">${allFav?"♡ Unfavorite":"♥ Favorite"}</button><button id="vgo">Verify online</button>`:`<span class="vhint">Tap items to select</span>`)+`<button id="vx" aria-label="Cancel">Cancel</button>`;
+ b.classList.toggle("two",!!n);
+ if(n){$("#vgo").onclick=vRun;$("#vadd").onclick=()=>selAddMeal();$("#vfav").onclick=()=>selFav(allFav)}$("#vx").onclick=()=>{st.sel=null;selBar();const y=scrollY;render();scrollTo(0,y)}}
 /* Select mode: add every selected item to the meal (same restaurant only; asks before replacing a meal from elsewhere). */
 function selAddMeal(force){const its=[...(st.sel||[])].map(k=>SIDREG[k]).filter(Boolean);if(!its.length)return;const r=its[0].r,same=its.filter(i=>norm(i.r)===norm(r)),skip=its.length-same.length;
  if(MEAL.items.length&&norm(MEAL.r)!==norm(r)&&!force){mDlg("Start a new meal?","Your current meal is from "+MEAL.r+". Adding from "+r+" starts a new meal and clears it.","Start new meal at "+r,()=>selAddMeal(true));return}
  same.forEach((i,n)=>mealAdd(i,!!force&&n===0));st.sel=null;selBar();const y=scrollY;render();scrollTo(0,y);
  toast("Added "+same.length+" item"+(same.length>1?"s":"")+" to your meal"+(skip?" · skipped "+skip+" from another restaurant":""))}
+/* Select mode: favorite (or unfavorite, when all are already favorites) every selected item. */
+function selFav(un){const its=[...(st.sel||[])].map(k=>SIDREG[k]).filter(Boolean);let c=0;its.forEach(i=>{const k=fkey(i);FREG[k]=i;if(!!FAV.f[k]===un){toggleFavF(k);c++}});
+ st.sel=null;selBar();const y=scrollY;render();scrollTo(0,y);toast((un?"Removed ":"Added ")+its.length+" item"+(its.length>1?"s":"")+(un?" from":" to")+" Favorites")}
 /* Swipe-to-select: start Select mode with this one row already picked. */
 function selStart(sid){if(!SIDREG[sid])return;st.sel=new Set([sid]);selBar();const y=scrollY;render();scrollTo(0,y)}
 document.addEventListener("click",e=>{if(!st.sel)return;const r=e.target.closest("#items .row");if(!r)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();const k=+r.dataset.sid;if(!k)return;if(st.sel.has(k))st.sel.delete(k);else st.sel.add(k);r.classList.toggle("picked");selBar()},true);

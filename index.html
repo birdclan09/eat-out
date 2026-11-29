@@ -276,6 +276,16 @@ html.th-l body.brand .hrow:has(#inf-t.open){padding:62px 16px 16px!important}
 .pcsk .k.l1{height:12px;width:52%;margin:13px 0 3px}.pcsk .k.l2{height:12px;width:44%;margin:7px 0 3px}.pcsk .k.l2.w{width:36%}
 .pcsk .k.map{height:180px;border-radius:18px;margin-top:12px}
 .pcsk .k.f1{height:10px;width:94%;margin:14px 0 6px}.pcsk .k.f2{height:10px;width:90%;margin:0 0 6px}.pcsk .k.f2.s{width:40%}
+/* restaurant header: logo in band, heart + centered name below */
+html.th-l body.brand .hrow,html.th-l body.brand .hrow:has(#inf-t.open){display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center!important;padding:96px 14px 12px!important}
+html.th-l body.brand .hrow .hwm,html.th-l body.brand .hrow:has(#inf-t>.av.fb) .hwm{height:86px!important;border-radius:0 0 22px 22px!important}
+html.th-l body.brand .hrow h1,html.th-l body.brand .hrow:has(#inf-t.open) h1{position:static!important;display:flex!important;align-items:center!important;min-width:0;margin:0;flex:0 1 auto}
+html.th-l body.brand .hrow #inf-t>.av,html.th-l body.brand .hrow:has(#inf-t.open) h1>.av{position:absolute!important;top:11px;left:16px;z-index:2;width:64px!important;height:64px!important;min-width:64px!important;margin:0!important;border-radius:16px!important}
+html.th-l body.brand .hrow #inf-t>.av img,html.th-l body.brand .hrow:has(#inf-t.open) h1>.av img{width:50px!important;height:50px!important}
+html.th-l body.brand .hrow h1 .nm,html.th-l body.brand .hrow:has(#inf-t.open) .nm{font-size:22px!important;line-height:1.2!important;padding:0!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;min-width:0;align-self:center!important}
+html.th-l body.brand .hrow .chv{padding:0 0 0 6px!important;align-self:center!important}
+html.th-l body.brand .hrow .heart,html.th-l body.brand .hrow:has(#inf-t.open) .heart{position:static!important;order:-1;margin:0 6px 0 0!important;padding:2px!important;color:var(--brand)!important;font-size:26px;align-self:center!important}
+html.th-l body.brand .hrow:has(#inf-t.open) .hmenu{order:5}
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head><body><div id="app"></div>
 <nav class="tabs" id="tabs">
@@ -1488,7 +1498,7 @@ function ohState(str,now=new Date()){const P=ohParse(str);if(!P)return null;if(P
  const pick=img=>{try{const c=document.createElement("canvas");c.width=c.height=24;const x=c.getContext("2d");x.drawImage(img,0,0,24,24);const d=x.getImageData(0,0,24,24).data,B={};
   for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2],a=d[i+3];if(a<200)continue;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx-mn<50||mx<60)continue;const k=(r>>5)+","+(g>>5)+","+(b>>5);(B[k]=B[k]||[0,0,0,0]),B[k][0]++,B[k][1]+=r,B[k][2]+=g,B[k][3]+=b}
   const t=Object.values(B).sort((a,b)=>b[0]-a[0])[0];return t&&t[0]>8?`rgb(${t[1]/t[0]|0},${t[2]/t[0]|0},${t[3]/t[0]|0})`:null}catch(e){return null}};
- window.hfit=()=>{const h=document.querySelector(".hrow"),n=h&&h.querySelector(".nm");if(!n)return;if(!document.body.classList.contains("brand")||!document.documentElement.classList.contains("th-l")||!h.querySelector("#inf-t>.av.fb")){h.style.removeProperty("padding-top");return}const nh=n.getBoundingClientRect().height;h.style.setProperty("padding-top","86px","important")};addEventListener("resize",()=>hfit());
+ window.hfit=()=>{const h=document.querySelector(".hrow"),n=h&&h.querySelector(".nm");if(!n)return;if(!document.body.classList.contains("brand")||!document.documentElement.classList.contains("th-l")||!h.querySelector("#inf-t>.av.fb")){h.style.removeProperty("padding-top");return}const nh=n.getBoundingClientRect().height;h.style.setProperty("padding-top","96px","important")};addEventListener("resize",()=>hfit());
  const set=c=>{c=c||"#3d5a80";if(c){document.documentElement.style.setProperty("--brand",c);document.body.classList.add("brand")}else document.body.classList.remove("brand")};
  const run=()=>{const h=document.querySelector(".hrow");if(!h){document.body.classList.remove("brand");return}if(h.dataset.br)return;const av=h.querySelector(".av");if(!av){document.body.classList.remove("brand");return}
   const img=av.querySelector("img");h.dataset.br=1;

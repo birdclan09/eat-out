@@ -147,7 +147,8 @@ module.exports = async (req, res) => {
       const body = { textQuery: n + " restaurant", maxResultCount: 5 };
       if (Number.isFinite(ll[0])) body.locationBias = { circle: { center: { latitude: ll[0], longitude: ll[1] }, radius: 50000 } };
       const r = await timed("https://places.googleapis.com/v1/places:searchText", 6000, { method: "POST", headers: { "Content-Type": "application/json", "X-Goog-Api-Key": gk || "", "X-Goog-FieldMask": "places.displayName,places.websiteUri" }, body: JSON.stringify(body) });
-      out.places = ((await r.json()).places || []).map(g => ({ name: g.displayName && g.displayName.text, web: g.websiteUri || "", match: sameName(n, g.displayName && g.displayName.text) }));
+      const pj = await r.json(); out.placesStatus = r.status; out.hasKey = !!gk; if (pj.error) out.placesError = pj.error.message || pj.error.status;
+      out.places = (pj.places || []).map(g => ({ name: g.displayName && g.displayName.text, web: g.websiteUri || "", match: sameName(n, g.displayName && g.displayName.text) }));
     } catch (e) { out.places = String(e); }
     const st = req.query.site || await siteByName(n, ll[0], ll[1]); out.site = st;
     if (st) {

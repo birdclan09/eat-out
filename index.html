@@ -311,6 +311,9 @@ html.th-l body.brand .hrow #inf-t>.av.lg:not(.sq) img,html.th-l body.brand .hrow
 #vbar #vfav{background:var(--card);color:var(--accent);border:1.5px solid var(--accent)}
 /* Toasts show above full-screen sheets (Meal, Search) and dialogs */
 .toast{z-index:4500!important}
+/* Meal bar: a Clear (✕) button beside the meal summary */
+#mbar:has(#mclr){display:flex;gap:8px}#mbar #mgo{flex:1;min-width:0}#mbar #mclr{flex:none;width:52px;justify-content:center;padding:0;font-size:20px;font-weight:700;color:var(--accent)}
+#mbar .mtx{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;text-align:left}#mbar .mtx .mtt{color:var(--tx);font-weight:600;white-space:nowrap}#mbar button .mch{font-size:20px}
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head><body><div id="app"></div>
 <nav class="tabs" id="tabs">
@@ -743,7 +746,7 @@ function mealAdd(i,force){const k=fkey(i);
  const x=MEAL.items.find(y=>y.k===k);if(x)x.q=Math.min(x.q+1,20);else MEAL.items.push({...mSnap(i),q:1});
  mealSave();mealUI();return true}
 function mealUI(){const n=mCount(),b=$("#mbar");document.body.classList.toggle("hasmeal",n>0);
- if(n){const t=mTotOf(MEAL.items);b.innerHTML=`<button id="mgo"><span style="display:flex;align-items:center;gap:8px">${ringH(Math.round(t.p/GOAL.p*100),34)}${GOAL.c>0?`<span class="rcal">${ringH(Math.round(t.cal/GOAL.c*100),34)}</span>`:""}<span><b>Meal</b> · ${n} item${n>1?"s":""}</span></span><span>${fmt(t.cal)} cal · ${fmt(t.p)} g protein ›</span></button>`;$("#mgo").onclick=mealOpen}else b.innerHTML="";
+ if(n){const t=mTotOf(MEAL.items);b.innerHTML=`<button id="mgo"><span style="display:flex;align-items:center;gap:8px">${ringH(Math.round(t.p/GOAL.p*100),34)}${GOAL.c>0?`<span class="rcal">${ringH(Math.round(t.cal/GOAL.c*100),34)}</span>`:""}<span class="mtx"><span><b>Meal</b> · ${n} item${n>1?"s":""}</span><span class="mtt">${fmt(t.cal)} cal · ${fmt(t.p)} g protein</span></span></span><span class="mch">›</span></button><button id="mclr" aria-label="Clear meal">✕</button>`;$("#mgo").onclick=mealOpen;$("#mclr").onclick=()=>mDlg("Clear this meal?","This removes all "+n+" item"+(n>1?"s":"")+" from your current meal.","Clear meal",()=>{MEAL={r:"",items:[]};mealSave();mealUI();toast("Meal cleared")})}else b.innerHTML="";
  document.querySelectorAll("[data-add]").forEach(e=>{const q=mQty(e.dataset.add);e.textContent=q||"+";e.classList.toggle("on",q>0)})}
 function mealOpen(){shClose();if(!MEAL.items.length)return;const sh=document.createElement("div");sh.id="sheet";document.body.appendChild(sh);document.body.style.overflow="hidden";
  const paint=()=>{if(!MEAL.items.length){shClose();mealUI();return}

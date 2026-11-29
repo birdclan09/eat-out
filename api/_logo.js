@@ -72,7 +72,16 @@ const fromWikidata = async q => {
 };
 // No website known: find one by name (Google Places near the user), else take the best logo from an image search.
 const SOCIAL = /(facebook|instagram|linktr|toasttab|square\.site|doordash|ubereats|grubhub|yelp|google|tiktok|x\.com|twitter)\./i;
-const words = n => String(n || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(w => w && !/^(the|and|of|restaurant|grill|cafe)$/.test(w));
+// Name words for matching: possessives dropped ("Lolo's" -> "lolo"), accents and punctuation removed, filler words and single letters skipped.
+const words = n => String(n || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/['\u2019`]s\b/g, "").replace(/['\u2019`]/g, "").replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(w => w.length > 1 && !/^(the|and|of|restaurant|restaurants|grill|cafe|co|llc|inc)$/.test(w));
+const stem = w => w.length > 3 ? w.replace(/(es|s)$/, "") : w;
+// Does text `got` name the same place as `want`? Every key word must appear (plural or not); with 3+ words one may be missing if the first word is there.
+const sameName = (want, got) => {
+  const w = words(want).map(stem), g = " " + words(got).map(stem).join(" ") + " ", gj = g.replace(/ /g, "");
+  if (!w.length) return false;
+  const hit = w.filter(x => g.includes(" " + x + " ") || (x.length >= 4 && gj.includes(x)));
+  return hit.length === w.length || (w.length >= 3 && hit.length >= w.length - 1 && hit[0] === w[0]);
+};
 const siteByName = async (n, la, lo) => {
   const gk = process.env.GOOGLE_PLACES_KEY;
   if (!gk) return "";
@@ -80,10 +89,9 @@ const siteByName = async (n, la, lo) => {
     const body = { textQuery: n + " restaurant", maxResultCount: 5 };
     if (Number.isFinite(la) && Number.isFinite(lo)) body.locationBias = { circle: { center: { latitude: la, longitude: lo }, radius: 50000 } };
     const r = await timed("https://places.googleapis.com/v1/places:searchText", 6000, { method: "POST", headers: { "Content-Type": "application/json", "X-Goog-Api-Key": gk, "X-Goog-FieldMask": "places.displayName,places.websiteUri" }, body: JSON.stringify(body) });
-    const j = await r.json().catch(() => ({})), w = words(n);
+    const j = await r.json().catch(() => ({}));
     for (const g of j.places || []) {
-      const nm = words(g.displayName && g.displayName.text).join(" ");
-      if (!g.websiteUri || !w.every(x => nm.includes(x))) continue;
+      if (!g.websiteUri || !sameName(n, g.displayName && g.displayName.text)) continue;
       const h = new URL(g.websiteUri).hostname.replace(/^www\./, "");
       if (!SOCIAL.test(h)) return h;
     }
@@ -98,8 +106,7 @@ const byImageSearch = async n => {
   const w = words(n);
   const scored = list.map(x => {
     if (!x.img || STOCK.test(x.host)) return null;
-    const t = words((x.title || "") + " " + (x.host || "").replace(/\W/g, " ")).join(" ");
-    if (!w.every(y => t.includes(y))) return null;
+    if (!sameName(n, (x.title || "") + " " + (x.host || "").replace(/\W/g, " "))) return null;
     let v = /logo/i.test(x.title + " " + x.img) ? 2 : 0;
     if (w.some(y => (x.host || "").replace(/\W/g, "").includes(y))) v += 2; // the restaurant's own site
     if (/\.png|\.webp/i.test(x.img)) v += 0.5;
@@ -113,10 +120,11 @@ const byImageSearch = async n => {
 const wdByName = async n => {
   try {
     const r = await timed(`https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&language=en&type=item&limit=5&search=${encodeURIComponent(n)}`, 5000);
-    const j = await r.json(), w = words(n).join(" ");
+    const j = await r.json(), w = words(n).map(stem).join(" ");
     for (const e of j.search || []) {
       if (!/restaurant|fast[- ]food|food|coffee|pizza|bakery|chain|franchise|diner|grill|burger|chicken|sandwich|taco|smoothie|juice/i.test(e.description || "")) continue;
-      if (words(e.label).join(" ") !== w) continue;
+      const l = words(e.label).map(stem).join(" ");
+      if (l !== w && !(l.startsWith(w + " ") && words(e.label).length - words(n).length <= 1)) continue;
       return e.id;
     }
   } catch (e) {}

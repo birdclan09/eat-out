@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Header mockups</title>
+<style>
+body{margin:0;background:#f8f4f1;font-family:-apple-system,Helvetica,Arial,sans-serif;padding:16px 16px 60px;color:#1a1a18}
+h2{font-size:22px;margin:28px 4px 6px}.lab{font:600 15px -apple-system,Helvetica;color:#3a3a36;margin:16px 0 8px 4px}.lab b{color:#e8291c}
+.h{position:relative;height:150px;border-radius:26px;overflow:hidden;display:flex;align-items:center;gap:14px;padding:0 18px;box-shadow:0 2px 10px #0000001a;background:#fff}
+.t{width:78px;height:78px;border-radius:20px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;position:relative;z-index:2;box-shadow:0 2px 8px #0000002a;overflow:hidden}
+.t img{width:100%;height:100%;object-fit:contain}
+.n{font:700 28px -apple-system,Helvetica;position:relative;z-index:2;line-height:1.1}
+.hr{position:absolute;right:20px;top:18px;z-index:3;font-size:28px}
+.wm{position:absolute;right:-40px;bottom:-60px;width:230px;height:230px;object-fit:contain;transform:rotate(-12deg);opacity:.16}
+.gl{position:absolute;left:-30%;top:-60%;width:160%;height:220%;object-fit:cover;filter:blur(34px) saturate(1.6);opacity:.9}
+.pt{position:absolute;inset:-80px;transform:rotate(-16deg);opacity:.13;background-size:46px 46px;background-repeat:space}
+.bn{border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 2px 10px #0000001a;position:relative}
+.bn .top{height:92px;position:relative;overflow:hidden}
+.bn .top img{position:absolute;right:-20px;top:-50px;width:190px;height:190px;object-fit:contain;opacity:.25;transform:rotate(-10deg)}
+.bn .bot{display:flex;align-items:flex-end;gap:14px;padding:0 18px 16px;margin-top:-40px}
+.note{color:#6a6a64;font-size:13px;margin:4px}
+</style></head><body>
+<div class="note">Header style mockups using each restaurant's real logo from the app's logo service.</div>
+<div id="out"></div>
+<script>
+const R=[["McDonald's","d=mcdonalds.com"],["KFC","d=kfc.com"],["Chick-fil-A","d=chick-fil-a.com"],["Taco Bell","d=tacobell.com"],["Spitz","n=Spitz&ll=40.6,-111.9"]];
+function color(img){try{const c=document.createElement("canvas");c.width=c.height=48;const x=c.getContext("2d");x.drawImage(img,0,0,48,48);const d=x.getImageData(0,0,48,48).data;const b={};
+ for(let i=0;i<d.length;i+=4){const [r,g,bl,a]=[d[i],d[i+1],d[i+2],d[i+3]];if(a<200)continue;const mx=Math.max(r,g,bl),mn=Math.min(r,g,bl);if(mx-mn<40||mx<60)continue;const k=(r>>5)+","+(g>>5)+","+(bl>>5);(b[k]=b[k]||{n:0,r:0,g:0,b:0}).n++;b[k].r+=r;b[k].g+=g;b[k].b+=bl}
+ const t=Object.values(b).sort((a,b)=>b.n-a.n)[0];return t?`rgb(${t.r/t.n|0},${t.g/t.n|0},${t.b/t.n|0})`:"#888"}catch(e){return"#888"}}
+const out=document.getElementById("out");
+R.forEach(([name,q])=>{const u="/api/logo?"+q;const sec=document.createElement("div");out.appendChild(sec);
+ const im=new Image();im.onload=()=>{const c=color(im);const mix=(p,w="#fff")=>`color-mix(in srgb,${c} ${p}%,${w})`;const tile=`<div class="t"><img src="${u}"></div>`;
+  sec.innerHTML=`<h2>${name}</h2>
+  <p class="lab"><b>A</b> · Watermark</p><div class="h" style="background:linear-gradient(120deg,${mix(18)},${mix(6)})"><img class="wm" src="${u}">${tile}<span class="n" style="color:${mix(70,"#1a1a18")}">${name}</span><span class="hr" style="color:#e5484d">♡</span></div>
+  <p class="lab"><b>B</b> · Blurred glow</p><div class="h"><img class="gl" src="${u}"><div style="position:absolute;inset:0;background:#ffffff59"></div>${tile}<span class="n" style="color:${mix(55,"#000")}">${name}</span><span class="hr" style="color:#e5484d;text-shadow:0 0 6px #fff">♡</span></div>
+  <p class="lab"><b>C</b> · Brand banner</p><div class="bn"><div class="top" style="background:${c}"><img src="${u}" style="filter:brightness(0) invert(1)"><span class="hr" style="color:#fff">♡</span></div><div class="bot"><div class="t" style="border:3px solid #fff">${'<img src="'+u+'">'}</div><span class="n" style="padding-bottom:6px">${name}</span></div></div>
+  <p class="lab"><b>D</b> · Logo pattern</p><div class="h" style="background:${mix(10)}"><div class="pt" style="background-image:url('${u}')"></div>${tile}<span class="n" style="color:${mix(70,"#1a1a18")}">${name}</span><span class="hr" style="color:#e5484d">♡</span></div>`};
+ im.onerror=()=>{sec.innerHTML=`<h2>${name}</h2><div class="note">No logo found.</div>`};im.src=u});
+</script></body></html>

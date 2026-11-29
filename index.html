@@ -291,6 +291,10 @@ html.th-l body.brand .hrow:has(#inf-t.open) .hmenu{order:5}
 #inf-b .srcd.locd{margin:8px 0 0}
 #itop:not(:empty)+.sr{margin-top:20px}
 #itop:not(:empty){margin-top:14px}
+#btt{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translate(-50%,24px);opacity:0;pointer-events:none;z-index:61;display:flex;align-items:center;gap:7px;padding:11px 20px;border-radius:999px;border:1px solid #ffffff60;background:color-mix(in srgb,var(--brand,#2f5f9e) 68%,#1a1a18);color:#fff;font:800 15px/1 inherit;font-family:inherit;letter-spacing:.2px;box-shadow:0 8px 24px #0006;transition:opacity .2s,transform .2s;-webkit-tap-highlight-color:transparent}
+#btt.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#btt svg{width:18px;height:18px}
+body.hasmeal #btt,body:has(#cbar button) #btt{bottom:calc(132px + env(safe-area-inset-bottom))}
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head><body><div id="app"></div>
 <nav class="tabs" id="tabs">
@@ -1553,4 +1557,12 @@ function ohState(str,now=new Date()){const P=ohParse(str);if(!P)return null;if(P
  const up=()=>{if(Date.now()<hold){b.classList.remove("on");return}const t=tg();b.classList.toggle("on",!!t&&t.getBoundingClientRect().top>innerHeight-110)};
  b.onclick=()=>{const t=tg();hold=Date.now()+1200;b.classList.remove("on");if(t){t.style.scrollMarginTop="12px";t.scrollIntoView({behavior:"smooth",block:"start"})}};
  document.addEventListener("scroll",up,true);addEventListener("resize",up);setInterval(up,400)})();
+;(()=>{/* Back To Top: appears after scrolling down about one screen, hides near the top and while the Menu button is showing. */
+ const b=document.createElement("button");b.id="btt";b.type="button";b.setAttribute("aria-label","Back to top");
+ b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>Back To Top';document.body.appendChild(b);let hold=0;
+ let sc=null;const y=()=>Math.max(scrollY||0,(document.scrollingElement||document.documentElement).scrollTop||0,sc&&sc.isConnected?sc.scrollTop:0);
+ const up=()=>{const m=document.getElementById("mfab");b.classList.toggle("on",Date.now()>hold&&y()>innerHeight*0.9&&!(m&&m.classList.contains("on"))&&!document.getElementById("sheet"))};
+ b.onclick=()=>{hold=Date.now()+900;b.classList.remove("on");const bh=matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";scrollTo({top:0,behavior:bh});if(sc&&sc.isConnected)sc.scrollTo({top:0,behavior:bh})};
+ document.addEventListener("scroll",e=>{const t=e.target;if(t&&t.nodeType===1&&t!==document.documentElement&&t.scrollHeight>t.clientHeight+50)sc=t;up()},{capture:true,passive:true});addEventListener("resize",up);setInterval(up,500)})();
+
 </script></body></html>

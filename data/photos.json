@@ -2162,5 +2162,34 @@
    "berlinersauce": "2026-11-29T16:26:21.829Z"
   },
   "src": "search"
+ },
+ "pizzahutdelivery": {
+  "name": "Pizza Hut Delivery",
+  "site": "pizzahut.com",
+  "t": "2026-11-29T16:35:52.934Z",
+  "n": 7,
+  "p": {
+   "buffalochickenpizzahuthalfmelt": "https://fastfoodnutrition.org/item-photos/full/166899989932383.png",
+   "chickenbaconparmesanpizzahutmelt": "https://fastfoodnutrition.org/item-photos/full/166899989932383.png",
+   "pepperoniloverspizzahutmelt": "https://www.pizzalovershut.com/images/menu/melts/pepperoni-lovers-melt.jpg",
+   "pepperoniloverspizzahuthalfmelt": "https://www.pizzalovershut.com/images/menu/melts/pepperoni-lovers-melt.jpg",
+   "meatloverspizzahutmelt": "https://www.pizzahut.com/c/assets/img/meat-lovers-pizza_875x300.jpg",
+   "meatloverspizzahuthalfmelt": "https://www.pizzalovershut.com/images/menu/melts/meat-lovers-melt.jpg",
+   "buffalochickenpizzahutmelt": "https://www.pizzahut.com/c/assets/img/buffalo-chicken-pizza_875x300.jpg"
+  },
+  "th": {
+   "buffalochickenpizzahuthalfmelt": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNaWrlA_IOQhcMk57d-IMb7AuWKK5a3hTK2VZzzi4nHQ&s=10",
+   "chickenbaconparmesanpizzahutmelt": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNaWrlA_IOQhcMk57d-IMb7AuWKK5a3hTK2VZzzi4nHQ&s=10",
+   "pepperoniloverspizzahutmelt": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpzYgJuhqpalldhGr_JV7KJYdQ85-1xRhJuwXyYrWL7Q&s=10",
+   "pepperoniloverspizzahuthalfmelt": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpzYgJuhqpalldhGr_JV7KJYdQ85-1xRhJuwXyYrWL7Q&s=10",
+   "meatloverspizzahutmelt": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVD4TrzoYS2qNjG-beeDmV9QmzXN-DnS2yQ_gNN_VxFA&s=10",
+   "meatloverspizzahuthalfmelt": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDiEe47t6aCUCBAcE2GYkPaLjnQ5dRJrV0aegRTspLSQ&s=10",
+   "buffalochickenpizzahutmelt": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRj-quTtojjHYLHMmBHwAnh6XOeB6_ToVdgiy1NTvePsQ&s=10"
+  },
+  "miss": {
+   "burgerpizzahutmelt": "2026-11-29T16:35:49.724Z",
+   "burgerpizzahuthalfmelt": "2026-11-29T16:35:52.778Z"
+  },
+  "src": "search"
  }
 }

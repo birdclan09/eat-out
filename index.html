@@ -296,6 +296,10 @@ html.th-l body.brand .hrow:has(#inf-t.open) .hmenu{order:5}
 #btt svg{width:18px;height:18px}
 body.hasmeal #btt,body:has(#cbar button) #btt{bottom:calc(132px + env(safe-area-inset-bottom))}
 html.th-l body.brand .hrow .nm,html.th-l body.brand .hrow:has(#inf-t.open) .nm,.hrow .nm{font-weight:600!important}
+html.th-l body.brand .hrow .chv,.hrow .chv{display:inline-block!important;transition:transform .25s ease;transform-origin:50% 50%}
+html.th-l body.brand .hrow:has(#inf-t.open) .chv,.hrow:has(#inf-t.open) .chv{display:inline-block!important;transform:rotate(90deg)}
+html.th-l body.brand .hrow,html.th-l body.brand .hrow:has(#inf-t.open){column-gap:10px!important}
+html.th-l body.brand .hrow .chv{padding:0!important;margin-left:16px!important;line-height:1!important}
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head><body><div id="app"></div>
 <nav class="tabs" id="tabs">

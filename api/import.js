@@ -7,7 +7,7 @@ Each item is one array in that order. Use null for carbs or fat if not stated, a
 Rules: only include items where the source states calories and protein (grams). Never estimate or invent numbers. Use the numbers exactly as printed; if protein (or carbs or fat) is printed as "<1", "less than 1" or "trace", still include the item and enter 0 for that value (never skip an item for that reason), and add one short note naming how many items had "<1" and that they were saved as 0; if a size is listed, make the size part of the item name. Carbs and fat may be null if not stated. "notes" is a list of at most 5 short plain-English bullets (under 15 words each) the user should double-check: first the date or revision shown on the source if any, then any items whose printed numbers look inconsistent (name the item), then anything skipped. Leave it as [] if nothing needs checking.`;
 const MATCH = `You are matching menu items to a restaurant's official nutrition source. WANTED items are listed below, one per line as: index|name|calories|protein_g|carbs_g|fat_g. They came from an unreliable online database, so names and numbers may be slightly off; the size (small, medium, large) matters.
 For each wanted item, find the same item and size in the source. Return ONLY compact JSON on one line: {"items":[["name as printed in the source",index,"serving",calories,protein,carbs,fat]],"source":"URL of the page or PDF the numbers came from","notes":[]}. The second value of each item is the WANTED index (a number). Use null for carbs or fat if not stated. Use the numbers exactly as printed (treat "<1" or "trace" as 0). Never estimate or invent numbers. Include only wanted items you actually found in the source, and skip the rest. If two or more wanted lines are the same menu item (the same dish at the same size, just spelled differently), return one entry for EACH of those indexes, repeating the same official numbers. Prefer the restaurant's own nutrition guide; only use a third-party page if the restaurant's own numbers cannot be found, and say so in "notes". If the source has the item at several sizes, return the size that matches the wanted name. "notes" is up to 3 short plain-English bullets (the date of the source, and whether it is the restaurant's own); never mention index numbers in the notes.`;
-const { loadUrl } = require("./_src");
+const { loadUrl, HDR } = require("./_src");
 
 // Reads the model's reply. If the JSON is cut off (a very long table) or has stray text, keep every complete item.
 function parseOut(text, truncated) {
@@ -71,6 +71,49 @@ async function ask(content, tools) {
   }
 }
 
+
+// Pages whose nutrition is posted as pictures (label screenshots, one per menu tab): download the page's images and have Claude
+// read them in batches. Each image comes with its file name and the nearest text before it on the page, plus the page's own
+// item list in order, so each label can be tied to its item.
+const IMGP = `The images below are pictures from a restaurant's nutrition page, in the order they appear on the page. Some are nutrition-facts labels; ignore any that are not (photos, logos, banners).
+Name each label's item using, in this order: (1) an item name printed in the image itself; (2) an item name in the image's file name; (3) the nearby page text given with the image, when it is an item name; (4) the menu item at the same position in its section of the PAGE TEXT list (the page lists items in sections, and its label images follow the same order within each section). If none of these tells you the item, name it "Unnamed item (image N)" using the image number.
+Use the PAGE TEXT section heading as the category. When one image shows several sizes side by side (for example 16oz and 24oz), return one item per size: put the size in serving and add it to the name, like "Classic Açaí (16 oz)". In notes, list any image numbers you had to name by position or could not name.`;
+async function getImg(u) {
+  const c = new AbortController(), tm = setTimeout(() => c.abort(), 15000);
+  try {
+    const r = await fetch(u, { signal: c.signal, redirect: "follow", headers: { ...HDR, Accept: "image/png,image/jpeg,image/webp,image/gif,*/*;q=0.5" } });
+    if (!r.ok) return null;
+    let type = (r.headers.get("content-type") || "").split(";")[0].trim().toLowerCase().replace("jpg", "jpeg");
+    const buf = Buffer.from(await r.arrayBuffer());
+    if (!/^image\/(png|jpeg|gif|webp)$/.test(type)) type = buf[0] === 0x89 ? "image/png" : buf[0] === 0xff ? "image/jpeg" : buf.slice(8, 12).toString() === "WEBP" ? "image/webp" : "";
+    if (!type || buf.length < 8000 || buf.length > 3.7e6) return null; // tiny = icons; the API caps each image at 5 MB once encoded
+    return { mime: type, data: buf.toString("base64") };
+  } catch (e) { return null; } finally { clearTimeout(tm); }
+}
+async function readImages(name, d, emit) {
+  const list = d.images.slice(0, 64), got = new Array(list.length);
+  emit({ step: 2, msg: "This page shows its nutrition as pictures. Downloading " + list.length + " images" });
+  for (let k = 0; k < list.length; k += 8) await Promise.all(list.slice(k, k + 8).map((im, x) => getImg(im.url).then(r => { got[k + x] = r; })));
+  const ok = list.map((im, k) => ({ ...im, n: k + 1, img: got[k] })).filter(x => x.img);
+  if (!ok.length) return null;
+  const pageText = "PAGE TEXT (item names in page order):\n" + d.text.slice(0, 12000);
+  const batches = []; for (let k = 0; k < ok.length; k += 8) batches.push(ok.slice(k, k + 8));
+  emit({ step: 2, msg: "Reading " + ok.length + " label images" + (batches.length > 1 ? " in " + batches.length + " batches" : "") });
+  let done = 0;
+  const res = await Promise.all(batches.map(bt => {
+    const content = [{ type: "text", text: "Restaurant: " + name + "\n\n" + pageText + "\n\nThis batch has images " + bt[0].n + " to " + bt[bt.length - 1].n + " of " + list.length + " on the page." }];
+    for (const im of bt) {
+      content.push({ type: "text", text: "IMAGE " + im.n + " — file name: " + im.file + (im.alt ? "; alt text: " + im.alt : "") + (im.near ? "; nearest page text before it: " + im.near : "") });
+      content.push({ type: "image", source: { type: "base64", media_type: im.img.mime, data: im.img.data } });
+    }
+    content.push({ type: "text", text: IMGP + "\n\n" + PROMPT });
+    return ask(content).catch(() => ({ items: [], notes: [] })).then(o => { done++; emit({ step: 2, msg: "Read " + done + " of " + batches.length + " batches" }); return o; });
+  }));
+  const items = [].concat(...res.map(o => o.items || []));
+  const notes = [].concat(...res.map(o => Array.isArray(o.notes) ? o.notes : o.notes ? [o.notes] : [])).map(x => String(x).trim()).filter(Boolean);
+  const failed = res.filter(o => !(o.items || []).length).length;
+  return { items, notes: [ "This page posts its nutrition as label pictures, so I read " + ok.length + " of its images." + (ok.length < list.length ? " " + (list.length - ok.length) + " couldn't be downloaded." : "") + (failed ? " " + failed + " batch" + (failed > 1 ? "es" : "") + " returned no items." : "") , ...notes.slice(0, 4)] };
+}
 const { candidates, isOwn } = require("./_find");
 const BLOCK = d => d.kind === "pdf" ? { type: "document", source: { type: "base64", media_type: "application/pdf", data: d.data } } : d.kind === "image" ? { type: "image", source: { type: "base64", media_type: d.mime, data: d.data } } : { type: "text", text: "SOURCE PAGE TEXT:\n" + d.text };
 // Step 1: a small web search only to locate the restaurant's official site / guide. Step 2: read its newest nutrition guide in full.
@@ -141,7 +184,7 @@ module.exports = async (req, res) => {
       matchPrompt = MATCH + "\n\nWANTED ITEMS:\n" + want.map((w, x) => [x, String(w[0] || "").replace(/\|/g, "/").slice(0, 120), w[1] ?? "", w[2] ?? "", w[3] ?? "", w[4] ?? ""].join("|")).join("\n");
       b.mode = "search";
     }
-    let content, tools, source = null;
+    let content, tools, source = null, pics = null;
     if (b.mode === "search") {
       if (!name) return send(400, { error: "Missing restaurant name." });
       tools = [{ type: "web_search_20250305", name: "web_search", max_uses: 5 }];
@@ -153,6 +196,7 @@ module.exports = async (req, res) => {
       source = { kind: "file" };
     } else {
       const d = await loadUrl(String(b.url || ""));
+      if (d.kind === "text" && d.images && d.images.length) pics = d;
       source = { url: String(b.url), kind: d.kind === "text" ? "page" : d.kind };
       content = [d.kind === "pdf" ? { type: "document", source: { type: "base64", media_type: "application/pdf", data: d.data } } : d.kind === "image" ? { type: "image", source: { type: "base64", media_type: d.mime, data: d.data } } : { type: "text", text: "SOURCE PAGE TEXT:\n" + d.text }, { type: "text", text: `Restaurant: ${name}\n\n${PROMPT}` }];
     }
@@ -161,6 +205,7 @@ module.exports = async (req, res) => {
     if (b.mode !== "search") emit({ step: 2, msg: b.mode === "file" ? "Reading your file" : "Reading the page" });
     if (official) out = official.out;
     else if (b.mode === "search") { emit({ step: 1, msg: "Searching the web for nutrition numbers" }); out = await ask(content, tools).catch(e => (e.trace ? { items: [], notes: [], trace: e.trace } : Promise.reject(e))); }
+    else if (pics) { out = await readImages(name, pics, emit); if (!out || !(out.items || []).length) { const n0 = out ? out.notes : []; out = await ask(content, tools).catch(() => ({ items: [], notes: [] })); out.notes = [].concat(n0 || [], out.notes || []); } }
     else out = await ask(content, tools).catch(e => (b.mode === "search" && e.trace ? { items: [], notes: [], trace: e.trace } : Promise.reject(e)));
     let opened = null;
     if (b.mode === "search" && !(out.items || []).length) {

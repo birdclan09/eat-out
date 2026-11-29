@@ -56,6 +56,31 @@ function inlineData(html) {
 // Rough count of table-like lines that carry nutrition numbers (3+ numbers on a line).
 const dataRows = t => t.split("\n").filter(l => (l.match(/(^|[\s|])<?\d+(\.\d+)?(?=[\s|]|$)/g) || []).length >= 3).length;
 
+// Pages that post nutrition as pictures (label screenshots): list the page's content images in order, each with the
+// nearest text before it (often the item's tab or heading), so the import can read the labels as images.
+const SKIPIMG = /logo|icon|favicon|sprite|pixel|badge|spinner|loader|social|facebook|instagram|twitter|tiktok|youtube|pinterest|yelp|appstore|google-?play|arrow|placeholder|blank\./i;
+function pageImages(html, base) {
+  const out = [], seen = new Set();
+  html.replace(/<img\b[^>]*>/gi, (tag, at) => {
+    const g = n => { const m = tag.match(new RegExp("\\s" + n + "\\s*=\\s*[\"']([^\"']+)[\"']", "i")); return m ? m[1].replace(/&amp;/g, "&") : ""; };
+    let src = g("data-src") || g("data-lazy-src") || g("src");
+    const ss = g("srcset") || g("data-srcset");
+    if (ss) { const best = ss.split(",").map(x => x.trim().split(/\s+/)).map(([u, w]) => ({ u, w: parseFloat(w) || 0 })).sort((a, b) => b.w - a.w)[0]; if (best && best.u) src = best.u; }
+    if (!src || /^data:/i.test(src)) return tag;
+    let u; try { u = new URL(src, base); } catch (e) { return tag; }
+    if (!/^https?:$/.test(u.protocol) || bad(u.hostname) || /\.(svg|ico)($|\?)/i.test(u.pathname) || /doubleclick|audiohook|facebook\.com\/tr|google-analytics|googletagmanager|bat\.bing/i.test(u.href)) return tag;
+    const file = decodeURIComponent(u.pathname.split("/").pop().replace(/\+/g, " ")).replace(/-\d{2,4}w(?=\.\w+$)/, "");
+    if (SKIPIMG.test(file) || SKIPIMG.test(g("class")) || seen.has(u.href)) return tag;
+    const w = parseInt(g("width")), h = parseInt(g("height"));
+    if ((w && w < 120) || (h && h < 120)) return tag;
+    seen.add(u.href);
+    const before = strip(html.slice(Math.max(0, at - 3000), at)).split("\n").map(x => x.trim()).filter(x => x && x.length <= 60);
+    out.push({ url: u.href, file, alt: g("alt").slice(0, 80), near: before.slice(-2).join(" / ").slice(0, 120) });
+    return tag;
+  });
+  return out.slice(0, 80);
+}
+
 async function loadUrl(u) {
   let url; try { url = new URL(u); } catch (e) { throw new Error("That doesn't look like a web link."); }
   if (!/^https?:$/.test(url.protocol) || bad(url.hostname)) throw new Error("That link can't be used.");
@@ -74,12 +99,14 @@ async function loadUrl(u) {
       try { const a = new URL(h, url); if (/^https?:$/.test(a.protocol) && /nutrition|calorie|allergen|menu|\.pdf($|\?)/i.test(a.pathname + " " + t.replace(/<[^>]+>/g, " "))) links.push(a.href); } catch (e) { /* skip */ }
       return m;
     });
-    let text = strip(html).slice(0, 150000);
+    let text = strip(html).slice(0, 150000), images = null;
     if (dataRows(text) < 8) {
       // Few or no numbers in the visible text: look for the data in the page's own scripts first, then its script files.
       let js = inlineData(html);
       if (js.length < 200) js = await appData(html, url).catch(() => "");
       if (js.length >= 200) text = (text.length >= 200 ? text.slice(0, 20000) + "\n\n" : "") + "Nutrition data found inside this page's scripts (the site draws its table from this; field names may be abbreviated, and a comment in the code may say which column is which):\n" + js;
+      // No numbers as text or in scripts: the numbers may be pictures (nutrition-label screenshots). Hand back the page's images.
+      else if (!/\b(calories|kcal)\b[^\n]{0,20}\d|\d+\s*(cal|kcal)\b/i.test(text)) { const im = pageImages(html, url); if (im.length) images = im; }
     }
     if (text.length < 200) {
       // JavaScript app (React/Vite/Replit etc.): the menu lives in its script files or a JSON endpoint they call. Read those.
@@ -87,7 +114,7 @@ async function loadUrl(u) {
       if (js.length < 200) throw new Error("That page has almost no readable text (it loads its menu with JavaScript and the numbers weren't in its code). Upload the PDF or a screenshot instead.");
       text = "Nutrition data found inside this web app's code (field names may be abbreviated):\n" + js;
     }
-    return { kind: "text", text, links: [...new Set(links)].slice(0, 12) };
+    return { kind: "text", text, links: [...new Set(links)].slice(0, 12), ...(images ? { images } : {}) };
   } finally { clearTimeout(tm); }
 }
 
@@ -95,4 +122,4 @@ function blocks(kind, d) {
   return kind === "pdf" ? { type: "document", source: { type: "base64", media_type: "application/pdf", data: d.data } }
     : kind === "image" ? { type: "image", source: { type: "base64", media_type: d.mime, data: d.data } } : { type: "text", text: "SOURCE TEXT:\n" + d.text };
 }
-module.exports = { loadUrl, blocks, _t: { inlineData, dataRows, strip } };
+module.exports = { loadUrl, blocks, HDR, bad, _t: { inlineData, dataRows, strip, pageImages } };

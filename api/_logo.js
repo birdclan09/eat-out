@@ -28,7 +28,18 @@ const iconLinks = (html, base) => {
   }
   return out.sort((a, b) => b.score - a.score).map(x => x.url);
 };
-const fromSite = async d => {
+// Pixel width of a PNG/JPEG/GIF/WebP (0 if unknown), so sharp logos win over tiny ones.
+const widthOf = b => {
+  try {
+    if (b[0] === 0x89 && b[1] === 0x50) return b.readUInt32BE(16);
+    if (b[0] === 0x47 && b[1] === 0x49) return b.readUInt16LE(6);
+    if (b.slice(0, 4).toString() === "RIFF") { const t = b.slice(12, 16).toString(); if (t === "VP8X") return 1 + b.readUIntLE(24, 3); if (t === "VP8 ") return b.readUInt16LE(26) & 0x3fff; if (t === "VP8L") return 1 + (((b[22] & 0x3f) << 8) | b[21]); }
+    if (b[0] === 0xff && b[1] === 0xd8) { let i = 2; while (i < b.length) { if (b[i] !== 0xff) return 0; const m = b[i + 1], L = b.readUInt16BE(i + 2); if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return b.readUInt16BE(i + 7); i += 2 + L; } }
+  } catch (e) {}
+  return 0;
+};
+const fromSite = async (d, wantW = 0) => {
+  let best = null;
   for (const base of [`https://${d}/`, `https://www.${d}/`]) {
     try {
       const r = await timed(base, 5000, { headers: { Accept: "text/html" } });
@@ -36,11 +47,15 @@ const fromSite = async d => {
       const html = (await r.text()).slice(0, 300000), at = r.url || base;
       for (const u of [...iconLinks(html, at).slice(0, 4), new URL("/apple-touch-icon.png", at).href]) {
         const img = await getImg(u, 1500);
-        if (img) return img;
+        if (!img) continue;
+        img.w = widthOf(img.b);
+        if (img.w >= wantW) return img;
+        if (!best || img.w > best.w) best = img;
       }
+      if (best) return best;
     } catch (e) {}
   }
-  return null;
+  return best;
 };
 const fromWikidata = async q => {
   try {
@@ -49,7 +64,7 @@ const fromWikidata = async q => {
     for (const p of ["P8972", "P154"]) { // small logo image, then logo image
       const f = c[p] && c[p][0] && c[p][0].mainsnak.datavalue && c[p][0].mainsnak.datavalue.value;
       if (!f) continue;
-      const img = await getImg(`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=256`, 800);
+      const img = await getImg(`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=512`, 800);
       if (img) return img;
     }
   } catch (e) {}
@@ -88,18 +103,34 @@ const byImageSearch = async n => {
     let v = /logo/i.test(x.title + " " + x.img) ? 2 : 0;
     if (w.some(y => (x.host || "").replace(/\W/g, "").includes(y))) v += 2; // the restaurant's own site
     if (/\.png|\.webp/i.test(x.img)) v += 0.5;
-    if (x.w && x.h) { const a = x.w / x.h; if (a > 2.2 || a < 0.45) v -= 1.5; if (Math.min(x.w, x.h) < 100) v -= 1; }
+    if (x.w && x.h) { const a = x.w / x.h; if (a > 2.2 || a < 0.45) v -= 1.5; const m = Math.min(x.w, x.h); v += m < 150 ? -1.5 : m < 300 ? -0.5 : 0.5; }
     return { x, v };
   }).filter(Boolean).sort((a, b) => b.v - a.v);
   for (const { x } of scored.slice(0, 4)) { const img = await getImg(x.img, 1500) || (x.thumb && await getImg(x.thumb, 1200)); if (img) return img; }
   return null;
+};
+// Wikidata item for a restaurant brand by name (only items that have a logo and read like a food business).
+const wdByName = async n => {
+  try {
+    const r = await timed(`https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&language=en&type=item&limit=5&search=${encodeURIComponent(n)}`, 5000);
+    const j = await r.json(), w = words(n).join(" ");
+    for (const e of j.search || []) {
+      if (!/restaurant|fast[- ]food|food|coffee|pizza|bakery|chain|franchise|diner|grill|burger|chicken|sandwich|taco|smoothie|juice/i.test(e.description || "")) continue;
+      if (words(e.label).join(" ") !== w) continue;
+      return e.id;
+    }
+  } catch (e) {}
+  return "";
 };
 module.exports = async (req, res) => {
   const n = String(req.query.n || "").trim().slice(0, 60), ll = String(req.query.ll || "").split(",").map(Number);
   if (n.length >= 2 && !req.query.d && !req.query.wd) {
     let img = null;
     const site = await siteByName(n, ll[0], ll[1]);
-    if (site) img = await fromSite(site) || await getImg(`https://www.google.com/s2/favicons?domain=${site}&sz=256`, 1200);
+    let si = site ? await fromSite(site, 256) : null;
+    if (si && si.w >= 256) img = si;
+    if (!img) { const q = await wdByName(n); if (q) img = await fromWikidata(q); }
+    if (!img) img = si || (site && await getImg(`https://www.google.com/s2/favicons?domain=${site}&sz=256`, 1200));
     if (!img) img = await byImageSearch(n);
     if (!img) { res.setHeader("Cache-Control", "s-maxage=86400"); return res.status(404).end(); }
     res.setHeader("Content-Type", img.ct);
@@ -110,9 +141,12 @@ module.exports = async (req, res) => {
   const wd = /^Q\d+$/.test(String(req.query.wd || "")) ? req.query.wd : "";
   const okD = /^[a-z0-9.-]+\.[a-z]{2,}$/.test(d);
   if (!okD && !wd) return res.status(400).end();
-  let img = null;
-  if (okD) img = await fromSite(d);
-  if (!img && wd) img = await fromWikidata(wd);
+  // Sharpest first: a large app icon from the site, then the vector logo on Wikidata (drawn at 512 px), then whatever the site has.
+  let img = null, site = null;
+  if (okD) { site = await fromSite(d, 256); if (site && site.w >= 256) img = site; }
+  const nm = String(req.query.n || "").trim().slice(0, 60);
+  if (!img) { const q = wd || (nm.length >= 2 ? await wdByName(nm) : ""); if (q) img = await fromWikidata(q); }
+  if (!img && site) img = site;
   if (!img && okD) img = await getImg(`https://www.google.com/s2/favicons?domain=${d}&sz=256`, 1200);
   if (!img) { res.setHeader("Cache-Control", "s-maxage=86400"); return res.status(404).end(); }
   res.setHeader("Content-Type", img.ct);

@@ -107,6 +107,11 @@ const byImageSearch = async n => {
   const scored = list.map(x => {
     if (!x.img || STOCK.test(x.host)) return null;
     if (!sameName(n, (x.title || "") + " " + (x.host || "").replace(/\W/g, " "))) return null;
+    // Only the restaurant's own site, and only images labeled as a logo: photos of signs, menus and old logos on review sites are skipped.
+    const hj = (x.host || "").toLowerCase().replace(/\W/g, "");
+    if (!w.filter(y => y.length >= 3).some(y => hj.includes(y))) return null;
+    if (!/logo|brand|icon/i.test((x.title || "") + " " + (x.img || ""))) return null;
+    if (x.w && x.h && (x.w / x.h > 1.8 || x.w / x.h < 0.55)) return null;
     let v = /logo/i.test(x.title + " " + x.img) ? 2 : 0;
     if (w.some(y => (x.host || "").replace(/\W/g, "").includes(y))) v += 2; // the restaurant's own site
     if (/\.png|\.webp/i.test(x.img)) v += 0.5;

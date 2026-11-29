@@ -146,6 +146,14 @@ module.exports = async (req, res) => {
     const favP = siteP.then(st => st ? cap(getImg(`https://www.google.com/s2/favicons?domain=${st}&sz=256`, 1200), 6000) : null);
     const wdP = cap(wdByName(n).then(q => q ? fromWikidata(q) : null), 10000);
     const isP = cap(byImageSearch(n), 16000);
+    // A website was found: send the browser to Brandfetch for the brand's current official icon (it must load from their CDN).
+    // If Brandfetch has no logo the app asks again with nobf=1 and gets the best one found here instead.
+    const st0 = await siteP;
+    if (st0 && !req.query.nobf && !SOCIAL.test(st0)) {
+      const dom = st0.split(".").slice(-2).join(".");
+      res.setHeader("Cache-Control", "public, max-age=86400, s-maxage=604800");
+      return res.redirect(302, `https://cdn.brandfetch.io/domain/${encodeURIComponent(dom)}/w/192/h/192/fallback/404/icon?c=${process.env.BRANDFETCH_CLIENT_ID || "1idV1osLGLw2CjgZvWv"}`);
+    }
     let img = null;
     const si = await siP;
     if (si && si.w >= 256) img = si;

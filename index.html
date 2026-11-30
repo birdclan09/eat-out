@@ -26,6 +26,7 @@
 html.th-d{--bg:#161614;--card:#222220;--ink:#e9edf5;--mute:#98a2b3;--line:#37362f;--accent:#4a9bf5;--accent2:#1c2a40;--tx:#8ab4ff;--arr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23e9edf5' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");--tab:#6db8ff;--ol:#4a9bf5;--pg:#5fc58e;--cbc:#e8b84a;--ftc:#ef8a6f;--ol2:#1c2a40}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
+@media (display-mode: standalone){html{height:auto;min-height:100lvh}body{min-height:100lvh}}
 body{background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,system-ui,sans-serif}
 #app{max-width:640px;margin:0 auto;min-height:100%;padding:calc(14px + env(safe-area-inset-top)) 14px calc(84px + env(safe-area-inset-bottom))}
 h1{font-size:24px;margin:6px 0 2px}.sub{color:var(--mute);font-size:14px;margin-bottom:16px}

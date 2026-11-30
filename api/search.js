@@ -62,6 +62,8 @@ async function calorie(q, raw) {
 }
 
 module.exports = async (req, res) => {
+  // Invite-only once accounts exist: these lookups cost money, so only signed-in people can run them.
+  if (require("./_db").configured() && !(await require("./_auth").ok(req))) return res.status(401).json({ error: "Please sign in." });
   res.setHeader("Cache-Control", "s-maxage=300");
   const q = String(req.query.q || "").trim();
   if (q.length < 2) return res.status(400).json({ error: "Type at least two characters." });

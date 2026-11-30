@@ -1,7 +1,7 @@
 // App state saved on the server so every device matches.
 // GET  /api/state?u=me          -> { configured, state }   (state = { fav, meal, goals, prefs, rev, t } or null)
 // POST /api/state { u, state, baseRev } -> { ok, rev } | { conflict:true, state } when someone saved since baseRev
-// Needs x-edit-key when EDIT_KEY is set (it holds personal data). "u" is the user id, "me" for now, so real accounts can slot in later.
+// Needs a signed-in account (or the old edit key). Each account gets its own copy; before accounts exist it is one shared "me" copy.
 const { readState, writeState } = require("./_state");
 const isObj = v => v && typeof v === "object" && !Array.isArray(v);
 const int = (v, hi) => { const x = Math.round(+v); return Number.isFinite(x) && x > 0 && x <= hi ? x : 0; };
@@ -25,11 +25,26 @@ const dr = d => { const r = {}, s = isObj(d.r) ? d.r : {}; for (const k of DRKEY
 const oc = o => { const r = {}; if (o && typeof o === "object" && !Array.isArray(o)) Object.keys(o).slice(0, 500).forEach(k => { if (k.length <= 200 && (o[k] === "open" || o[k] === "closed")) r[k] = o[k]; }); return r; };
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
-  if (!process.env.GITHUB_TOKEN) return res.status(200).json({ configured: false, state: null });
-  if (!require("./_auth").ok(req)) return res.status(401).json({ error: "Wrong or missing edit key." });
+  const A = require("./_auth"), db = require("./_db");
+  const who = await A.user(req);
+  if (!who) return res.status(401).json({ error: "Please sign in." });
   const b = req.method === "POST" ? (typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {}) : {};
-  const u = String((req.method === "POST" ? b.u : req.query.u) || "me");
-  if (!/^[a-z0-9_-]{1,32}$/.test(u)) return res.status(400).json({ error: "Bad user id." });
+  // Accounts: each signed-in person has their own copy in the database (st:<user id>).
+  if (db.configured() && who.id !== "owner-key") {
+    const k = "st:" + who.id;
+    try {
+      if (req.method === "GET") return res.status(200).json({ configured: true, state: await db.getJ(k), user: A.pub(who) });
+      if (req.method !== "POST") return res.status(405).json({ error: "Use GET or POST." });
+      if (JSON.stringify(b.state || {}).length > 250000) return res.status(413).json({ error: "State is too large." });
+      const cur = await db.getJ(k);
+      if (cur && Number(b.baseRev) !== cur.rev) return res.status(200).json({ ok: false, conflict: true, state: cur });
+      const next = { ...clean(b.state), rev: (cur ? cur.rev : 0) + 1, t: new Date().toISOString() };
+      await db.setJ(k, next); return res.status(200).json({ ok: true, rev: next.rev, t: next.t });
+    } catch (e) { return res.status(502).json({ error: String(e.message || e).slice(0, 200) }); }
+  }
+  // Before accounts exist: the old single shared copy ("me") on the GitHub data branch.
+  if (!process.env.GITHUB_TOKEN) return res.status(200).json({ configured: false, state: null });
+  const u = "me";
   try {
     if (req.method === "GET") { const { data } = await readState(); return res.status(200).json({ configured: true, state: data.users[u] || null }); }
     if (req.method !== "POST") return res.status(405).json({ error: "Use GET or POST." });

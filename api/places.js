@@ -1,6 +1,8 @@
 const gridFix = require("./_grid");
 // Nearby restaurants via Geoapify Places (OpenStreetMap data). Key stays in env var GEOAPIFY_KEY.
 module.exports = async (req, res) => {
+  // Invite-only once accounts exist: these lookups cost money, so only signed-in people can run them.
+  if (require("./_db").configured() && !(await require("./_auth").ok(req))) return res.status(401).json({ error: "Please sign in." });
   res.setHeader("Cache-Control", "s-maxage=3600");
   const key = process.env.GEOAPIFY_KEY;
   if (!key) return res.status(501).json({ error: "GEOAPIFY_KEY not set" });

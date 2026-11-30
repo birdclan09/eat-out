@@ -2,6 +2,8 @@ const gridFix = require("./_grid");
 // Nearby restaurants via OpenStreetMap Overpass, asked from the server (no key). Tries 3 mirrors in parallel.
 const HOSTS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter"];
 module.exports = async (req, res) => {
+  // Invite-only once accounts exist: these lookups cost money, so only signed-in people can run them.
+  if (require("./_db").configured() && !(await require("./_auth").ok(req))) return res.status(401).json({ error: "Please sign in." });
   res.setHeader("Cache-Control", "s-maxage=3600");
   const la = +req.query.lat, lo = +req.query.lon, rad = Math.min(+req.query.r || 8047, 9000);
   if (!Number.isFinite(la) || !Number.isFinite(lo)) return res.status(400).json({ error: "Missing location." });

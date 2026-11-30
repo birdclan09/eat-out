@@ -3,6 +3,8 @@ const gridFix = require("./_grid");
 // GET ?name=Five%20Guys&lat=..&lon=..  ->  { found, place:{name,addr,mi,la,lo,hours,phone,website,cuisine}, others:[...], count }
 const HOSTS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter"];
 module.exports = async (req, res) => {
+  // Invite-only once accounts exist: these lookups cost money, so only signed-in people can run them.
+  if (require("./_db").configured() && !(await require("./_auth").ok(req))) return res.status(401).json({ error: "Please sign in." });
   // Hard time budget: the whole lookup answers within ~19 s (Vercel limit is 25 s, the app waits 26 s), so it never times out.
   const T0 = Date.now(), BUDGET = 19000, left = () => BUDGET - (Date.now() - T0);
   res.setHeader("Cache-Control", "s-maxage=3600");

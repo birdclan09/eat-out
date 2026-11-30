@@ -1,6 +1,8 @@
 // Turns a town or address into coordinates so the map can move there.
 // Uses Geoapify (same GEOAPIFY_KEY as places.js); falls back to OpenStreetMap Nominatim.
 module.exports = async (req, res) => {
+  // Invite-only once accounts exist: these lookups cost money, so only signed-in people can run them.
+  if (require("./_db").configured() && !(await require("./_auth").ok(req))) return res.status(401).json({ error: "Please sign in." });
   res.setHeader("Cache-Control", "s-maxage=86400");
   const city = req.query.type === "city"; // limits results to cities, towns and villages
   const q = String(req.query.q || "").trim().slice(0, 120);

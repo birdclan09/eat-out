@@ -16,10 +16,11 @@ module.exports = async (req, res) => {
   try {
     if (req.method === "GET") { const { menus } = await readMenus(); return res.status(200).json({ menus, configured: true, locked: !!process.env.EDIT_KEY }); }
     if (req.method !== "POST") return res.status(405).json({ error: "Use GET or POST." });
-    if (!require("./_auth").ok(req)) return res.status(401).json({ error: "Wrong or missing edit key." });
+    const _u = await require("./_auth").need(req, res); if (!_u) return;
     const b = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
     const name = String(b.name || "").trim().slice(0, 100), id = norm(name);
     if (!id) return res.status(400).json({ error: "Missing restaurant name." });
+    if (b.action === "delete" && _u.role !== "owner") return res.status(403).json({ error: "Only the app owner can delete a shared menu." });
     for (let attempt = 0; attempt < 2; attempt++) {
       const { menus, sha } = await readMenus();
       if (b.action === "delete") delete menus[id];

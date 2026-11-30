@@ -1654,7 +1654,7 @@
  "superchix": {
   "name": "Super Chix",
   "site": "superchix.com",
-  "t": "2026-11-30T15:06:35.976Z",
+  "t": "2026-11-30T15:06:39.364Z",
   "n": 38,
   "p": {
    "2piecechickentenderbreadedkidsmenu": "https://irp.cdn-website.com/cc1c115d/dms3rep/multi/12-Tenders-D-224f68ef.jpg?dm-skip-opt=true",
@@ -1777,7 +1777,16 @@
    "friesregular": "2026-11-30T15:06:35.765Z",
    "mintoreocoldfusion": "2026-11-30T15:06:35.766Z",
    "loadedfrylarge": "2026-11-30T15:06:35.778Z",
-   "frieslarge": "2026-11-30T15:06:35.811Z"
+   "frieslarge": "2026-11-30T15:06:35.811Z",
+   "friedpicklelarge": "2026-11-30T15:06:39.098Z",
+   "friedpickleregular": "2026-11-30T15:06:39.100Z",
+   "coleslawlarge": "2026-11-30T15:06:39.103Z",
+   "coleslawregular": "2026-11-30T15:06:39.103Z",
+   "fudgebrownie": "2026-11-30T15:06:39.105Z",
+   "cheesefrylarge": "2026-11-30T15:06:39.110Z",
+   "cheesefryregular": "2026-11-30T15:06:39.111Z",
+   "ricecrispysquare": "2026-11-30T15:06:39.150Z",
+   "mandarinoranges": "2026-11-30T15:06:39.202Z"
   },
   "src": "search"
  },

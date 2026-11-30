@@ -3267,7 +3267,7 @@
  "einsteinbrosbagels": {
   "name": "Einstein Bros. Bagels",
   "site": "einsteinbros.com",
-  "t": "2026-11-30T04:49:12.449Z",
+  "t": "2026-11-30T04:49:15.527Z",
   "n": 0,
   "p": {},
   "th": {},
@@ -3456,7 +3456,10 @@
    "spicybrownmustard": "2026-11-30T04:49:12.267Z",
    "roastedtomatospread": "2026-11-30T04:49:12.268Z",
    "naturalstrawberryjam": "2026-11-30T04:49:12.268Z",
-   "cucumber": "2026-11-30T04:49:12.269Z"
+   "cucumber": "2026-11-30T04:49:12.269Z",
+   "spinach": "2026-11-30T04:49:15.404Z",
+   "redonion": "2026-11-30T04:49:15.405Z",
+   "tomato": "2026-11-30T04:49:15.407Z"
   },
   "src": "search"
  }

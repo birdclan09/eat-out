@@ -974,7 +974,7 @@ function drMealBox(t){const AM=drOnM(),AF=drOn();if(!AM.length&&!AF.length)retur
  if(AF.length){const R=MEAL.items.map(x=>drSt(drObj(x))),nn=R.filter(z=>z==="no").length,cl=R.filter(z=>z==="cl").length,na=R.filter(z=>z==="na").length,fc=nn?"no":cl?"cl":na?"na":"ok";if(W[fc]>W[c])c=fc;
   const tx=fc==="ok"?"Every food fits":fc==="no"?nn+" of "+R.length+" foods miss":fc==="cl"?cl+" of "+R.length+" foods slightly off":"Some foods missing numbers";
   rows+=`<div class="mlsub">Each food</div><div class="mlr ${fc}"><i>${{ok:"✓",na:"?",cl:"~",no:"✗"}[fc]}</i><span>${AF.map(([k])=>esc(drTxt(k))).join(" · ")}</span><b>${esc(tx)}</b></div>`}
- const head={ok:"✓ Fits your goals",cl:"~ Slightly off your goals",no:"✗ Misses your goals",na:"Missing numbers to check"}[c];
+ const head={ok:"✓ Fits Your Goals",cl:"~ Slightly Off Your Goals",no:"✗ Misses Your Goals",na:"Missing Numbers To Check"}[c];
  return `<div class="mlb ${c}"><div class="mlh">${head}</div>${rows}</div>`}
 function drHtml(){const S=DRSUM(),T=[["c","cal",""],["p","protein"," g"],["cb","carbs"," g"],["f","fat"," g"]].filter(t=>GOAL[t[0]]>0);
  return `<b>Macro Goals</b>

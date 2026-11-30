@@ -19,7 +19,8 @@ function clean(s) {
   };
 }
 // Food rules: per macro Off / at least (g) / at most (l) plus the macro to rank by.
-const dr = d => { const r = {}, s = isObj(d.r) ? d.r : {}; for (const k of ["c", "p", "ra", "cb", "f"]) { const x = isObj(s[k]) ? s[k] : {}, n = Math.round(+x.v * 10) / 10, v = k === "ra" ? (n > 0 && n <= 1000 ? n : 0) : int(x.v, 10000); r[k] = { m: (x.m === "g" || x.m === "l") && v ? x.m : "", v }; } return { r, top: ["c", "p", "ra", "cb", "f"].includes(d.top) ? d.top : "p" }; };
+const DRKEYS = ["c", "p", "rp", "cb", "rcb", "f", "rf"];
+const dr = d => { const r = {}, s = isObj(d.r) ? d.r : {}; for (const k of DRKEYS) { const x = isObj(s[k]) ? s[k] : {}, rt = k[0] === "r", n = Math.round(+x.v * 10) / 10, v = rt ? (n > 0 && n <= 10000 ? n : 0) : int(x.v, 10000); r[k] = { m: (x.m === "g" || x.m === "l") && v ? x.m : "", v }; if (rt) { r[k].u = x.u === "pct" ? "pct" : "cal"; r[k].n = int(x.n, 5000) || 100; } } if (isObj(s.ra) && !isObj(s.rp)) { const v = Math.round(+s.ra.v * 10) / 10; r.rp = { m: (s.ra.m === "g" || s.ra.m === "l") && v > 0 ? s.ra.m : "", v: v > 0 ? v : 0, u: "cal", n: 100 }; } const tp = d.top === "ra" ? "rp" : d.top; return { r, top: DRKEYS.includes(tp) ? tp : "c" }; };
 // Your open / out-of-business calls per place ("name|lat|lon" -> "open" or "closed").
 const oc = o => { const r = {}; if (o && typeof o === "object" && !Array.isArray(o)) Object.keys(o).slice(0, 500).forEach(k => { if (k.length <= 200 && (o[k] === "open" || o[k] === "closed")) r[k] = o[k]; }); return r; };
 module.exports = async (req, res) => {

@@ -1135,7 +1135,7 @@ function acctSwitch(u){let prev="";try{prev=localStorage.getItem("eo_uid")||""}c
 function acctGate(mode){let g=$("#gate");
  const m=mode||(ACC.accounts&&acctQ.rst?"rs":ACC.accounts&&!ACC.user?(acctQ.inv?"up":ACC.setup?"setup":"in"):"");
  if(!m){if(g)g.remove();return}
- const F=(id,ph,type,ac)=>`<input class="search" id="${id}" type="${type||"text"}" placeholder="${ph}" autocomplete="${ac||"off"}" autocapitalize="off" autocorrect="off">`;
+ const F=(id,ph,type,ac)=>`<input class="search" id="${id}" type="${type||"text"}" placeholder="${ph}" autocomplete="${ac||"off"}" autocapitalize="${ac==="name"?"words":"off"}" autocorrect="off"${ac==="name"?' spellcheck="false"':""}>`;
  const V={in:["Sign in to keep testing.",F("g-em","Email","email","username")+F("g-pw","Password","password","current-password"),"Sign In"],
   up:["You're invited to test Eat Out. Create your account.",F("g-nm","Your Name","text","name")+F("g-em","Email","email","username")+F("g-pw","Password (8+ characters)","password","new-password"),"Create Account"],
   rs:["Choose a new password.",F("g-pw","New Password (8+ characters)","password","new-password"),"Save Password"],

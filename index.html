@@ -1080,7 +1080,7 @@ const acctQ=(()=>{try{const p=new URLSearchParams(location.search);return{inv:p.
 const LOCAL_KEYS=["eo_fav","eo_meal","eo_gp","eo_gc","eo_gcb","eo_gf","eo_rev","eo_synct","eo_dirty","eo_dr","eo_crv","eo_oc","eo_fo","eo_mo"];
 async function acctPost(o){const r=await fetch("/api/login",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Something went wrong ("+r.status+")");return j}
 async function acctLoad(){try{const r=await fetch("/api/login",{credentials:"same-origin",cache:"no-store"}),j=await r.json();ACC={...ACC,loaded:true,user:j.user,accounts:!!j.accounts,setup:!!j.setup,viaKey:!!j.viaKey}}catch(e){ACC.loaded=true}
- acctGate();if($("#acct")){$("#acct").innerHTML=acctHtml();acctWire()}}
+ acctGate();if($("#acct")){$("#acct").innerHTML=acctHtml();acctWire()}bfDraw()}
 /* a different person on this device starts from their own saved copy, not the last person's favorites */
 function acctSwitch(u){let prev="";try{prev=localStorage.getItem("eo_uid")||""}catch(e){}
  const keep=prev?prev===u.id:u.role==="owner";try{if(!keep)LOCAL_KEYS.forEach(k=>localStorage.removeItem(k));localStorage.setItem("eo_uid",u.id)}catch(e){}
@@ -1295,7 +1295,8 @@ SH.busy=false;clearInterval(SH.tm);shDraw()}
 const BF={list:null,busy:false,stop:false,msg:"",res:(()=>{try{return JSON.parse(localStorage.getItem("eo_bf")||"null")}catch(e){return null}})()};
 const bfHave=n=>!!supOf(n)||ITEMS.some(o=>norm(o.r)===norm(n));
 const bfKeep=()=>{try{localStorage.setItem("eo_bf",JSON.stringify(BF.res))}catch(e){}};
-function bfDraw(){const el=$("#bf");if(!el)return;const L=BF.list,sel=L?L.filter(x=>x.on):[],R=BF.res;
+const isOwner=()=>ACC.loaded&&(!ACC.accounts||!!(ACC.user&&ACC.user.role==="owner"));
+function bfDraw(){const el=$("#bf");if(!el)return;el.style.display=isOwner()?"":"none";if(!isOwner())return;const L=BF.list,sel=L?L.filter(x=>x.on):[],R=BF.res;
  let h=`<b>Fill Nearby Chains</b><div class="mu" style="margin-top:4px">Finds chain restaurants within 5 miles that have no menu yet, then runs Search Online and the source check on each one. Only menus from the restaurant’s own website are saved.</div>`;
  if(BF.busy)h+=`<div style="margin-top:10px;font-weight:600">${esc(BF.msg)}</div><div class="mu" style="margin-top:4px">Keep this screen open and your phone awake. Each chain takes about 1–3 minutes.</div><button class="pri" id="bf-stop">Stop After This One</button>`;
  else if(L){h+=L.length?`<div class="mu" style="margin-top:8px">${L.length} chain${L.length>1?"s":""} without a menu. Each run used close to $1 in Anthropic credits in your past imports, so the ${sel.length} selected could cost up to about $${sel.length}.</div><button class="frow" id="bf-all" style="margin:8px 0 0">${sel.length===L.length?"Deselect All":"Select All"}</button>`+L.map((x,i)=>`<label class="pk"><input type="checkbox" data-i="${i}"${x.on?" checked":""}><span class="nm">${esc(x.name)}</span><span class="mu">${x.mi.toFixed(1)} mi</span></label>`).join("")+`<button class="pri" id="bf-go"${sel.length?"":" disabled"}>Import ${sel.length} Selected</button>`:`<div class="mu" style="margin-top:8px">Every chain within 5 miles already has a menu.</div>`}

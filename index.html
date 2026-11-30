@@ -1066,8 +1066,9 @@ function onbShow(){if($("#onb"))return;lss("eo_onb","1");const d=document.create
  d.innerHTML=`<div class="onbin"><img class="onbic" alt="" src="${(document.querySelector('link[rel="apple-touch-icon"]')||{}).href||"/icon.png"}"><h1>Welcome to Eat Out</h1><p>Find food nearby that fits <b>your</b> macros.</p><ul><li><b>Set your limits</b> per meal or per food, and see how a meal counts toward your daily goals</li><li><b>See what fits</b> on every menu, closest first</li><li><b>Change it anytime</b> in Profile</li></ul><button class="pri" id="onb-go">Set Up My Limits</button><button class="onbsk" id="onb-sk">Skip for Now</button></div>`;
  document.body.appendChild(d);document.body.style.overflow="hidden";const cl=()=>{d.remove();document.body.style.overflow=""};
  d.querySelector("#onb-go").onclick=()=>{cl();drWiz()};d.querySelector("#onb-sk").onclick=()=>{cl();toast("You can set limits anytime in Profile")}}
-setTimeout(()=>{let q=false;try{q=/[?&]welcome\b/.test(location.search)}catch(e){}let seen=false;try{seen=!!localStorage.getItem("eo_onb")}catch(e){}
- if(q||(!seen&&!drOn().length&&!["c","p","cb","f"].some(k=>GOAL[k]>0)))onbShow();else if(!seen)lss("eo_onb","1")},1500);
+/* Runs once the account check is done, so the welcome never shows over the sign-in screen */
+function onbMaybe(){setTimeout(()=>{if($("#gate"))return;let q=false;try{q=/[?&]welcome\b/.test(location.search)}catch(e){}let seen=false;try{seen=!!localStorage.getItem("eo_onb")}catch(e){}
+ if(q||(!seen&&!drOn().length&&!["c","p","cb","f"].some(k=>GOAL[k]>0)))onbShow();else if(!seen)lss("eo_onb","1")},1500)}
 
 /* ---- Supplemental menus: added by hand, imported from a link/PDF/photo, or found by online search. Saved to data/menus.json in the repo via /api/menus. ---- */
 let SUP=(()=>{try{return JSON.parse(localStorage.getItem("eo_sup")||"{}")}catch(e){return{}}})();
@@ -1077,10 +1078,10 @@ const EK={get:()=>{try{return localStorage.getItem("eo_ek")||""}catch(e){return"
    Before the database is set up on the server, the old edit-key box stays in Profile and nothing is gated. ---- */
 let ACC={loaded:false,user:null,accounts:false,setup:false,viaKey:false,gm:""};
 const acctQ=(()=>{try{const p=new URLSearchParams(location.search);return{inv:p.get("invite")||"",rst:p.get("reset")||""}}catch(e){return{inv:"",rst:""}}})();
-const LOCAL_KEYS=["eo_fav","eo_meal","eo_gp","eo_gc","eo_gcb","eo_gf","eo_rev","eo_synct","eo_dirty","eo_dr","eo_crv","eo_oc","eo_fo","eo_mo"];
+const LOCAL_KEYS=["eo_onb","eo_fav","eo_meal","eo_gp","eo_gc","eo_gcb","eo_gf","eo_rev","eo_synct","eo_dirty","eo_dr","eo_crv","eo_oc","eo_fo","eo_mo"];
 async function acctPost(o){const r=await fetch("/api/login",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Something went wrong ("+r.status+")");return j}
 async function acctLoad(){try{const r=await fetch("/api/login",{credentials:"same-origin",cache:"no-store"}),j=await r.json();ACC={...ACC,loaded:true,user:j.user,accounts:!!j.accounts,setup:!!j.setup,viaKey:!!j.viaKey}}catch(e){ACC.loaded=true}
- acctGate();if($("#acct")){$("#acct").innerHTML=acctHtml();acctWire()}bfDraw()}
+ acctGate();if($("#acct")){$("#acct").innerHTML=acctHtml();acctWire()}bfDraw();if(!$("#gate"))onbMaybe()}
 /* a different person on this device starts from their own saved copy, not the last person's favorites */
 function acctSwitch(u){let prev="";try{prev=localStorage.getItem("eo_uid")||""}catch(e){}
  const keep=prev?prev===u.id:u.role==="owner";try{if(!keep)LOCAL_KEYS.forEach(k=>localStorage.removeItem(k));localStorage.setItem("eo_uid",u.id)}catch(e){}
@@ -1113,7 +1114,7 @@ function acctHtml(){
   <button class="pri sec2" id="ac-out">Sign Out</button>`}
 function acctWire(){const o=$("#ac-out"),i=$("#ac-in"),su=$("#ac-setup");
  if(i)i.onclick=()=>acctGate("in");if(su)su.onclick=()=>acctGate("setup");
- if(o)o.onclick=()=>mDlg("Sign out?","Your favorites, meals and goals stay saved in your account. This phone's copy is cleared.","Sign Out",async()=>{try{await acctPost({action:"signout"})}catch(e){}try{LOCAL_KEYS.forEach(k=>localStorage.removeItem(k));localStorage.removeItem("eo_ek");localStorage.removeItem("eo_uid")}catch(e){}location.replace(location.pathname)});
+ if(o)o.onclick=()=>mDlg("Sign out?","Your favorites, meals and goals stay saved in your account. This phone's copy is cleared.","Sign Out",async()=>{try{await acctPost({action:"signout"})}catch(e){}try{LOCAL_KEYS.filter(k=>k!=="eo_onb").forEach(k=>localStorage.removeItem(k));localStorage.removeItem("eo_ek");localStorage.removeItem("eo_uid")}catch(e){}location.replace(location.pathname)});
  if(ACC.user&&ACC.user.role==="owner"&&ACC.accounts&&!ACC.setup)ownPaint()}
 /* Owner: invite testers, see who's testing, reset links, pause, per-person daily limit */
 const linkFor=(k,c)=>location.origin+"/?"+k+"="+c;

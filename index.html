@@ -352,7 +352,6 @@ html.th-l:root body.brand .hrow,html.th-l:root body.brand .hrow:has(#inf-t.open)
 #onb.tut .pri{width:100%;padding:16px;font-size:17px}
 html.booting body>*:not(#gate):not(#onb):not(script){visibility:hidden!important}html.booting body{background:var(--bg,#f7f3f0)}
 .tuans{display:block;margin-top:14px;color:#1d1b1a;font-weight:600}.tourrow{display:flex;align-items:center;justify-content:space-between;width:100%;margin:12px 0 0;padding:14px 16px;background:var(--card,#fff);border:1px solid var(--line);border-radius:16px;text-align:left;font:inherit;color:#1d1b1a}.tourrow small{display:block;color:var(--mute);font-size:14px;margin-top:2px}.tourrow b{font-size:17px}.tourrow i{font-style:normal;font-size:26px;color:var(--mute)}
-.tabs,#vbar,#cbar,#mbar,#mfab,#btt{translate:0 var(--vg,0px)}
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head><body><script>/* Hold the screen on a plain cover until we know whether to show sign-in or the tour, so the main page never flashes first */
 (function(){try{var q=location.search,ls=localStorage;if(ls.getItem("eo_tour")==="1"||!ls.getItem("eo_uid")||/[?&](invite|reset)=/.test(q)){document.documentElement.classList.add("booting");setTimeout(function(){document.documentElement.classList.remove("booting")},8000)}}catch(e){}})();</script><div id="app"></div>
@@ -1140,16 +1139,20 @@ async function acctLoad(){try{const r=await fetch("/api/login",{credentials:"sam
 function acctSwitch(u,fresh){let prev="";try{prev=localStorage.getItem("eo_uid")||""}catch(e){}
  const keep=prev?prev===u.id:u.role==="owner";try{if(!keep)LOCAL_KEYS.forEach(k=>localStorage.removeItem(k));localStorage.setItem("eo_uid",u.id);if(fresh)localStorage.setItem("eo_tour","1")}catch(e){}
  try{document.activeElement&&document.activeElement.blur()}catch(e){}setTimeout(()=>location.replace(location.pathname),350)}
-/* iPhone home-screen apps (iOS 26): the page area can come out shorter than the screen, so bars pinned to the bottom float above a blank strip.
-   Measure how far short it is and push the bottom bars down by that much. Only in the installed app, never while typing. Add ?vp to the URL to see the numbers. */
-function vpFix(){try{const sa=navigator.standalone||matchMedia("(display-mode: standalone)").matches,a=document.activeElement;
+/* iPhone home-screen apps: iOS can hand the app a page area shorter than the screen (the blank strip under the tabs).
+   Toggling a full-height element makes WebKit re-measure, which brings the full height back when it's stuck.
+   VP holds the numbers so Profile can show them while we track this down. */
+const VP={};
+function vpHeal(){try{const sa=!!(navigator.standalone||matchMedia("(display-mode: standalone)").matches),a=document.activeElement;
  if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
- const port=innerHeight>=innerWidth,H=port?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height),vv=window.visualViewport;
- let g=sa?Math.round(H-innerHeight):0;if(!(g>8&&g<200))g=0;document.documentElement.style.setProperty("--vg",g+"px");
- if(/[?&]vp\b/.test(location.search)){let d=document.getElementById("vpdbg");if(!d){d=document.createElement("div");d.id="vpdbg";d.style.cssText="position:fixed;top:60px;left:8px;z-index:99999;background:#000c;color:#fff;font:12px monospace;padding:6px 8px;border-radius:8px;pointer-events:none";document.body.appendChild(d)}
-  d.textContent=`app:${sa?1:0} screen:${screen.width}x${screen.height} inner:${innerWidth}x${innerHeight} vv:${vv?Math.round(vv.height)+"@"+Math.round(vv.offsetTop):"-"} doc:${document.documentElement.clientHeight} gap:${g}`}}catch(e){}}
-addEventListener("resize",()=>setTimeout(vpFix,150));addEventListener("orientationchange",()=>setTimeout(vpFix,300));addEventListener("pageshow",vpFix);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(vpFix,200)});
-document.addEventListener("focusout",()=>setTimeout(vpFix,400));setTimeout(vpFix,0);setTimeout(vpFix,1000);
+ const H=innerHeight>=innerWidth?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height),before=innerHeight;
+ if(sa&&H-innerHeight>8){let el=document.getElementById("vpheal");if(!el){el=document.createElement("div");el.id="vpheal";el.style.cssText="position:fixed;left:0;top:0;width:1px;height:100vh;visibility:hidden;pointer-events:none";document.body.appendChild(el)}
+  el.style.display="none";void el.offsetHeight;el.style.display="";void el.offsetHeight}
+ Object.assign(VP,{app:sa,screen:H,before,after:innerHeight,vv:window.visualViewport?Math.round(visualViewport.height):0,doc:document.documentElement.clientHeight,ios:(navigator.userAgent.match(/OS (\d+[_\d]*)/)||[])[1]||""});
+ const d=document.getElementById("vp-info");if(d)d.textContent=vpTxt()}catch(e){}}
+const vpTxt=()=>`Screen check: ${VP.app?"home-screen app":"browser"} · screen ${VP.screen} · page ${VP.before}${VP.after!==VP.before?"→"+VP.after:""} · visible ${VP.vv} · doc ${VP.doc}`;
+addEventListener("pageshow",()=>setTimeout(vpHeal,100));document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(vpHeal,250)});
+document.addEventListener("focusout",()=>setTimeout(vpHeal,160));addEventListener("orientationchange",()=>setTimeout(vpHeal,400));setTimeout(vpHeal,0);setTimeout(vpHeal,1200);
 /* iPhone home-screen apps can leave the page shifted up after the keyboard closes, so the bottom tabs float above a blank strip.
    Nudging the scroll position once the keyboard is gone makes iOS put fixed bars back where they belong. */
 document.addEventListener("focusout",e=>{if(!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName||""))return;
@@ -1630,7 +1633,7 @@ function render(){
   }
  }
  if(st.tab==="me"){const gr=(id,t,s,v,ph)=>`<label class="rv" style="border-top:1px solid var(--line)"><span>${t}<br><span class="mu">${s}</span></span><input class="gin" id="${id}" type="number" inputmode="numeric" min="0" placeholder="${ph}" value="${v||""}"></label>`;
-  h=`<h1>Profile</h1><div class="sub">Your macro goals and daily goals</div><div class="supbox" style="margin:0 0 12px" id="drb"></div><div class="supbox" style="margin:0 0 12px" id="bf"></div><div class="supbox" style="margin:0" id="acct">${acctHtml()}</div><div id="acct-own"></div><button class="tourrow" id="tour-go"><span><b>How Eat Out Works</b><small>Replay the quick tour</small></span><i>›</i></button>`}
+  h=`<h1>Profile</h1><div class="sub">Your macro goals and daily goals</div><div class="supbox" style="margin:0 0 12px" id="drb"></div><div class="supbox" style="margin:0 0 12px" id="bf"></div><div class="supbox" style="margin:0" id="acct">${acctHtml()}</div><div id="acct-own"></div><button class="tourrow" id="tour-go"><span><b>How Eat Out Works</b><small>Replay the quick tour</small></span><i>›</i></button><div class="mu" id="vp-info" style="font-size:12px;margin:10px 4px 0">${esc(vpTxt())}</div>`}
  if(st.tab==="fav"){h=`<h1>Favorites</h1><div class="sub">Foods, restaurants and meals you've saved</div><div class="seg" id="fseg"><button data-k="foods">Foods</button><button data-k="rest">Restaurants</button><button data-k="meals">Meals</button><button data-k="added">Added</button></div><button class="frow" id="fsort" style="margin:0 0 10px"></button><div id="fl"></div>`}
  if(st.tab==="find"){h=`<h1>Search</h1><div class="sub">Find nearby restaurants by name or by food</div><div class="sr"><input class="search" id="fq" placeholder="Smoothie, Five Guys, Burrito…" value="${esc(st.iq)}" autocapitalize="off" autocorrect="off" enterkeyhint="search"><button class="sgo" id="fq-go" aria-label="Search"><i data-ic="srch"></i></button></div><div id="pc"></div><div id="rr"></div><div id="fr"></div><div id="wr"></div>`}
  app.innerHTML=h;wire();supWire();favWire();infWire();if(st.tab==="me")bfDraw();window.scrollTo(0,0);

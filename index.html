@@ -1135,7 +1135,12 @@ async function acctLoad(){try{const r=await fetch("/api/login",{credentials:"sam
 /* a different person on this device starts from their own saved copy, not the last person's favorites */
 function acctSwitch(u,fresh){let prev="";try{prev=localStorage.getItem("eo_uid")||""}catch(e){}
  const keep=prev?prev===u.id:u.role==="owner";try{if(!keep)LOCAL_KEYS.forEach(k=>localStorage.removeItem(k));localStorage.setItem("eo_uid",u.id);if(fresh)localStorage.setItem("eo_tour","1")}catch(e){}
- location.replace(location.pathname)}
+ try{document.activeElement&&document.activeElement.blur()}catch(e){}setTimeout(()=>location.replace(location.pathname),350)}
+/* iPhone home-screen apps can leave the page shifted up after the keyboard closes, so the bottom tabs float above a blank strip.
+   Nudging the scroll position once the keyboard is gone makes iOS put fixed bars back where they belong. */
+document.addEventListener("focusout",e=>{if(!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName||""))return;
+ setTimeout(()=>{const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;window.scrollTo(window.scrollX,window.scrollY+1);window.scrollTo(window.scrollX,Math.max(0,window.scrollY-1))},120)});
+if(window.visualViewport){let vh=visualViewport.height;visualViewport.addEventListener("resize",()=>{const h=visualViewport.height;if(h>vh+100)window.scrollTo(window.scrollX,window.scrollY);vh=h})}
 function acctGate(mode){let g=$("#gate");
  const m=mode||(ACC.accounts&&acctQ.rst?"rs":ACC.accounts&&!ACC.user?(acctQ.inv?"up":ACC.setup?"setup":"in"):"");
  if(!m){if(g)g.remove();return}

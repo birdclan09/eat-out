@@ -350,8 +350,10 @@ html.th-l:root body.brand .hrow,html.th-l:root body.brand .hrow:has(#inf-t.open)
 .tudone{width:110px;height:110px;border-radius:50%;background:#2f9e5f;color:#fff;font-size:60px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px -6px #2f9e5f88}
 .tubot{max-width:400px;margin:0 auto;width:100%}.tudots{display:flex;justify-content:center;gap:7px;margin:0 0 16px}.tudots i{width:8px;height:8px;border-radius:50%;background:#d9cfca}.tudots i.on{background:#e8291c;width:22px;border-radius:4px}
 #onb.tut .pri{width:100%;padding:16px;font-size:17px}
+html.booting body>*:not(#gate):not(#onb):not(script){visibility:hidden!important}html.booting body{background:var(--bg,#f7f3f0)}
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-</head><body><div id="app"></div>
+</head><body><script>/* Hold the screen on a plain cover until we know whether to show sign-in or the tour, so the main page never flashes first */
+(function(){try{var q=location.search,ls=localStorage;if(ls.getItem("eo_tour")==="1"||!ls.getItem("eo_uid")||/[?&](invite|reset)=/.test(q)){document.documentElement.classList.add("booting");setTimeout(function(){document.documentElement.classList.remove("booting")},8000)}}catch(e){}})();</script><div id="app"></div>
 <nav class="tabs" id="tabs">
 <button data-t="rest"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nearby</button>
 <button data-t="fav"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>Favorites</button>
@@ -1113,7 +1115,7 @@ function onbShow(at){if($("#onb"))return;lss("eo_onb","1");let i=at||0;const d=d
   if(dx<0&&i<TUT.length-1&&!TUT[i].goals){i++;draw()}else if(dx>0&&i>0){i--;draw()}},{passive:true});
  draw()}
 /* Runs once the account check is done, so the welcome never shows over the sign-in screen */
-function onbMaybe(){setTimeout(()=>{if($("#gate"))return;let due=false;try{due=localStorage.getItem("eo_tour")==="1";localStorage.removeItem("eo_tour")}catch(e){}if(due){onbShow(0);return}let q=false;try{q=/[?&]welcome\b/.test(location.search)}catch(e){}let seen=false;try{seen=!!localStorage.getItem("eo_onb")}catch(e){}
+function onbMaybe(){let q=false;try{q=/[?&]welcome\b/.test(location.search)}catch(e){}if(q){onbShow(0);return}setTimeout(()=>{if($("#gate")||$("#onb"))return;try{q=/[?&]welcome\b/.test(location.search)}catch(e){}let seen=false;try{seen=!!localStorage.getItem("eo_onb")}catch(e){}
  if(q||(!seen&&!drOn().length&&!["c","p","cb","f"].some(k=>GOAL[k]>0)))onbShow();else if(!seen)lss("eo_onb","1")},1500)}
 
 /* ---- Supplemental menus: added by hand, imported from a link/PDF/photo, or found by online search. Saved to data/menus.json in the repo via /api/menus. ---- */
@@ -1127,7 +1129,9 @@ const acctQ=(()=>{try{const p=new URLSearchParams(location.search);return{inv:p.
 const LOCAL_KEYS=["eo_onb","eo_fav","eo_meal","eo_gp","eo_gc","eo_gcb","eo_gf","eo_rev","eo_synct","eo_dirty","eo_dr","eo_crv","eo_oc","eo_fo","eo_mo"];
 async function acctPost(o){const r=await fetch("/api/login",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Something went wrong ("+r.status+")");return j}
 async function acctLoad(){try{const r=await fetch("/api/login",{credentials:"same-origin",cache:"no-store"}),j=await r.json();ACC={...ACC,loaded:true,user:j.user,accounts:!!j.accounts,setup:!!j.setup,viaKey:!!j.viaKey,site:j.site||""}}catch(e){ACC.loaded=true}
- acctGate();if($("#acct")){$("#acct").innerHTML=acctHtml();acctWire()}bfDraw();if(!$("#gate"))onbMaybe()}
+ acctGate();if($("#acct")){$("#acct").innerHTML=acctHtml();acctWire()}bfDraw();
+ if(!$("#gate")){let due=false;try{due=localStorage.getItem("eo_tour")==="1";localStorage.removeItem("eo_tour")}catch(e){}if(due)onbShow(0);else onbMaybe()}
+ document.documentElement.classList.remove("booting")}
 /* a different person on this device starts from their own saved copy, not the last person's favorites */
 function acctSwitch(u,fresh){let prev="";try{prev=localStorage.getItem("eo_uid")||""}catch(e){}
  const keep=prev?prev===u.id:u.role==="owner";try{if(!keep)LOCAL_KEYS.forEach(k=>localStorage.removeItem(k));localStorage.setItem("eo_uid",u.id);if(fresh)localStorage.setItem("eo_tour","1")}catch(e){}

@@ -1081,7 +1081,9 @@ function drWiz(){shClose();const sh=document.createElement("div");sh.id="sheet";
   lss("eo_sg",JSON.stringify(G));if(!DAY)for(const k in G)G[k]="";DR=drClean({r,top,sc:DR.sc});if(!drOnAll().length)DR.top="c";drSave();GOAL.c=+G.c||0;GOAL.p=+G.p||0;GOAL.cb=+G.cb||0;GOAL.f=+G.f||0;goalSave();lss("eo_onb","1");lss("eo_mpd",String(MPD));try{mealUI()}catch(e){}shClose();drWire();toast("Rules saved")}
  suggest(false);paint()}
 /* First launch: a short tour on slide cards. Goals is step 2 (opens the Macro Goals wizard, then the tour picks up where it left off).
-   Replay from Profile, or add ?welcome to the URL. */
+   Replay from Profile, or add ?welcome to the URL.
+   KEEP IN SYNC: any change to swipes, the # badge, Fits/Close/Misses tags, Filter & Sort, the + button, Search / Search Online,
+   Favorites tabs, tab names or Profile must update the matching card here in the same change. */
 const TUT=[
  {t:"Welcome to Eat Out",b:"Find food nearby that fits <b>your</b> macros. Here's a quick tour, about a minute.",v:()=>`<img class="tuic" alt="" src="/icon.png?v=9">`},
  {t:"Set Your Goals",b:"Tell Eat Out what you're aiming for: calories, protein, carbs and fat, per meal or per day. Every menu is checked against them.",goals:1,

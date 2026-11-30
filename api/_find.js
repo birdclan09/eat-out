@@ -41,4 +41,4 @@ async function candidates(name, urls, loadUrl) {
   const good = rank(out).filter(u => isPdf(u) ? !junk(u) || guide(u) : guide(u));
   return good.slice(0, 4);
 }
-module.exports = { isOwn, isPdf, rank, candidates, when };
+module.exports = { isOwn, isPdf, rank, candidates, when, AGG };

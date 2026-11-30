@@ -166,7 +166,7 @@ module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") return res.status(405).json({ error: "Use POST." });
   if (!process.env.ANTHROPIC_API_KEY) return res.status(501).json({ error: "ANTHROPIC_API_KEY is not set on the server." });
-  const _u = await require("./_auth").need(req, res); if (!_u) return; { const q = await require("./_auth").useAi(_u); if (!q.ok) return res.status(429).json({ error: q.error }); }
+  const _u = await require("./_auth").need(req, res); if (!_u) return; { let b0 = {}; try { b0 = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {}; } catch (e) {} const q = await require("./_auth").useAi(_u, !!b0.bulk); if (!q.ok) return res.status(q.code || 429).json({ error: q.error }); }
   // Progress: with header x-stream:1 the reply is newline-delimited JSON: {step,msg} events, {hb:1} keep-alives, then {final,code}.
   const stream = req.headers["x-stream"] === "1";
   let started = false, beat = null;

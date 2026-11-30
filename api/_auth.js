@@ -58,11 +58,17 @@ function setKeyCookie(res) { res.setHeader("Set-Cookie", `eo_auth=${tok()}; Max-
 
 // Daily limit on AI runs (menu imports and checks) for testers; the owner has none. TESTER_DAILY_AI env var changes it (default 10).
 const LIMIT = () => { const n = parseInt(process.env.TESTER_DAILY_AI, 10); return n >= 0 ? n : 10; };
-async function useAi(u) {
+// Testers also can't run requests back to back: at most BURST (env TESTER_BURST, default 3) per 10-minute window, so bulk runs are blocked.
+const BURST = () => { const n = parseInt(process.env.TESTER_BURST, 10); return n >= 1 ? n : 3; };
+async function useAi(u, bulk) {
   if (!u || u.role === "owner" || !db.configured()) return { ok: true };
+  if (bulk) return { ok: false, code: 403, error: "Bulk menu imports are only for the app owner." };
+  const bk = "burst:" + u.id + ":" + Math.floor(Date.now() / 600000), bn = await db.cmd("INCR", bk);
+  if (bn === 1) await db.cmd("EXPIRE", bk, 1200);
+  if (bn > BURST()) { await db.cmd("DECR", bk); return { ok: false, error: `Slow down: testers can run ${BURST()} menu requests every 10 minutes. Try again in a few minutes.` }; }
   const k = "use:" + u.id + ":" + new Date().toISOString().slice(0, 10), lim = Number.isFinite(u.limit) ? u.limit : LIMIT();
   const n = await db.cmd("INCR", k); if (n === 1) await db.cmd("EXPIRE", k, 2 * DAY);
-  if (n > lim) { await db.cmd("DECR", k); return { ok: false, error: `Daily limit reached: testers can run ${lim} menu requests a day. Try again tomorrow.` }; }
+  if (n > lim) { await db.cmd("DECR", k); await db.cmd("DECR", bk); return { ok: false, error: `Daily limit reached: testers can run ${lim} menu request${lim === 1 ? "" : "s"} a day. Try again tomorrow.` }; }
   return { ok: true, used: n, limit: lim };
 }
 // Standard gate for API routes: returns the user or sends 401 and returns null.

@@ -1313,7 +1313,7 @@ async function bfFind(){BF.msg="Looking for chains near you…";BF.list=null;bfD
   BF.list=(j.items||[]).filter(x=>x.wd&&x.mi<=5&&!bfHave(x.name)&&!seen.has(x.wd)&&seen.add(x.wd)).map(x=>({name:x.name,mi:x.mi,on:true}));BF.msg=""}
  catch(e){BF.msg="Couldn’t load nearby restaurants: "+(e.message||e)}bfDraw()}
 async function bfOne(name){
- const j=await apiS("/api/import",{name,mode:"search",near:near()},o=>{BF.msg=BF.pre+(o.msg||"Working")+"…";bfDraw()});
+ const j=await apiS("/api/import",{name,mode:"search",near:near(),bulk:1},o=>{BF.msg=BF.pre+(o.msg||"Working")+"…";bfDraw()});
  const u=j.source&&j.source.url,its=j.items||[];
  if(!its.length)return{s:"skip",why:"No official nutrition numbers found."};
  if(!u||!offSrc(name,u))return{s:"skip",why:"Numbers came from "+(u?host(u):"an unknown page")+", not the restaurant’s own site. Not saved."};

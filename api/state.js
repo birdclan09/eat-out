@@ -19,7 +19,7 @@ function clean(s) {
   };
 }
 // Food rules: per macro Off / at least (g) / at most (l) plus the macro to rank by.
-const dr = d => { const r = {}, s = isObj(d.r) ? d.r : {}; for (const k of ["c", "p", "cb", "f"]) { const x = isObj(s[k]) ? s[k] : {}, v = int(x.v, 10000); r[k] = { m: (x.m === "g" || x.m === "l") && v ? x.m : "", v }; } return { r, top: ["c", "p", "cb", "f"].includes(d.top) ? d.top : "p" }; };
+const dr = d => { const r = {}, s = isObj(d.r) ? d.r : {}; for (const k of ["c", "p", "ra", "cb", "f"]) { const x = isObj(s[k]) ? s[k] : {}, n = Math.round(+x.v * 10) / 10, v = k === "ra" ? (n > 0 && n <= 1000 ? n : 0) : int(x.v, 10000); r[k] = { m: (x.m === "g" || x.m === "l") && v ? x.m : "", v }; } return { r, top: ["c", "p", "ra", "cb", "f"].includes(d.top) ? d.top : "p" }; };
 // Your open / out-of-business calls per place ("name|lat|lon" -> "open" or "closed").
 const oc = o => { const r = {}; if (o && typeof o === "object" && !Array.isArray(o)) Object.keys(o).slice(0, 500).forEach(k => { if (k.length <= 200 && (o[k] === "open" || o[k] === "closed")) r[k] = o[k]; }); return r; };
 module.exports = async (req, res) => {

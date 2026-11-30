@@ -15,9 +15,11 @@ function clean(s) {
     fav: { f: isObj(fav.f) ? fav.f : {}, r: isObj(fav.r) ? fav.r : {}, m: isObj(fav.m) ? fav.m : {} },
     meal: { r: String(meal.r || "").slice(0, 120), items: Array.isArray(meal.items) ? meal.items.slice(0, 200) : [] },
     goals: { p: int(goals.p, 500), c: int(goals.c, 10000), cb: int(goals.cb, 1000), f: int(goals.f, 500) },
-    prefs: { fo: !!prefs.fo, mo: !!prefs.mo, crv: crv(prefs.crv), oc: oc(prefs.oc) },
+    prefs: { fo: !!prefs.fo, mo: !!prefs.mo, crv: crv(prefs.crv), oc: oc(prefs.oc), ...(isObj(prefs.dr) ? { dr: dr(prefs.dr) } : {}) },
   };
 }
+// Food rules: per macro Off / at least (g) / at most (l) plus the macro to rank by.
+const dr = d => { const r = {}, s = isObj(d.r) ? d.r : {}; for (const k of ["c", "p", "cb", "f"]) { const x = isObj(s[k]) ? s[k] : {}, v = int(x.v, 10000); r[k] = { m: (x.m === "g" || x.m === "l") && v ? x.m : "", v }; } return { r, top: ["c", "p", "cb", "f"].includes(d.top) ? d.top : "p" }; };
 // Your open / out-of-business calls per place ("name|lat|lon" -> "open" or "closed").
 const oc = o => { const r = {}; if (o && typeof o === "object" && !Array.isArray(o)) Object.keys(o).slice(0, 500).forEach(k => { if (k.length <= 200 && (o[k] === "open" || o[k] === "closed")) r[k] = o[k]; }); return r; };
 module.exports = async (req, res) => {

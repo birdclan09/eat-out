@@ -38,8 +38,9 @@ module.exports = async (req, res) => {
         // check = how the import compared with its source in the app (sent only with imports): ok, items compared, held back, kept anyway
         const ci = x => Math.max(0, Math.min(9999, parseInt(x, 10) || 0));
         const ck = b.check && typeof b.check === "object" ? { ok: !!b.check.ok, n: ci(b.check.n), held: ci(b.check.held), kept: ci(b.check.kept), t: now } : null;
-        const log = [{ t: now, n: items.length, how: src ? src.kind : "manual", replace: !!b.replace, ...(ck ? { check: ck } : {}) }].concat(cur.log || []).slice(0, 10);
-        menus[id] = { name: cur.name || name, ...(cur.aliases ? { aliases: cur.aliases } : {}), items: keep.concat(items).slice(0, 600), source: src || cur.source || null, updated: now, log, ...((ck || cur.check) ? { check: ck || cur.check } : {}) };
+        const log = [{ t: now, n: items.length, how: src ? src.kind : "manual", replace: !!b.replace, u: _u.id, ...(ck ? { check: ck } : {}) }].concat(cur.log || []).slice(0, 10);
+        // by = account ids (random, no names or emails) of everyone who added to this menu, so each person's Added tab can show their own
+        menus[id] = { name: cur.name || name, ...(cur.aliases ? { aliases: cur.aliases } : {}), by: [...new Set([...(cur.by || []), _u.id])].slice(0, 50), items: keep.concat(items).slice(0, 600), source: src || cur.source || null, updated: now, log, ...((ck || cur.check) ? { check: ck || cur.check } : {}) };
       } else if (b.action === "edit") {
         // Edit a saved menu: rename it, change its source link, edit items by index (edits:[{x,...fields}]) and/or remove items by index (remove:[x]).
         // Edited items lose any "imported/verified" flag (v:0) and are marked ed:1, so the app never calls an edited number verified.

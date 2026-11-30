@@ -27,7 +27,7 @@ module.exports = async (req, res) => {
     if (req.method === "GET") {
       const u = await A.user(req), accounts = db.configured();
       const setup = accounts ? !(await db.cmd("SCARD", "users")) : false;
-      return res.status(200).json({ ok: !!u, user: u ? A.pub(u) : null, viaKey: !!(u && u.viaKey), accounts, setup, needsKey: !!process.env.EDIT_KEY });
+      return res.status(200).json({ ok: !!u, user: u ? A.pub(u) : null, viaKey: !!(u && u.viaKey), accounts, setup, needsKey: !!process.env.EDIT_KEY, site: process.env.VERCEL_PROJECT_PRODUCTION_URL || "" });
     }
     if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
     const b = body(req), act = b.action || (b.logout ? "signout" : b.key ? "key" : "");

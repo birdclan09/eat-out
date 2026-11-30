@@ -1126,7 +1126,7 @@ let ACC={loaded:false,user:null,accounts:false,setup:false,viaKey:false,gm:""};
 const acctQ=(()=>{try{const p=new URLSearchParams(location.search);return{inv:p.get("invite")||"",rst:p.get("reset")||""}}catch(e){return{inv:"",rst:""}}})();
 const LOCAL_KEYS=["eo_onb","eo_fav","eo_meal","eo_gp","eo_gc","eo_gcb","eo_gf","eo_rev","eo_synct","eo_dirty","eo_dr","eo_crv","eo_oc","eo_fo","eo_mo"];
 async function acctPost(o){const r=await fetch("/api/login",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Something went wrong ("+r.status+")");return j}
-async function acctLoad(){try{const r=await fetch("/api/login",{credentials:"same-origin",cache:"no-store"}),j=await r.json();ACC={...ACC,loaded:true,user:j.user,accounts:!!j.accounts,setup:!!j.setup,viaKey:!!j.viaKey}}catch(e){ACC.loaded=true}
+async function acctLoad(){try{const r=await fetch("/api/login",{credentials:"same-origin",cache:"no-store"}),j=await r.json();ACC={...ACC,loaded:true,user:j.user,accounts:!!j.accounts,setup:!!j.setup,viaKey:!!j.viaKey,site:j.site||""}}catch(e){ACC.loaded=true}
  acctGate();if($("#acct")){$("#acct").innerHTML=acctHtml();acctWire()}bfDraw();if(!$("#gate"))onbMaybe()}
 /* a different person on this device starts from their own saved copy, not the last person's favorites */
 function acctSwitch(u,fresh){let prev="";try{prev=localStorage.getItem("eo_uid")||""}catch(e){}
@@ -1163,7 +1163,8 @@ function acctWire(){const o=$("#ac-out"),i=$("#ac-in"),su=$("#ac-setup");
  if(o)o.onclick=()=>mDlg("Sign out?","Your favorites, meals and goals stay saved in your account. This phone's copy is cleared.","Sign Out",async()=>{try{await acctPost({action:"signout"})}catch(e){}try{LOCAL_KEYS.filter(k=>k!=="eo_onb").forEach(k=>localStorage.removeItem(k));localStorage.removeItem("eo_ek");localStorage.removeItem("eo_uid")}catch(e){}location.replace(location.pathname)});
  if(ACC.user&&ACC.user.role==="owner"&&ACC.accounts&&!ACC.setup)ownPaint()}
 /* Owner: invite testers, see who's testing, reset links, pause, per-person daily limit */
-const linkFor=(k,c)=>location.origin+"/?"+k+"="+c;
+/* Invite and reset links always point at the main app address (it updates with every deploy), never the one-off deployment address you might be on */
+const linkFor=(k,c)=>(ACC.site?"https://"+ACC.site:location.origin)+"/?"+k+"="+c;
 function shareBox(title,url,note){return `<div class="lnk"><div class="mu">${esc(note)}</div><div class="lnku">${esc(url)}</div><div class="lnkb"><button class="mo" data-cp="${esc(url)}">Copy Link</button>${navigator.share?`<button class="mo" data-sh="${esc(url)}" data-tt="${esc(title)}">Share</button>`:""}</div></div>`}
 function shareWire(el){el.querySelectorAll("[data-cp]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.cp);toast("Link copied")}catch(e){toast("Couldn't copy. Press and hold the link.")}});
  el.querySelectorAll("[data-sh]").forEach(b=>b.onclick=()=>navigator.share({title:b.dataset.tt,url:b.dataset.sh}).catch(()=>{}))}

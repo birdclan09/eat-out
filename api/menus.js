@@ -1,13 +1,14 @@
 // Saved/supplemental menus, stored as data/menus.json in the GitHub repo.
 // GET  -> { menus, configured }
 // POST -> { action:"save", name, items, source? } or { action:"delete", name }  (needs x-edit-key if EDIT_KEY is set)
-// Source check (api/_owncheck.js): a save is shared with everyone only when the numbers were read from the restaurant's own website
-// (its name is the site's name, or it is the website listed for that location). Anything else is kept private to the person who
+// Source check (api/_owncheck.js): a save is shared with everyone when the numbers were read from the restaurant's own website
+// (its name is the site's name, or it is the website listed for that location), or from another page whose content checks out
+// as being about this restaurant (not a packaged product sharing its name). Anything else is kept private to the person who
 // added it, in their own database record (pm:<account id>), and shows them a warning. No approval step. A private menu moves to the
-// shared list as soon as a save or edit passes the check (for example re-importing from the restaurant's own site).
+// shared list as soon as a save or edit passes the check (for example re-importing from a page that checks out).
 // GET also returns { mine } (the signed-in person's private menus). save/edit/delete reply { menu (shared or null), mine (private or null), id, priv }.
 const { readMenus, writeMenus } = require("./_gh");
-const db = require("./_db"), { belongs } = require("./_owncheck");
+const db = require("./_db"), { belongs, _t: { hostOf } } = require("./_owncheck");
 const privOn = u => db.configured() && u && u.id && u.id !== "owner-key";
 const PK = u => "pm:" + u.id;
 const readPriv = async u => (privOn(u) ? (await db.getJ(PK(u))) || {} : {});
@@ -56,12 +57,12 @@ module.exports = async (req, res) => {
     const promote = (menus, priv, pid, ok) => {
       const pm = priv[pid]; if (!pm) return;
       // Only items read from that website move (v:2, not edited by hand). Typed-in and hand-edited items stay private.
-      const its = pm.items.filter(i => i.v === 2 && !i.ed).map(i => ({ ...i, v: 1 })), rest = pm.items.filter(i => !(i.v === 2 && !i.ed));
+      const its = pm.items.filter(i => i.v === 2 && !i.ed).map(i => ({ ...i, v: ok.how === "content" ? 2 : 1 })), rest = pm.items.filter(i => !(i.v === 2 && !i.ed));
       if (!its.length) return;
       const cur = menus[pid] || { name: pm.name, items: [] };
-      menus[pid] = { ...merge(cur, its, pm.source ? { ...pm.source, official: true } : null, pm.check || null, "shared", false), own: { how: ok.how, site: ok.site, t: now } };
+      menus[pid] = { ...merge(cur, its, pm.source ? { ...pm.source, official: ok.how !== "content" } : null, pm.check || null, "shared", false), own: { how: ok.how, site: ok.site, t: now, ...(ok.reason ? { reason: ok.reason } : {}) } };
       menus[pid].by = [...new Set([...(cur.by || []), ...(pm.by || []), _u.id])].slice(0, 50);
-      if (rest.length) priv[pid] = { ...pm, items: rest, source: null, why: "none", updated: now }; else delete priv[pid];
+      if (rest.length) { priv[pid] = { ...pm, items: rest, source: null, why: "none", updated: now }; delete priv[pid].reason; } else delete priv[pid];
     };
 
     if (b.action === "save") {
@@ -69,10 +70,11 @@ module.exports = async (req, res) => {
       if (!items.length) return res.status(400).json({ error: "No valid items (each needs a name, calories and protein)." });
       const src0 = b.source && b.source.url ? String(b.source.url).slice(0, 500) : "";
       // The check runs on the server; whatever the app says about "official" is ignored.
-      const ok = src0 ? await belongs(name, src0, at, req) : { ok: false, why: "none" };
-      const src = src0 ? { url: src0, read: src0, kind: String(b.source.kind || "link").slice(0, 20), t: now, official: ok.ok } : null;
+      const ok = src0 && b.source.kind !== "file" ? await belongs(name, src0, at, req, items.map(i => i.n)) : { ok: false, why: "none" };
+      const src = src0 ? { url: src0, read: src0, kind: String(b.source.kind || "link").slice(0, 20), t: now, official: ok.ok && ok.how !== "content" } : null;
       // v:1 = imported from the restaurant's own site, v:2 = imported from a third-party site; hand-typed and file/photo additions stay 0
-      items.forEach(i => { i.v = src ? (ok.ok ? 1 : 2) : 0; });
+      // v:1 = own site; v:2 = third-party page (shared when its content checked out, otherwise private)
+      items.forEach(i => { i.v = src ? (ok.ok && ok.how !== "content" ? 1 : 2) : 0; });
       // check = how the import compared with its source in the app (sent only with imports): ok, items compared, held back, kept anyway
       const ck = b.check && typeof b.check === "object" ? { ok: !!b.check.ok, n: ci(b.check.n), held: ci(b.check.held), kept: ci(b.check.kept), t: now } : null;
       const priv = await readPriv(_u);
@@ -80,13 +82,13 @@ module.exports = async (req, res) => {
         for (let attempt = 0; attempt < 2; attempt++) {
           const { menus, sha } = await readMenus();
           menus[id] = merge(menus[id] || { name, items: [] }, items, src, ck, src ? src.kind : "manual");
-          if (ok.ok) menus[id].own = { how: ok.how, site: ok.site, t: now };
+          if (ok.ok) menus[id].own = { how: ok.how, site: ok.site, t: now, ...(ok.reason ? { reason: ok.reason } : {}) };
           // Your private items for this restaurant that the new import replaces are dropped; if the private copy came from
           // this same site (or is now empty), the rest of it moves into the shared menu too.
           let pChanged = false;
           if (priv[id]) {
             const pm = priv[id]; pm.items = pm.items.filter(o => !items.some(i => norm(i.n) === norm(o.n))); pChanged = true;
-            const same = ok.ok && pm.source && pm.source.read && (await belongs(name, pm.source.read, at, req)).ok;
+            const same = ok.ok && pm.source && pm.source.read && hostOf(pm.source.read) === ok.site;
             if (!pm.items.length) delete priv[id]; else if (same) promote(menus, priv, id, ok);
           }
           try { await writeMenus(menus, sha, `Menu data: save ${name}`); if (pChanged) await writePriv(_u, priv); return reply(menus, priv, id, { check: ok }); }
@@ -95,7 +97,7 @@ module.exports = async (req, res) => {
       }
       // Not the restaurant's own site: keep it private to this account.
       priv[id] = merge(priv[id] || { name, items: [] }, items, src, ck, src ? src.kind : "manual");
-      priv[id].why = ok.why === "none" ? "none" : "other";
+      priv[id].why = ok.why === "none" ? "none" : ok.why === "nomatch" ? "nomatch" : "other"; if (ok.reason) priv[id].reason = ok.reason; else delete priv[id].reason;
       if (JSON.stringify(priv).length > 400000) return res.status(413).json({ error: "You have too many private menus saved. Delete some first." });
       await writePriv(_u, priv);
       const { menus } = await readMenus();
@@ -129,8 +131,8 @@ module.exports = async (req, res) => {
           if (u && !/^https?:\/\//i.test(u)) return res.status(400).json({ error: "Source link must start with http:// or https://" });
           const T = S || P;
           if (T === S && u && privOn(_u)) {
-            const ok = await belongs(nn || curName, u, at, req);
-            if (!ok.ok) return res.status(400).json({ error: "That link isn't " + (nn || curName) + "'s own website, so it can't be the source of a menu everyone shares." });
+            const ok = await belongs(nn || curName, u, at, req, S.items.map(i => i.n));
+            if (!ok.ok) return res.status(400).json({ error: "Eat Out couldn't confirm that link is about " + (nn || curName) + ", so it can't be the source of a menu everyone shares." });
           }
           T.source = u ? { ...(T.source || {}), url: u, kind: (T.source && T.source.kind) || "link", t: (T.source && T.source.t) || now, official: T === S } : null;
           if (T === S) sCh = true; else pCh = true;
@@ -155,8 +157,9 @@ module.exports = async (req, res) => {
         // Re-run the check on the private copy: where its numbers were read (a changed link alone doesn't count).
         let ok = null;
         if (priv[newId] && P.source && (P.source.read || P.source.url) && P.source.kind !== "file") {
-          ok = await belongs(P.name, P.source.read || P.source.url, at, req);
+          ok = await belongs(P.name, P.source.read || P.source.url, at, req, P.items.filter(i => i.v === 2 && !i.ed).map(i => i.n));
           if (ok.ok) { promote(menus, priv, newId, ok); sCh = true; pCh = true; }
+          else if (priv[newId]) { if (ok.why === "nomatch") priv[newId].why = "nomatch"; if (ok.reason) priv[newId].reason = ok.reason; pCh = true; }
         }
         try {
           if (sCh || newId !== id && S) await writeMenus(menus, sha, `Menu data: edit ${name}${newId !== id ? " -> " + nn : ""}`);

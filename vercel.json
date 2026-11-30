@@ -10,7 +10,7 @@
       "maxDuration": 300
     },
     "api/menus.js": {
-      "maxDuration": 20
+      "maxDuration": 120
     },
     "api/verify.js": {
       "maxDuration": 300

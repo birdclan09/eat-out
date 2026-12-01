@@ -183,6 +183,8 @@ html.th-d body::before,html.th-l body::before{content:"";position:fixed;left:0;r
 /* Top strip behind the clock: frosted glass in the page color (content shows through, blurred). iOS 26 Safari tints its own
    status area from a fixed element at the top, so this also replaces the faded red tint there. */
 html.th-d body::before,html.th-l body::before{background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 .5px 0 #0000001a}
+/* At the top of a page there is no strip at all, so the red header runs cleanly up behind the clock; the frost appears once you scroll past it. */
+html:not(.scl) body::before{content:none}
 html.th-d #app>h1:first-child,html.th-l #app>h1:first-child{background:var(--hb);color:#fff;margin:calc(-14px - env(safe-area-inset-top)) -14px 0;padding:calc(22px + env(safe-area-inset-top)) 18px 2px;font-size:30px}
 html.th-d #app>h1:first-child+.sub,html.th-l #app>h1:first-child+.sub{background:var(--hb);color:#ffffffe0;margin:0 -14px 18px;padding:2px 18px 22px;border-radius:0 0 26px 26px;box-shadow:0 8px 20px -10px var(--hb)}
 html.th-d .sgo,html.th-l .sgo,html.th-l[data-tab] .sgo{background:#2a6fd6;box-shadow:0 4px 14px -4px #2a6fd6}
@@ -2006,7 +2008,7 @@ function ohState(str,now=new Date()){const P=ohParse(str);if(!P)return null;if(P
   if(av.classList.contains("fb")){set("#E8291C");return}if(!img){set(getComputedStyle(av).backgroundColor);return}
   const go=()=>{const k=img.src;if(!C.has(k))C.set(k,pick(img));set(C.get(k)||null)};if(img.complete&&img.naturalWidth)go();else{img.addEventListener("load",go);img.addEventListener("error",()=>{h.dataset.br="";})}};
  new MutationObserver(()=>{run();hfit()}).observe(document.body,{childList:true,subtree:true})})();
-</script><script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))
+</script><script>(()=>{let on=null;const f=()=>{const v=(window.scrollY||document.documentElement.scrollTop||0)>60;if(v!==on){on=v;document.documentElement.classList.toggle("scl",v)}};addEventListener("scroll",f,{passive:true});addEventListener("load",f);f()})()</script><script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))
 /* Floating Menu button: shows while the restaurant details are open and the menu is still below the screen. */
 ;(()=>{const b=document.createElement("button");b.id="mfab";b.type="button";b.innerHTML='<svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 8h7" stroke="#34d27b" stroke-width="2" stroke-linecap="round"/><path d="M8.5 12h7" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/><path d="M8.5 16h4.5" stroke="#f87171" stroke-width="2" stroke-linecap="round"/></svg>Menu';document.body.appendChild(b);let hold=0;
  const tg=()=>document.querySelector("#inf-t.open")&&(document.querySelector("#inf-b~.sr")||document.querySelector("#iq"));

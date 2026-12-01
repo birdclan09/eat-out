@@ -1742,13 +1742,13 @@ window.eoCard=(b,t,open,done)=>{const hr=t.closest(".hrow"),fit=()=>requestAnima
  if(!document.getElementById("eo-anim-css")){css.id="eo-anim-css";document.head.appendChild(css)}
  // measure the open panel in its normal state
  if(open){b.hidden=false;t.classList.add("open")}
- const cs=getComputedStyle(b),pt=parseFloat(cs.paddingTop),mb=parseFloat(cs.marginBottom),bg=cs.backgroundImage,H=b.getBoundingClientRect().height;
+ const cs=getComputedStyle(b),pt=parseFloat(cs.paddingTop),mb=parseFloat(cs.marginBottom),bg=cs.backgroundImage,bgc=cs.backgroundColor,H=b.getBoundingClientRect().height;
  t.classList.remove("open");hr.classList.add("eo-anim");fit();
  const gap=parseFloat(getComputedStyle(hr).marginBottom)||14;
- const s=b.style;Object.assign(s,{position:"relative",zIndex:0,marginTop:-R+"px",paddingTop:pt+R+"px",boxSizing:"border-box",overflow:"hidden",borderRadius:"0 0 "+R+"px "+R+"px",boxShadow:"0 4px 16px #0000001f",background:"linear-gradient(#fff,#fff) top/100% "+R+"px no-repeat,"+bg});
+ const s=b.style;Object.assign(s,{position:"relative",zIndex:0,marginTop:-R+"px",paddingTop:pt+R+"px",boxSizing:"border-box",overflow:"hidden",borderRadius:"0 0 "+R+"px "+R+"px",boxShadow:"0 4px 16px #0000001f",background:"linear-gradient("+bgc+","+bgc+") top/100% "+R+"px no-repeat"+(bg&&bg!=="none"?","+bg:"")});s.backgroundColor=bgc;
  const big={height:H+R+"px",marginBottom:mb+"px",paddingTop:pt+R+"px",paddingBottom:cs.paddingBottom},small={height:R+"px",marginBottom:"14px",paddingTop:R-2+"px",paddingBottom:"0px"};
  const a=b.animate(open?[small,big]:[big,small],{duration:250,easing:"ease-out"});
- a.onfinish=a.oncancel=()=>{["position","zIndex","marginTop","paddingTop","paddingBottom","boxSizing","overflow","borderRadius","boxShadow","background"].forEach(k=>s[k]="");hr.classList.remove("eo-anim");plain()}};
+ a.onfinish=a.oncancel=()=>{["position","zIndex","marginTop","paddingTop","paddingBottom","boxSizing","overflow","borderRadius","boxShadow","background","backgroundColor"].forEach(k=>s[k]="");hr.classList.remove("eo-anim");plain()}};
 // Place lookup: waits up to 26 s (the server always answers within ~19 s) and retries once on a server or network error.
 window.plFetch=async(url)=>{let last;for(let n=0;n<2;n++){const ac=new AbortController(),tt=setTimeout(()=>ac.abort(),26000);
  try{const r=await fetch(url,{signal:ac.signal}),j=await r.json().catch(()=>({error:"Bad reply"}));if(r.ok||r.status<500)return{r,j};last=new Error((j.error||"Lookup failed")+(j.detail?" ("+j.detail+")":""))}

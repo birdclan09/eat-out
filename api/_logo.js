@@ -468,6 +468,22 @@ module.exports = async (req, res) => {
   try {
     if (req.method === "POST") {
       const b = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
+      // "Choose logo": a picture someone picked on their phone (already cropped and shrunk there) becomes this restaurant's logo for everyone.
+      if (b.set) {
+        if (!hasDb) return res.status(501).json({ error: "The shared logo store isn't set up." });
+        if (!(await require("./_auth").ok(req))) return res.status(401).json({ error: "Please sign in." });
+        const n = String(b.n || "").trim().slice(0, 60), k = keyOf(n);
+        if (k.length < 2) return res.status(400).json({ error: "Missing restaurant name." });
+        const m = String(b.img || "").match(/^data:(image\/(?:png|jpeg|webp));base64,([A-Za-z0-9+/=]+)$/);
+        if (!m) return res.status(400).json({ error: "That picture couldn't be read." });
+        const buf = Buffer.from(m[2], "base64");
+        if (buf.length < 200 || buf.length > 450000) return res.status(400).json({ error: "That picture is too large." });
+        const old = await recGet(k), v = Date.now();
+        await db.cmd("SET", "logoimg:" + k, m[2]);
+        const rec = { n, d: old && old.d || "", c: new Date().toISOString(), skip: old && old.skip || [], rp: old && old.rp || "", v, ai: LOGO_RULE, rej: [], chk: ["manual"], src: "own", bk: "redis:" + k, ct: m[1], why: "manual" };
+        await recSet(k, rec);
+        return res.status(200).json({ ok: true, rec: pubRec(rec) });
+      }
       if (!b.report) return res.status(400).json({ error: "Unknown request." });
       if (!hasDb) return res.status(501).json({ error: "The shared logo store isn't set up." });
       if (!(await require("./_auth").ok(req))) return res.status(401).json({ error: "Please sign in." });

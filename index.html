@@ -357,7 +357,7 @@ html.th-l:root body.brand .hrow,html.th-l:root body.brand .hrow:has(#inf-t.open)
 .tubot{max-width:400px;margin:0 auto;width:100%}.tudots{display:flex;justify-content:center;gap:7px;margin:0 0 16px}.tudots i{width:8px;height:8px;border-radius:50%;background:#d9cfca}.tudots i.on{background:#e8291c;width:22px;border-radius:4px}
 #onb.tut .pri{width:100%;padding:16px;font-size:17px}
 html.booting body>*:not(#gate):not(#onb):not(script){visibility:hidden!important}html.booting body{background:var(--bg,#f7f3f0)}
-.tuans{display:block;margin-top:14px;color:#1d1b1a;font-weight:600}.lgrep{text-align:center;margin:22px 0 4px;font-size:13px;color:var(--mute)}.lgrep a,.lgrep span{color:var(--mute)}.tourrow{display:flex;align-items:center;justify-content:space-between;width:100%;margin:12px 0 0;padding:14px 16px;background:var(--card,#fff);border:1px solid var(--line);border-radius:16px;text-align:left;font:inherit;color:#1d1b1a}.tourrow small{display:block;color:var(--mute);font-size:14px;margin-top:2px}.tourrow b{font-size:17px}.tourrow i{font-style:normal;font-size:26px;color:var(--mute)}
+.tuans{display:block;margin-top:14px;color:#1d1b1a;font-weight:600}.lgrep{text-align:center;margin:22px 0 4px;font-size:13px;color:var(--mute)}.lgrep.lgset{margin-top:8px}.lgcrop{position:fixed;inset:0;z-index:9999;background:#000d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;color:#fff}.lgc-t{font-weight:700;font-size:17px}.lgc-w{position:relative;touch-action:none}.lgc-w canvas{display:block;border-radius:6px}.lgc-b{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px #0008;border-radius:8px;cursor:move;touch-action:none}.lgc-w{overflow:hidden}.lgc-s{display:flex;gap:10px;align-items:center;font-size:14px}.lgc-s input{width:200px}.lgc-a{display:flex;gap:12px}.lgc-a button{font:inherit;font-weight:700;padding:11px 18px;border-radius:12px;border:0}.lgc-no{background:#ffffff26;color:#fff}.lgc-ok{background:#fff;color:#1f1f1d}.lgrep a,.lgrep span{color:var(--mute)}.tourrow{display:flex;align-items:center;justify-content:space-between;width:100%;margin:12px 0 0;padding:14px 16px;background:var(--card,#fff);border:1px solid var(--line);border-radius:16px;text-align:left;font:inherit;color:#1d1b1a}.tourrow small{display:block;color:var(--mute);font-size:14px;margin-top:2px}.tourrow b{font-size:17px}.tourrow i{font-style:normal;font-size:26px;color:var(--mute)}
 .pvw{margin:0 0 12px;padding:10px 12px;border-radius:14px;background:#fff6df;border:1px solid #f0d38a;color:#6b4a00;font-size:14px;line-height:1.35}.pvw b{color:#5a3d00}.pvw span{display:block;margin-top:3px}
 .swh{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 10px}.swh span{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}.swh i{font-style:normal}.swh .swl{color:#c8241a;background:color-mix(in srgb,#e8291c 10%,#fff)}.swh .swr{color:#2f9e5f;background:color-mix(in srgb,#2f9e5f 12%,#fff)}
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -626,7 +626,30 @@ async function fetchMenu(nm){const id=norm(nm);if(MENU.has(id))return MENU.get(i
 const hasMenu=async nm=>(await fetchMenu(nm)).length;
 /* "Report wrong logo": quiet link at the bottom of a restaurant screen. Asks once, then the server looks again, skipping the
    logo shown now. The server allows one report per restaurant per week for everyone, so it can't be used to keep reloading. */
-const lgRepH=()=>`<div class="lgrep" id="lgrep"><a href="#" id="lgrep-a">Report wrong logo</a></div>`;
+const lgRepH=()=>`<div class="lgrep" id="lgrep"><a href="#" id="lgrep-a">Report wrong logo</a></div><div class="lgrep lgset"><a href="#" id="lgset-a">Choose logo</a><input type="file" id="lgset-f" accept="image/*" hidden></div>`;
+/* "Choose logo": pick a photo or screenshot, frame the logo in the square, and it becomes this restaurant's logo for everyone. */
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("#lgset-a");if(!a)return;e.preventDefault();const f=$("#lgset-f");if(f){f.value="";f.click()}});
+document.addEventListener("change",e=>{if(!e.target||e.target.id!=="lgset-f")return;const fl=e.target.files&&e.target.files[0],n=curName();if(!fl||!n)return;
+ const url=URL.createObjectURL(fl),img=new Image();img.onload=()=>lgCrop(n,img,url);img.onerror=()=>{URL.revokeObjectURL(url);toast("That picture couldn't be opened")};img.src=url});
+function lgCrop(n,img,url){
+ const ov=document.createElement("div");ov.className="lgcrop";
+ ov.innerHTML=`<div class="lgc-t">Frame the ${esc(n)} logo</div><div class="lgc-w"><canvas></canvas><div class="lgc-b"></div></div><label class="lgc-s">Size<input type="range" min="10" max="100" value="60"></label><div class="lgc-a"><button type="button" class="lgc-no">Cancel</button><button type="button" class="lgc-ok">Use this logo</button></div>`;
+ document.body.appendChild(ov);
+ const cv=ov.querySelector("canvas"),box=ov.querySelector(".lgc-b"),rng=ov.querySelector("input"),wrap=ov.querySelector(".lgc-w");
+ const W=Math.min(innerWidth-32,520),H=Math.min(innerHeight*.55,520),sc=Math.min(W/img.width,H/img.height),cw=Math.round(img.width*sc),ch=Math.round(img.height*sc);
+ cv.width=cw;cv.height=ch;cv.style.width=cw+"px";cv.style.height=ch+"px";wrap.style.width=cw+"px";wrap.style.height=ch+"px";cv.getContext("2d").drawImage(img,0,0,cw,ch);
+ let sz=0,x=0,y=0;const lay=()=>{sz=Math.round(Math.min(cw,ch)*rng.value/100);x=Math.max(0,Math.min(cw-sz,x));y=Math.max(0,Math.min(ch-sz,y));box.style.cssText=`left:${x}px;top:${y}px;width:${sz}px;height:${sz}px`};
+ sz=Math.round(Math.min(cw,ch)*.6);x=(cw-sz)/2;y=(ch-sz)/2;lay();rng.oninput=()=>{const c1=x+sz/2,c2=y+sz/2;sz=Math.round(Math.min(cw,ch)*rng.value/100);x=c1-sz/2;y=c2-sz/2;lay()};
+ let d=null;box.onpointerdown=e=>{d={px:e.clientX,py:e.clientY,x,y};box.setPointerCapture(e.pointerId);e.preventDefault()};
+ box.onpointermove=e=>{if(!d)return;x=d.x+e.clientX-d.px;y=d.y+e.clientY-d.py;lay()};box.onpointerup=box.onpointercancel=()=>{d=null};
+ const close=()=>{ov.remove();URL.revokeObjectURL(url)};ov.querySelector(".lgc-no").onclick=close;
+ ov.querySelector(".lgc-ok").onclick=()=>{
+  const o=document.createElement("canvas");o.width=o.height=256;o.getContext("2d").drawImage(img,x/sc,y/sc,sz/sc,sz/sc,0,0,256,256);
+  let du=o.toDataURL("image/png");if(du.length>580000)du=o.toDataURL("image/jpeg",.9);
+  const b=ov.querySelector(".lgc-ok");b.disabled=true;b.textContent="Saving…";
+  fetch("/api/logo",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({set:1,n,img:du})}).then(r=>r.json().then(j=>[r,j])).then(([r,j])=>{
+   if(r.ok&&j.rec){LGR[norm(n)]=j.rec;lgrSave();lgSwap(n);close();toast("Logo updated for everyone")}else{b.disabled=false;b.textContent="Use this logo";toast(j&&j.error||"Couldn't save the logo")}})
+  .catch(()=>{b.disabled=false;b.textContent="Use this logo";toast("Couldn't save the logo")})}}
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("#lgrep-a,#lgrep-go,#lgrep-no");if(!a)return;e.preventDefault();const w=$("#lgrep"),n=curName();if(!w||!n)return;
  if(a.id==="lgrep-no"){w.innerHTML='<a href="#" id="lgrep-a">Report wrong logo</a>';return}
  if(a.id==="lgrep-a"){const r=LGR[norm(n)],rp=r&&r.rp&&Date.parse(r.rp);if(rp&&Date.now()-rp<6048e5){w.innerHTML=`<span>Checked recently · you can report it again after ${fmtD(new Date(rp+6048e5).toISOString())}</span>`;return}

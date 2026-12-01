@@ -4,6 +4,8 @@
 //   -> reads the restaurant's site (home page, then menu pages), collects pictures with their names,
 //      matches them to the menu items, saves and returns { rec, pages, cand }.
 const { readMenus, writeMenus } = require("./_gh");
+const db = require("./_db");
+const MISS_MS = 182 * 864e5; // "no photo found" is remembered for 6 months before that item is searched again
 const FILE = "data/photos.json";
 const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
 const bad = h => /^(localhost|0\.0\.0\.0|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|\[?::1)/i.test(h) || !h.includes(".");
@@ -190,8 +192,13 @@ async function searchMode(b, res) {
     const site = String(b.web || "").toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/^www\./, "");
   const { menus: all0 } = await readMenus(FILE);
   const cur = all0[id] || { name, p: {}, miss: {} }, now = Date.now();
-  const todo = items.filter(it => { const k = norm(it); return !(cur.p || {})[k] && !((cur.miss || {})[k] && now - Date.parse(cur.miss[k]) < 30 * 864e5); }).slice(0, 40);
+  const todo = items.filter(it => { const k = norm(it); return !(cur.p || {})[k] && !((cur.miss || {})[k] && now - Date.parse(cur.miss[k]) < MISS_MS); }).slice(0, 40);
   if (!todo.length) return res.status(200).json({ rec: cur, searched: 0 });
+  // One search per restaurant at a time: a second phone opening the same restaurant waits for the first one's results instead of searching again.
+  const LK = "phlock:" + id; let locked = false;
+  if (db.configured()) { try { locked = (await db.cmd("SET", LK, "1", "NX", "EX", 75)) === "OK"; if (!locked) return res.status(200).json({ rec: cur, searched: 0, busy: true }); } catch (e) {} }
+  try { return await runSearch(); } finally { if (locked) db.cmd("DEL", LK).catch(() => {}); }
+  async function runSearch() {
   const found = {}, miss = {}; let fails = 0, lastErr = "", crawled = "";
   // 1) The restaurant's own website first (free, official pictures). Read at most once every 30 days per restaurant.
   if (site && !(cur.cr && now - Date.parse(cur.cr) < 30 * 864e5)) {
@@ -227,6 +234,7 @@ async function searchMode(b, res) {
     try { await writeMenus(all, sha, `Photos: ${name} (+${Object.keys(found).filter(k => k[0] !== "~").length})`, FILE); break; } catch (e) { if (e.status === 409 && attempt === 0) continue; throw e; }
   }
   return res.status(200).json({ rec, searched: todo.length, failed: fails, error: fails ? "Image search failed for " + fails + " item(s): " + lastErr : undefined });
+  }
 }
 
 module.exports = async (req, res) => {

@@ -117,11 +117,14 @@ const logoFromSite = async (d, n, dbg, pick) => {
       const html = (await r.text()).slice(0, 3000000), c = logoCands(html, r.url || base, n, !!pick);
       if (dbg) dbg.cands = c;
       let tried = 0;
+      if (pick && pick.log) pick.log("site:" + c.length + " candidates");
       for (const x of c) {
-        const img = await getImg(x.u, 300);
-        if (!img) continue;
+        let img = await getImg(x.u, 300);
+        // Wix: if the resized address fails, the original upload.
+        if (!img && /static\.wixstatic\.com\/media\//.test(x.u)) img = await getImg(x.u.replace(/(\/media\/[^/]+)\/v1\/.*$/, "$1"), 300);
+        if (!img) { if (pick && pick.log) pick.log("site-load-fail " + x.why + " " + x.u.slice(0, 120)); continue; }
         img.w = widthOf(img.b);
-        if (img.w && img.w < 48) continue;
+        if (img.w && img.w < 48) { if (pick && pick.log) pick.log("site-too-small " + img.w + "px " + x.u.slice(0, 100)); continue; }
         img.why = x.why;
         const light = /svg/.test(img.ct) ? svgIsLight(img.b.toString("utf8")) : /(on[-_]?dark|[-_]white|[-_]inverse|[-_]reversed?|[-_]knockout)(?=[-_.])/i.test(x.u);
         const out = light ? onDark(img) : img;
@@ -378,7 +381,7 @@ const bfGet = async (dom, type) => {
 // food photo, other business, or an abstract mark most people wouldn't know on its own, like KFC's three stripes)?
 // true / false ; null = couldn't check (no key, error, or a format the check can't read).
 const OWN = /^(site-logo|site-icon|favicon)$/;
-const LOGO_RULE = 8; // records made under an older rule are looked up again
+const LOGO_RULE = 9; // records made under an older rule are looked up again
 const canCheck = () => !!process.env.ANTHROPIC_API_KEY;
 const stale = r => canCheck() && r.ai !== LOGO_RULE && !(r.ai >= 4 && r.src !== "none" && r.src !== "live"); // checked logos are kept; missing or unstored ones are looked up again
 async function looksRight(n, site, img, own) {
@@ -403,7 +406,8 @@ Reply with ONLY compact JSON: {"logo":true,"reason":"short"}` }] }] }) });
 // The app's own finder, in order of quality; each step has an id so a wrong one can be skipped next time.
 async function ownFind(n, st, wd, ll, skip, accept) {
   const ok = id => !skip.includes(id), A = async (x, id) => x && (await accept(x, id)) ? { img: x, id } : null; let r;
-  if (st && ok("site-logo")) { const x = await cap(logoFromSite(st, n, null, img => accept(img, "site-logo")), 50000); if (x) return { img: x, id: "site-logo" }; }
+  if (st && ok("site-logo")) { const pk = img => accept(img, "site-logo"); pk.log = m => accept.log && accept.log(m);
+    const x = await cap(logoFromSite(st, n, null, pk), 50000); if (x) return { img: x, id: "site-logo" }; }
   let si = null;
   if (st && ok("site-icon")) { si = await cap(fromSite(st, 256), 10000); if (si && si.w >= 256 && (r = await A(si, "site-icon"))) return r; }
   if (ok("wikidata")) { const q = wd || await cap(wdByName(n), 5000); if (q && (r = await A(await cap(fromWikidata(q), 8000), "wikidata"))) return r; }
@@ -431,6 +435,7 @@ async function resolve(q, old) {
     const c = await looksRight(n, st, img, OWN.test(id)); chk.push(id + ":" + (c.v === true ? "yes" : c.v === false ? "no" : "?") + " " + c.why);
     if (c.v === false) { rej.push(id); return false; } return c.v === true || !id.startsWith("bf-");
   };
+  accept.log = m => chk.push(String(m).slice(0, 160));
   // Brandfetch only for known brands (listed in the app, or a Wikidata brand): for small places it just has the site's tiny icon.
   // Its square "icon" (the brand's social avatar) is usually the most recognizable, but can be a promo or a placeholder; the check catches those.
   if (st && !SOCIAL.test(st) && (q.b || wd || await cap(wdByName(n), 5000))) {

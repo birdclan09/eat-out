@@ -2116,7 +2116,7 @@ body.selmode #jbar,body:has(#sheet) #jbar,body:has(input:focus,textarea:focus) #
 body:has(#jbar) #app{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}body.hasmeal:has(#jbar) #app{padding-bottom:calc(210px + env(safe-area-inset-bottom))!important}
 body:has(#jbar) .toast{bottom:calc(136px + env(safe-area-inset-bottom))}body.hasmeal:has(#jbar) .toast{bottom:calc(194px + env(safe-area-inset-bottom))}
 #jbar .jbp{position:fixed;top:0;height:env(safe-area-inset-top);width:0;visibility:hidden;box-shadow:none}
-#jbar button{flex:0 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;padding:11px 10px;border-radius:999px;border:1px solid #ffffff60;background:var(--accent);color:#fff;font-family:inherit;font-size:13.3333px;font-weight:400;line-height:1;letter-spacing:.2px;white-space:nowrap;cursor:pointer;box-shadow:0 8px 24px #0006;transition:transform .2s,box-shadow .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
+#jbar button{flex:0 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;padding:11px 10px;border-radius:999px;border:1px solid #ffffff60;background:var(--accent);color:#fff;font-family:inherit;letter-spacing:.2px;/* size, weight and line height left to the browser default, exactly like Back To Top */white-space:nowrap;cursor:pointer;box-shadow:0 8px 24px #0006;transition:transform .2s,box-shadow .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
 body.brand #jbar button{background:color-mix(in srgb,var(--brand,#2f5f9e) 68%,#1a1a18)}
 #jbar{justify-content:center}#jbar .jb-bk{padding:11px}#jbar svg{width:18px;height:18px;flex:none}
 #jbar button.on{transform:scale(1.05);border:1.5px solid #fff;box-shadow:0 10px 28px #0008}

@@ -147,10 +147,16 @@
           add("near-miss-align", card, `text edges almost line up but are ${(xs[i] - xs[i - 1]).toFixed(1)}px apart: ${label(a)} / ${label(b)}`);
         }
       }
+      // placeholders (gray hint text in boxes) follow the same capitals rule
+      for (const inp of document.querySelectorAll("input[placeholder],textarea[placeholder]")) {
+        const ph = inp.getAttribute("placeholder"); if (!ph || /:\/\//.test(ph)) continue;
+        const low = ph.split(/\s+/).map(w => w.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, "")).filter(w => /^[a-z]/.test(w) && !/^(g|mi|cal|oz|kg|lb|km|x|min|am|pm)$/.test(w));
+        if (low.length) add("capitals", inp, `placeholder "${ph}" has lowercase words: ${low.join(", ")}`);
+      }
       // every word in buttons and headers starts with a capital (descriptions in <span>/<small> are not labels)
       const UNITS = new Set(["g", "mi", "cal", "oz", "kg", "lb", "km", "x", "min", "am", "pm"]);
       for (const [el] of vis) {
-        if (!el.matches("button,[role=button],h1,h2,h3,h4,.shh b,.tgl,.pri,.addb,a.btn,.toast")) continue;
+        if (!el.matches("button,[role=button],h1,h2,h3,h4,.shh b,.tgl,.pri,.addb,a.btn,.toast,.crvh span,a[href='#']")) continue;
         if (el.querySelector("div,p,ul") && !el.matches("h1,h2,h3,h4")) continue; // whole-row buttons (food rows) are not labels
         if (el.closest("button,[role=button],h1,h2,h3,h4") !== el && el.matches("b")) {} // bold title inside a row button: checked as part of the button
         let txt = "";

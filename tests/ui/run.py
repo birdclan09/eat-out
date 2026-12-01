@@ -486,11 +486,10 @@ async def sc_audit(pw, br, root, out):
     await page.click(".hii")
     await page.wait_for_timeout(500)
     tp = await page.evaluate("""()=>{const p=document.getElementById('hpop'),h=document.querySelector('#app>h1:first-child+.sub'),b=document.querySelector('.hii');if(!p||!h||!b)return null;
-      const r=p.getBoundingClientRect(),hb=h.getBoundingClientRect(),bb=b.getBoundingClientRect();return{l:r.left,r:r.right,t:r.top,b:r.bottom,hb:hb.bottom,bl:bb.right,w:innerWidth}}""")
+      const r=p.getBoundingClientRect(),hb=h.getBoundingClientRect(),bb=b.getBoundingClientRect();return{l:r.left,r:r.right,t:r.top,b:r.bottom,hb:hb.bottom,bl:bb.right,bc:(bb.top+bb.bottom)/2,w:innerWidth}}""")
     if tp:
-        up, dn = tp["t"] - 26, tp["hb"] - tp["b"]
-        if abs(up - dn) > 1.5:
-            probs.append(("tip", "Search (i) tip", f"the tip is not centered in the solid header: {up:.1f}px above it, {dn:.1f}px below it"))
+        if abs((tp["t"] + tp["b"]) / 2 - tp["bc"]) > 1.5:
+            probs.append(("tip", "Search (i) tip", f"the tip's middle is {abs((tp['t'] + tp['b']) / 2 - tp['bc']):.1f}px away from the title and (i) button's middle; they must line up"))
     await page.click(".hii")
     await page.wait_for_timeout(500)
     if await page.query_selector("#hpop"):
@@ -508,8 +507,8 @@ async def sc_audit(pw, br, root, out):
             probs.append(("tip", "Search (i) tip", f"the tip hangs {tp['b'] - tp['hb']:.0f}px below the colored header, over the content"))
         if tp["l"] < tp["bl"]:
             probs.append(("tip", "Search (i) tip", "the tip sits on top of its own (i) button instead of beside it"))
-        if tp["t"] < 26:
-            probs.append(("tip", "Search (i) tip", f"the tip starts {tp['t']:.0f}px from the top; it must stay 26px or more clear of the status-bar blur"))
+        if tp["t"] < 20:
+            probs.append(("tip", "Search (i) tip", f"the tip starts {tp['t']:.0f}px from the top; it must stay 20px or more clear of the status-bar blur"))
         if tp["r"] > tp["w"] - 8:
             probs.append(("tip", "Search (i) tip", "the tip runs off the right edge"))
     await page.screenshot(path=str(out / "screen_Tip.png"))

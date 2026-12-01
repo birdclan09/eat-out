@@ -2133,7 +2133,10 @@ html.th-d #jbar button:not(.on){background:#232321;color:#eee}
   lock=Date.now()+900;set(k);b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");
   const bh=matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
   if(k==="in"){const t=document.getElementById("inf-t");if(t&&!t.classList.contains("open"))t.click();go(0,bh);return}
-  const el=tgt(k),j=bar();if(!el||!j)return;const off=j.offsetHeight+(parseFloat(getComputedStyle(j).top)||0)+2;
+  const el=tgt(k),j=bar();if(!el||!j)return;
+  /* Search also opens the keyboard (focus must happen inside the tap for iPhone to allow it) */
+  if(k==="sr"){const q=el.querySelector("input");if(q)try{q.focus({preventScroll:true})}catch(_){q.focus()}}
+  const off=j.offsetHeight+(parseFloat(getComputedStyle(j).top)||0)+2;
   go(el.getBoundingClientRect().top+Y()-off,bh)});
  document.addEventListener("scroll",spy,{capture:true,passive:true});addEventListener("resize",spy);
  new MutationObserver(ensure).observe(document.body,{childList:true,subtree:true});ensure()})();

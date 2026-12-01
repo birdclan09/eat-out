@@ -7,7 +7,7 @@ const { readMenus, writeMenus } = require("./_gh");
 const FILE = "data/photos.json";
 const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
 const bad = h => /^(localhost|0\.0\.0\.0|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|\[?::1)/i.test(h) || !h.includes(".");
-const SIZE = /^(small|medium|large|regular|kids?|mini|half|full|whole|\d+|pc|pcs|piece|pieces|oz|in|inch|cup|bowl|plate|order|side|combo|meal|the|and|with|w|a|of|or|on|in|to)$/;
+const SIZE = /^(small|medium|large|regular|kids?|mini|half|full|whole|\d+|pc|pcs|piece|pieces|oz|in|inch|cup|bowl|plate|order|side|combo|meal|the|and|with|w|a|of|or|on|in|to|fl|floz|hot|n)$/;
 const toks = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/®|™|©/g, "").split(/[^a-z0-9]+/).filter(t => t && !SIZE.test(t)).map(t => t.replace(/(ies)$/, "y").replace(/([^s])s$/, "$1"));
 const IMG = /\.(jpe?g|png|webp|avif)(\?|$)/i;
 const unesc = s => s.replace(/\\u002[fF]/g, "/").replace(/\\\//g, "/").replace(/&amp;/g, "&");
@@ -70,6 +70,16 @@ function score(item, label) {
   return hit === b.size ? 0.6 + 0.4 * hit / a.length : hit / a.length - (b.size - hit) * 0.1;
 }
 
+
+// Website pictures: both sides must mostly agree. At least 60% of the item's words are in the picture's label AND at least 60%
+// of the label's words are in the item, so a short label ("Cheese", "Steak") can't land on every item containing that word, and
+// a full-sandwich picture ("Santa Fe Egg White") can't land on an add-on ("1 Egg White"). Size variants still share one picture.
+function siteScore(item, label) {
+  const a = [...new Set(toks(item))], b = new Set(toks(label));
+  if (!a.length || !b.size) return 0;
+  const hit = a.filter(t => b.has(t)).length, fa = hit / a.length, fb = hit / b.size;
+  return fa >= 0.6 && fb >= 0.6 ? (fa + fb) / 2 : 0;
+}
 
 // Crawl: start pages, then menu links found on them, then one more level from menu pages. At most 14 pages / ~45 s.
 async function crawl(starts, t0) {
@@ -188,7 +198,7 @@ async function searchMode(b, res) {
     try {
       const { cands } = await crawl(["https://www." + site, "https://" + site], Date.now() - 20000); // ~25 s budget
       crawled = new Date().toISOString();
-      for (const it of todo) { let best = null, bs = 0; for (const c of cands) { const v = score(it, c.label); if (v > bs) { bs = v; best = c; } } if (best && bs >= 0.62) found[norm(it)] = best.url; }
+      for (const it of todo) { let best = null, bs = 0; for (const c of cands) { const v = siteScore(it, c.label); if (v > bs) { bs = v; best = c; } } if (best && bs >= 0.62) found[norm(it)] = best.url; }
     } catch (e) {}
   }
   const left = todo.filter(it => !found[norm(it)]);
@@ -248,7 +258,7 @@ module.exports = async (req, res) => {
     let { cands, pages, host } = await crawl(starts, t0);
     const p = {}, left = [];
     for (const it of items) {
-      let best = null, bs = 0; for (const c of cands) { const s = score(it, c.label); if (s > bs) { bs = s; best = c; } }
+      let best = null, bs = 0; for (const c of cands) { const s = siteScore(it, c.label); if (s > bs) { bs = s; best = c; } }
       if (best && bs >= 0.62) p[norm(it)] = best.url; else left.push(it);
     }
     if (left.length && cands.length && Date.now() - t0 < 50000) {

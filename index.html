@@ -1175,7 +1175,7 @@ const TUT=[
   v:()=>`<div class="tum"><div class="tuch"><span class="tup">Protein <b>40g+</b></span><span class="tuc">Carbs <b>≤ 45g</b></span><span class="tuf">Fat <b>≤ 20g</b></span></div><div class="tur"><span>Calories</span><b>≤ 600</b></div></div>`},
  {t:"Nearby",b:"Restaurants closest to you come first. The number shows how many menu items Eat Out has for that place. Swipe a row to act on it. Swipe right to start comparing, then tap others to add them.",
   v:()=>`<div class="tum"><div class="tur tunb"><span><b>Ming's Garden</b><small>0.3 mi · Chinese</small></span><span class="bd">42</span></div><div class="tusw"><span class="tuswg">Compare<i>→</i></span><span class="tuswr"><i>←</i>Favorite</span></div><div class="tulg"><span class="bd">#</span>= Number of Menu Items</div></div>`},
- {t:"Inside a Restaurant",b:"Each food is tagged by how well it fits your goals. Use Filter & Sort to rank them, and tap <b>+</b> to add a food to your meal.",
+ {t:"Inside a Restaurant",b:"Each food is tagged by how well it fits your goals. Use Filter & Sort to rank them, and tap <b>+</b> to add a food to your meal. The bar of buttons stays at the top as you scroll, to jump back to Restaurant Info, Search or the Menu.",
   v:()=>`<div class="tum">${[["Grilled Chicken Bowl","520 cal · 48g P","ok","✓ Fits"],["Orange Chicken","610 cal · 26g P","cl","~ Close"],["Fried Rice Combo","980 cal · 22g P","no","✗ Misses"]].map(([n,m,f,l])=>`<div class="tur tufd"><span><b>${n}</b><small>${m}</small><em class="fbad ${f}">${l}</em></span><i class="tuadd">+</i></div>`).join("")}</div>`},
  {t:"Search",b:"Look up a food or a place by name. If a restaurant has no menu yet, tap <b>Search Online</b> and Eat Out finds the official nutrition numbers. Menus are shared with everyone once Eat Out confirms the source is really about that restaurant; anything it can't confirm stays just for you.",
   v:()=>`<div class="tum"><div class="tusr"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Smoothie, Five Guys, Burrito…</div><div class="tubtn">Search Online</div></div>`},
@@ -2098,12 +2098,44 @@ function ohState(str,now=new Date()){const P=ohParse(str);if(!P)return null;if(P
   const go=()=>{const k=img.src;if(!C.has(k))C.set(k,pick(img));set(C.get(k)||null)};if(img.complete&&img.naturalWidth)go();else{img.addEventListener("load",go);img.addEventListener("error",()=>{h.dataset.br="";})}};
  new MutationObserver(()=>{run();hfit()}).observe(document.body,{childList:true,subtree:true})})();
 </script><script>(()=>{let on=null;const f=()=>{const v=(window.scrollY||document.documentElement.scrollTop||0)>60;if(v!==on){on=v;document.documentElement.classList.toggle("scl",v)}};addEventListener("scroll",f,{passive:true});addEventListener("load",f);f()})()</script><script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))
-;(()=>{/* Back To Top: appears after scrolling down about one screen, hides near the top. */
- const b=document.createElement("button");b.id="btt";b.type="button";b.setAttribute("aria-label","Back to top");
- b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>Back To Top';document.body.appendChild(b);let hold=0;
- let sc=null;const y=()=>Math.max(scrollY||0,(document.scrollingElement||document.documentElement).scrollTop||0,sc&&sc.isConnected?sc.scrollTop:0);
- const up=()=>{const m=document.getElementById("mfab");b.classList.toggle("on",Date.now()>hold&&y()>innerHeight*0.9&&!(m&&m.classList.contains("on"))&&!document.getElementById("sheet"))};
- b.onclick=()=>{hold=Date.now()+900;b.classList.remove("on");const bh=matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";scrollTo({top:0,behavior:bh});if(sc&&sc.isConnected)sc.scrollTo({top:0,behavior:bh})};
- document.addEventListener("scroll",e=>{const t=e.target;if(t&&t.nodeType===1&&t!==document.documentElement&&t.scrollHeight>t.clientHeight+50)sc=t;up()},{capture:true,passive:true});addEventListener("resize",up);setInterval(up,500)})();
+;(()=>{/* Jump bar on a restaurant page: Back · Restaurant Info · Search · Menu. It sits between Manage Menu and the search box,
+   then stays pinned just under the top edge while scrolling (nothing at the bottom is covered).
+   The button for the part of the page on screen is filled in and slightly bigger; a tapped button pops. Replaces Back To Top. */
+ const B="var(--brand,var(--accent))",css=document.createElement("style");
+ css.textContent=`#jbar{position:sticky;top:env(safe-area-inset-top);z-index:60;display:flex;gap:6px;margin:10px -14px 2px;padding:8px 14px;background:var(--bg);transition:box-shadow .2s}
+#jbar.stuck{box-shadow:0 8px 10px -9px #00000059}
+#jbar button{flex:1 1 auto;min-width:0;height:42px;display:flex;align-items:center;justify-content:center;padding:0 8px;border-radius:14px;border:2px solid color-mix(in srgb,${B} 68%,#1a1a18);background:linear-gradient(160deg,color-mix(in srgb,${B} 20%,#fff),color-mix(in srgb,${B} 6%,#fff));color:color-mix(in srgb,${B} 45%,#2a2a28);font:inherit;font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer;transition:transform .2s,background .2s,color .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+#jbar .jb-bk{flex:none;width:42px;padding:0}#jbar .jb-in{flex:1.6 1 auto}#jbar svg{width:20px;height:20px}
+#jbar button.on{background:color-mix(in srgb,${B} 68%,#1a1a18);color:#fff;transform:scale(1.06);box-shadow:0 4px 12px #0000002e}
+#jbar button.pop{animation:jbp .32s ease-out}@keyframes jbp{45%{transform:scale(1.13)}}
+html.th-d #jbar button:not(.on){background:#232321;color:#eee}
+#jbar button[hidden]{display:none}`;
+ document.head.appendChild(css);
+ const old=document.getElementById("btt");if(old)old.remove();
+ let cur="",lock=0;
+ /* the page scrolls inside <body> (not the window) in this app; fall back to the window when it doesn't */
+ const SE=()=>{const b=document.body;return b.scrollHeight>b.clientHeight+5&&getComputedStyle(b).overflowY!=="visible"&&getComputedStyle(b).overflowY!=="hidden"?b:document.scrollingElement||document.documentElement},Y=()=>SE().scrollTop,go=(y,bh)=>SE().scrollTo({top:Math.max(0,y),behavior:bh});
+ const bar=()=>document.getElementById("jbar"),
+  tgt=k=>k==="sr"?document.querySelector("#jbar~.sr"):k==="mn"?document.querySelector("#jbar~#msort")||document.querySelector("#jbar~#items"):document.querySelector(".hrow"),
+  set=k=>{cur=k;document.querySelectorAll("#jbar [data-j]").forEach(b=>b.classList.toggle("on",b.dataset.j===k))},
+  spy=()=>{const j=bar();if(!j)return;const t=parseFloat(getComputedStyle(j).top)||0,r=j.getBoundingClientRect(),stuck=r.top<=t+.5&&Y()>4;j.classList.toggle("stuck",stuck);
+   if(Date.now()<lock)return;const line=r.bottom+14,m=tgt("mn"),s=tgt("sr");let k="in";
+   if(m&&m.getBoundingClientRect().top<=line)k="mn";else if(s&&stuck&&s.getBoundingClientRect().top<=line)k="sr";if(k!==cur||!j.querySelector(".on"))set(k)},
+  ensure=()=>{if(typeof st==="undefined"||st.tab!=="rest"||!(st.view||st.web))return;const hr=document.querySelector("#app .hrow");if(!hr)return;
+   let j=bar();if(j&&j.isConnected&&j.parentElement===hr.parentElement)return;if(j)j.remove();
+   const p=hr.parentElement,at=p.querySelector(":scope>.sr")||p.querySelector(":scope>#msort")||p.querySelector(":scope>#items");
+   j=document.createElement("div");j.id="jbar";
+   j.innerHTML='<button type="button" class="jb-bk" data-j="bk" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="jb-in" data-j="in">Restaurant Info</button><button type="button" data-j="sr">Search</button><button type="button" data-j="mn">Menu</button>';
+   if(at)p.insertBefore(j,at);else p.appendChild(j);
+   j.querySelector('[data-j="sr"]').hidden=!tgt("sr");j.querySelector('[data-j="mn"]').hidden=!tgt("mn");cur="";spy()};
+ document.addEventListener("click",e=>{const b=e.target.closest("#jbar [data-j]");if(!b)return;e.preventDefault();const k=b.dataset.j;
+  if(k==="bk"){if(typeof backRest==="function")backRest();return}
+  lock=Date.now()+900;set(k);b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");
+  const bh=matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
+  if(k==="in"){const t=document.getElementById("inf-t");if(t&&!t.classList.contains("open"))t.click();go(0,bh);return}
+  const el=tgt(k),j=bar();if(!el||!j)return;const off=j.offsetHeight+(parseFloat(getComputedStyle(j).top)||0)+2;
+  go(el.getBoundingClientRect().top+Y()-off,bh)});
+ document.addEventListener("scroll",spy,{capture:true,passive:true});addEventListener("resize",spy);
+ new MutationObserver(ensure).observe(document.body,{childList:true,subtree:true});ensure()})();
 
 </script></body></html>

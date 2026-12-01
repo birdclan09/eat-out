@@ -3678,7 +3678,7 @@
  "tacobell": {
   "name": "Taco Bell",
   "site": "tacobell.com",
-  "t": "2026-12-01T01:33:59.643Z",
+  "t": "2026-12-01T01:34:02.867Z",
   "n": 0,
   "p": {},
   "th": {},
@@ -3722,7 +3722,15 @@
    "chipsandnachosupremedip": "2026-12-01T01:33:59.469Z",
    "chalupasupremebeef": "2026-12-01T01:33:59.469Z",
    "minitacosalad": "2026-12-01T01:33:59.470Z",
-   "nachosbellgrandebeef": "2026-12-01T01:33:59.473Z"
+   "nachosbellgrandebeef": "2026-12-01T01:33:59.473Z",
+   "spicypotatosofttaco": "2026-12-01T01:34:02.701Z",
+   "nachofries": "2026-12-01T01:34:02.702Z",
+   "cinnamontwists": "2026-12-01T01:34:02.703Z",
+   "largenachofries": "2026-12-01T01:34:02.704Z",
+   "cinnabondelights2pack": "2026-12-01T01:34:02.707Z",
+   "chipotlesauce": "2026-12-01T01:34:02.708Z",
+   "avocadosalsaverdepacket": "2026-12-01T01:34:02.709Z",
+   "cheesyfiestapotatoes": "2026-12-01T01:34:02.709Z"
   },
   "src": "search"
  }

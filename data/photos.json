@@ -1822,8 +1822,8 @@
  "chipotle": {
   "name": "Chipotle",
   "site": "chipotle.com",
-  "t": "2026-12-01T21:02:20.051Z",
-  "n": 58,
+  "t": "2026-12-01T21:23:15.927Z",
+  "n": 71,
   "p": {
    "carnitas": "https://www.tasteofhome.com/wp-content/uploads/2024/11/EXPS_TOHD24_147398_AbbeyLittlejohn_06.jpg",
    "blackbeans": "https://veganwithgusto.com/wp-content/uploads/2024/10/chipotle-black-beans-in-blue-pot-rotated.jpg",
@@ -1882,7 +1882,20 @@
    "chipotlesweeticedtea22floz": "https://i0.wp.com/icedtealover.com/wp-content/uploads/2017/07/chipotle.jpg?fit=1200%2C676&ssl=1",
    "chipotlesweeticedtea32floz": "https://i0.wp.com/icedtealover.com/wp-content/uploads/2017/07/chipotle.jpg?fit=1200%2C676&ssl=1",
    "tractorwatermelonlimeade22floz": "https://mma.prnewswire.com/media/1835772/Chipotle_Watermelon_Limeade_Glasses.jpg?w=600",
-   "tractorlemonade22floz": "https://chipotlemenurates.com/wp-content/uploads/2025/02/tractor-organic-lemonade.webp"
+   "tractorlemonade22floz": "https://chipotlemenurates.com/wp-content/uploads/2025/02/tractor-organic-lemonade.webp",
+   "tropicanalemonade22floz": "https://www.tropicana.com/images/products/tropicana-classic-lemonade-320.png",
+   "tropicanalemonade32floz": "https://www.tropicana.com/images/products/tropicana-classic-lemonade-320.png",
+   "mountaindew22floz": "https://www.mountaindew.com/prod/s3fs-public/2024-12/mtndew-chipotle-salsa-thumbnail.jpg",
+   "mountaindew32floz": "https://www.mountaindew.com/prod/s3fs-public/2024-12/mtndew-general-tso.jpeg",
+   "tractormandarinaguafresca22floz": "https://fastfoodnutrition.org/item-photos/400x632/8973_s.jpg",
+   "tractormandarinaguafresca32floz": "https://fastfoodnutrition.org/item-photos/400x632/8973_s.jpg",
+   "pepsi22floz": "https://newsroom.chipotle.com/file.php/180290/Chipotle_Beverage_Assortment-1000px.jpg?thumbnail=asset",
+   "mugrootbeer32floz": "https://m.media-amazon.com/images/I/41Lxb1GmibL.jpg",
+   "liptonraspberrybriskicedtea32floz": "https://www.drinkbrisk.com/src/assets/prod/images/brisk-thumbnail-05-raspberry.png",
+   "liptonraspberrybriskicedtea22floz": "https://i5.walmartimages.com/asr/c9a29de3-1070-49f4-b823-0b2395d9ef74_1.547e9f64f0ded9f993b7c5ee62be42b6.jpeg?odnHeight=450&odnWidth=450&odnBg=FFFFFF",
+   "drpepper32floz": "https://m.ftscrt.com/food/7b12e8dd-4ea0-4fc7-a26e-934ab3326b49.jpg",
+   "drpepper22floz": "https://libertycokedelivery.com/cdn/shop/products/81SkiYK6_ZL._SL1500_580x.jpg?v=1737050159",
+   "crushorange22floz": "https://cdn.shoplightspeed.com/shops/609238/files/2936956/crush-orange-20-oz.jpg"
   },
   "th": {
    "carnitas": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTF1NcOGGtqV-H40vMYgzhEuXX5qF4n8yjVAYoP911LPw&s=10",
@@ -1937,7 +1950,15 @@
    "mainerootrootbeer22floz": "https://imgs.search.brave.com/_kJHX5ah_Zrnx9V80sImyVZxXJXMrEZ60Z2MGQzQ8u4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9iZXN0/aWVzdmVnYW5wYXJh/ZGlzZS5jb20vY2Ru/L3Nob3AvcHJvZHVj/dHMvSU1HXzg3NzRf/MjAwMHguanBnP3Y9/MTY1MDc3NTE1OQ",
    "mainerootrootbeer32floz": "https://imgs.search.brave.com/_kJHX5ah_Zrnx9V80sImyVZxXJXMrEZ60Z2MGQzQ8u4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9iZXN0/aWVzdmVnYW5wYXJh/ZGlzZS5jb20vY2Ru/L3Nob3AvcHJvZHVj/dHMvSU1HXzg3NzRf/MjAwMHguanBnP3Y9/MTY1MDc3NTE1OQ",
    "tractorwatermelonlimeade22floz": "https://imgs.search.brave.com/HclHIcBaOFjRwPMkfyox92THZJPVPVJRH58xLWN567A/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tbWEu/cHJuZXdzd2lyZS5j/b20vbWVkaWEvMTgz/NTc3Mi9DaGlwb3Rs/ZV9XYXRlcm1lbG9u/X0xpbWVhZGVfR2xh/c3Nlcy5qcGc_dz02/MDA",
-   "tractorlemonade22floz": "https://imgs.search.brave.com/UqW2lsYYc6srO0E75oBCwsxMKAwB3IKBddzoexLBq3Y/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9jaGlw/b3RsZW1lbnVyYXRl/cy5jb20vd3AtY29u/dGVudC91cGxvYWRz/LzIwMjUvMDIvdHJh/Y3Rvci1vcmdhbmlj/LWxlbW9uYWRlLndl/YnA"
+   "tractorlemonade22floz": "https://imgs.search.brave.com/UqW2lsYYc6srO0E75oBCwsxMKAwB3IKBddzoexLBq3Y/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9jaGlw/b3RsZW1lbnVyYXRl/cy5jb20vd3AtY29u/dGVudC91cGxvYWRz/LzIwMjUvMDIvdHJh/Y3Rvci1vcmdhbmlj/LWxlbW9uYWRlLndl/YnA",
+   "tractormandarinaguafresca22floz": "https://imgs.search.brave.com/H8MaG96ZSDsetklyqwF-Q30zwc0APQ9W2hS1tYDH6e4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9mYXN0/Zm9vZG51dHJpdGlv/bi5vcmcvaXRlbS1w/aG90b3MvNDAweDYz/Mi84OTczX3MuanBn",
+   "tractormandarinaguafresca32floz": "https://imgs.search.brave.com/H8MaG96ZSDsetklyqwF-Q30zwc0APQ9W2hS1tYDH6e4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9mYXN0/Zm9vZG51dHJpdGlv/bi5vcmcvaXRlbS1w/aG90b3MvNDAweDYz/Mi84OTczX3MuanBn",
+   "pepsi22floz": "https://imgs.search.brave.com/EXp-uQALtsA7XvfhNpoMVRZB1nz0UXieT0amExbUCqg/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9uZXdz/cm9vbS5jaGlwb3Rs/ZS5jb20vZmlsZS5w/aHAvMTgwMjkwL0No/aXBvdGxlX0JldmVy/YWdlX0Fzc29ydG1l/bnQtMTAwMHB4Lmpw/Zz90aHVtYm5haWw9/YXNzZXQ",
+   "mugrootbeer32floz": "https://imgs.search.brave.com/9qD7PrFcPwIzk-51hdJN56Wc_dn8UAbfkQHR-Zw4wAA/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tLm1l/ZGlhLWFtYXpvbi5j/b20vaW1hZ2VzL0kv/NDFMeGIxR21pYkwu/anBn",
+   "liptonraspberrybriskicedtea22floz": "https://imgs.search.brave.com/giUzn2Fw7xw6RQSchJa5ZTTY3AHtAuM83QSvPWiXHOM/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pNS53/YWxtYXJ0aW1hZ2Vz/LmNvbS9hc3IvYzlh/MjlkZTMtMTA3MC00/OWY0LWI4MjMtMGIy/Mzk1ZDllZjc0XzEu/NTQ3ZTlmNjRmMGRl/ZDlmOTkzYjdjNWVl/NjJiZTQyYjYuanBl/Zz9vZG5IZWlnaHQ9/NDUwJm9kbldpZHRo/PTQ1MCZvZG5CZz1G/RkZGRkY",
+   "drpepper32floz": "https://imgs.search.brave.com/Dll0RubVoLTYRzDZ2XFYSUIyJ-dC0bN5raqAJlllNT0/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tLmZ0/c2NydC5jb20vZm9v/ZC83YjEyZThkZC00/ZWEwLTRmYzctYTI2/ZS05MzRhYjMzMjZi/NDkuanBn",
+   "drpepper22floz": "https://imgs.search.brave.com/IKUUZ-vcvBBPxfGSvkzcUOyqeYRNV3YUbHv_0RdHLV4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9saWJl/cnR5Y29rZWRlbGl2/ZXJ5LmNvbS9jZG4v/c2hvcC9wcm9kdWN0/cy84MVNraVlLNl9a/TC5fU0wxNTAwXzU4/MHguanBnP3Y9MTcz/NzA1MDE1OQ",
+   "crushorange22floz": "https://imgs.search.brave.com/Q6AFqwhgKdi1Qt8N4AlbbFp41B_r3oK5-uxLKy1uyZA/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9jZG4u/c2hvcGxpZ2h0c3Bl/ZWQuY29tL3Nob3Bz/LzYwOTIzOC9maWxl/cy8yOTM2OTU2L2Ny/dXNoLW9yYW5nZS0y/MC1vei5qcGc"
   },
   "miss": {
    "flourtortillaquesadillakids": "2026-11-29T06:01:02.555Z",
@@ -1961,7 +1982,17 @@
    "tractorberryaguafresca32floz": "2026-12-01T21:02:14.113Z",
    "tractorwatermelonlimeade32floz": "2026-12-01T21:02:14.477Z",
    "tractorlemonade32floz": "2026-12-01T21:02:15.860Z",
-   "tractorberryaguafresca22floz": "2026-12-01T21:02:18.788Z"
+   "tractorberryaguafresca22floz": "2026-12-01T21:02:18.788Z",
+   "pepsi32floz": "2026-12-01T21:22:53.016Z",
+   "mugrootbeer22floz": "2026-12-01T21:23:01.339Z",
+   "sierramist32floz": "2026-12-01T21:23:01.918Z",
+   "sierramist22floz": "2026-12-01T21:23:05.464Z",
+   "tomatilloredchilisalsakids": "2026-12-01T21:23:09.547Z",
+   "romainelettucekids": "2026-12-01T21:23:10.228Z",
+   "tomatillogreenchilisalsakids": "2026-12-01T21:23:10.357Z",
+   "organicapplejuicekids": "2026-12-01T21:23:12.680Z",
+   "crushorange32floz": "2026-12-01T21:23:12.911Z",
+   "freshtomatosalsakids": "2026-12-01T21:23:13.660Z"
   },
   "src": "search",
   "cr": "2026-12-01T21:01:36.298Z"

@@ -931,7 +931,7 @@ const lgrSave=()=>{try{localStorage.setItem("eo_lgr",JSON.stringify(LGR))}catch(
  lgSwap=n=>{const k=norm(String(n)),u=lgRecUrl(n);if(u===null)return;
   document.querySelectorAll("span.av.lg[data-fb]").forEach(p=>{if(norm(p.dataset.fb)!==k)return;const i=p.querySelector("img");if(u&&i&&i.getAttribute("src")===u)return;p.outerHTML=logoH(p.dataset.fb)});
   document.querySelectorAll(".hwm img[data-n]").forEach(i=>{if(norm(i.dataset.n)!==k||i.getAttribute("src")===u)return;if(u){i.hidden=false;i.src=u;const e=i.parentNode.querySelector(".hwe");if(e)e.remove()}else if(i.onerror)i.onerror()})};
-fetch("/api/logo?list=1").then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.logos)return;const old=LGR,nw=j.logos;Object.keys(old).forEach(k=>{const a=old[k],b=nw[k];if(b?(+a.v||0)>(+b.v||0):a.src!=="none")nw[k]=a});LGR=nw;lgrSave();Object.keys(LGR).forEach(k=>{const a=old[k],b=LGR[k];if(b&&(!a||a.src!==b.src||a.v!==b.v))lgSwap(b.n)})}).catch(()=>{});
+fetch("/api/logo?list=1").then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.logos)return;const old=LGR,nw=j.logos;Object.keys(old).forEach(k=>{const a=old[k],b=nw[k];if(b?(+a.v||0)>(+b.v||0):a.src==="own"||/^bf-/.test(a.src))nw[k]=a});LGR=nw;lgrSave();Object.keys(LGR).forEach(k=>{const a=old[k],b=LGR[k];if(b&&(!a||a.src!==b.src||a.v!==b.v))lgSwap(b.n)})}).catch(()=>{});
 function lgSet(n,v){const C=lgLoad(),k=norm(String(n));if(v)C[k]=v;else delete C[k];clearTimeout(window.LGT);window.LGT=setTimeout(()=>{try{localStorage.setItem("eo_lgc",JSON.stringify(C))}catch(e){}},800)}
 // Brandfetch serves each brand's logo by website; it must be loaded straight from their CDN (no proxying).
 // Ask for the brand "symbol" (its mark, e.g. Taco Bell's bell) first: the square "icon" is the brand's social-media avatar and can be

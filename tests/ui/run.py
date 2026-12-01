@@ -494,6 +494,8 @@ async def sc_audit(pw, br, root, out):
             probs.append(("tip", "Search (i) tip", f"the tip hangs {tp['b'] - tp['hb']:.0f}px below the colored header, over the content"))
         if tp["l"] < tp["bl"]:
             probs.append(("tip", "Search (i) tip", "the tip sits on top of its own (i) button instead of beside it"))
+        if tp["t"] < 26:
+            probs.append(("tip", "Search (i) tip", f"the tip starts {tp['t']:.0f}px from the top; it must stay 26px or more clear of the status-bar blur"))
         if tp["r"] > tp["w"] - 8:
             probs.append(("tip", "Search (i) tip", "the tip runs off the right edge"))
     await page.screenshot(path=str(out / "screen_Tip.png"))

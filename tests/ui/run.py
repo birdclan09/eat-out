@@ -162,6 +162,13 @@ def analyse_trace(trace, scrolling=False, allow=()):
                     uniq.append(v)
             if len(uniq) < 2 or all(close_color(uniq[0], u) for u in uniq[1:]):
                 continue
+            # changed while the element itself was invisible (a logo settling before it fades in): nothing to see
+            ch = [n for n in range(1, len(vals)) if vals[n] != vals[n - 1]]
+            if p != 15 and ch and all(hist[n - 1][1]["s"][15] in ("0", "0.0") for n in ch):
+                continue
+            # a color that passes through many in-between values is a cross-fade, which is what we want
+            if PROPS[p] in ("border color", "background", "text color", "shadow") and len(uniq) >= 5:
+                continue
             if p in SHAPE:
                 probs.append(("style", lab, f"{PROPS[p]} changes during the motion: {uniq[0]} -> {uniq[-1]}" + (f" ({len(uniq)} values)" if len(uniq) > 2 else "")))
             else:

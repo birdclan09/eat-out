@@ -84,7 +84,8 @@
         if (el.tagName === "IMG" && el.complete && el.naturalWidth) {
           const need = r.width * devicePixelRatio;
           if (el.naturalWidth < need * 0.75) add("blurry-image", el, `image is ${el.naturalWidth}px wide but shown at ${Math.round(need)} device px (${Math.round(el.naturalWidth / need * 100)}% sharpness)`);
-          if (cs.boxShadow !== "none") add("image-shadow", el, `image has a shadow: ${cs.boxShadow}`);
+          // .tuic: the tour app-icon tile is lifted like the header logo tile and floating buttons (owner approved keeping it)
+          if (cs.boxShadow !== "none" && !el.matches(".tuic")) add("image-shadow", el, `image has a shadow: ${cs.boxShadow}`);
         }
         // box with centered single child that is off-center
         const kids = [...el.children].filter(k => { const kr = k.getBoundingClientRect(); return kr.width > 0 && getComputedStyle(k).position !== "absolute"; });
@@ -96,7 +97,9 @@
           const centeredX = cs.justifyContent === "center" || cs.textAlign === "center" || (cs.display.includes("grid") && cs.placeItems.includes("center"));
           const centeredY = cs.alignItems === "center" || (cs.display.includes("grid") && cs.placeItems.includes("center"));
           if (centeredX && Math.abs(dl - dr) > 1.5) add("off-center", el, `content is ${Math.abs(dl - dr).toFixed(1)}px off center left/right (${dl.toFixed(1)} vs ${dr.toFixed(1)})`);
-          if (centeredY && Math.abs(dt - db) > 1.5) add("off-center", el, `content is ${Math.abs(dt - db).toFixed(1)}px off center top/bottom (${dt.toFixed(1)} vs ${db.toFixed(1)})`);
+          // a single short glyph (badge number) is centered by its ink, not its font box; a one-sided border is a divider with its own padding
+          const glyph = !el.childElementCount && el.textContent.trim().length <= 3, divider = cs.borderTopWidth !== cs.borderBottomWidth;
+          if (centeredY && !glyph && !divider && Math.abs(dt - db) > 1.5) add("off-center", el, `content is ${Math.abs(dt - db).toFixed(1)}px off center top/bottom (${dt.toFixed(1)} vs ${db.toFixed(1)})`);
         }
         // siblings that should match
         const sib = [...el.children].map(k => [k, k.getBoundingClientRect(), getComputedStyle(k)]).filter(([k, kr, kc]) => kr.width > 0 && kr.height > 0 && kc.position !== "absolute");
@@ -133,7 +136,11 @@
       const cards = vis.filter(([el, r, cs]) => isBox(cs) && r.width > 200 && r.height > 40);
       for (const [card, cr] of cards) {
         const lefts = [];
-        for (const [el, r] of vis) if (el.childElementCount === 0 && el.textContent.trim() && card.contains(el) && el !== card) lefts.push([Math.round((r.left - cr.left) * 10) / 10, el]);
+        // only text whose nearest card is this card (text in separate sub-cards is not meant to line up)
+        // centered text (numbers in chips, badges) is not meant to line up with left-aligned text
+        const centeredIn = e => { const c = getComputedStyle(e.parentElement); return c.textAlign === "center" || c.justifyContent === "center" || c.alignItems === "center" && c.flexDirection === "column"; };
+        const home = e => { for (let a = e.parentElement; a; a = a.parentElement) { const c = getComputedStyle(a), b = a.getBoundingClientRect(); if (isBox(c) && b.width > 200 && b.height > 40) return a; } return null; };
+        for (const [el, r] of vis) if (el.childElementCount === 0 && el.textContent.trim() && card.contains(el) && el !== card && home(el) === card && !centeredIn(el)) lefts.push([Math.round((r.left - cr.left) * 10) / 10, el]);
         const xs = [...new Set(lefts.map(x => x[0]))].sort((a, b) => a - b);
         for (let i = 1; i < xs.length; i++) if (xs[i] - xs[i - 1] >= 0.5 && xs[i] - xs[i - 1] <= 4 && xs[i] < cr.width / 2) {
           const a = lefts.find(x => x[0] === xs[i - 1])[1], b = lefts.find(x => x[0] === xs[i])[1];

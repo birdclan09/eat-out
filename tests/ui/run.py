@@ -479,6 +479,26 @@ async def sc_audit(pw, br, root, out):
     probs = []
     app = App(pw, br, root)
     page = await app.open()
+    # the little (i) tip opens beside the title in the colored header and never covers what is below it
+    await page.evaluate("st.tab='find';st.view=null;render()")
+    await page.evaluate("scrollTo(0,0)")
+    await page.wait_for_timeout(1200)
+    await page.click(".hii")
+    await page.wait_for_timeout(500)
+    tp = await page.evaluate("""()=>{const p=document.getElementById('hpop'),h=document.querySelector('#app>h1:first-child+.sub'),b=document.querySelector('.hii');if(!p||!h||!b)return null;
+      const r=p.getBoundingClientRect(),hb=h.getBoundingClientRect(),bb=b.getBoundingClientRect();return{l:r.left,r:r.right,t:r.top,b:r.bottom,hb:hb.bottom,bl:bb.right,w:innerWidth}}""")
+    if not tp:
+        probs.append(("tip", "Search (i) tip", "the tip did not open"))
+    else:
+        if tp["b"] > tp["hb"] + 0.5:
+            probs.append(("tip", "Search (i) tip", f"the tip hangs {tp['b'] - tp['hb']:.0f}px below the colored header, over the content"))
+        if tp["l"] < tp["bl"]:
+            probs.append(("tip", "Search (i) tip", "the tip sits on top of its own (i) button instead of beside it"))
+        if tp["r"] > tp["w"] - 8:
+            probs.append(("tip", "Search (i) tip", "the tip runs off the right edge"))
+    await page.screenshot(path=str(out / "screen_Tip.png"))
+    await page.mouse.click(5, 700)
+    await page.wait_for_timeout(400)
     screens = [
         ("Nearby", "st.tab='rest';st.view=null;render()"),
         ("Restaurant", "(()=>{const k=Object.keys(R).find(k=>R[k].n==='Rumbi Island Grill');st.tab='rest';st.view=k;render()})()"),

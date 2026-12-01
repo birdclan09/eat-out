@@ -2222,7 +2222,7 @@ body:has(#jbar) #btt{display:none!important}`;
   b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg>';
   b.onclick=e=>{e.stopPropagation();let p=document.getElementById("hpop");if(p){close();return}
    p=document.createElement("div");p.id="hpop";p.setAttribute("role","status");p.textContent=sb.textContent.trim();document.body.appendChild(p);
-   const r=sb.getBoundingClientRect();p.style.top=Math.max(8,r.bottom+8)+"px";requestAnimationFrame(()=>p.classList.add("on"))};
+   const r=b.getBoundingClientRect();p.style.left=Math.round(r.right+10)+"px";p.style.right="14px";p.style.top=Math.max(8,Math.round(r.top+r.height/2-p.offsetHeight/2))+"px";requestAnimationFrame(()=>p.classList.add("on"))};
   h.appendChild(b)};
  const close=()=>{const p=document.getElementById("hpop");if(!p)return;p.id="";p.classList.remove("on");setTimeout(()=>p.remove(),200)};
  document.addEventListener("click",close,true);addEventListener("scroll",close,{capture:true,passive:true});

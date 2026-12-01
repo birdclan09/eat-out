@@ -3594,8 +3594,8 @@
  "texasroadhouse": {
   "name": "Texas Roadhouse",
   "site": "texasroadhouse.com",
-  "t": "2026-12-01T03:27:45.747Z",
-  "n": 40,
+  "t": "2026-12-01T03:29:28.004Z",
+  "n": 49,
   "p": {
    "usdachoicesirloin8oz": "https://getfoodmenus.com/images/items/texas-roadhouse/sirloin.webp?w=900",
    "usdachoicesirloin6oz": "https://www.thedailymeal.com/img/gallery/the-ultimate-ranking-of-texas-roadhouse-steaks/6-6-ounce-sirloin-1732046466.jpg",
@@ -3636,7 +3636,16 @@
    "freshvegetables": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/texas_roadhouse_fresh_vegetables.jpg",
    "steamedbroccoli": "https://www.marleerecipes.com/wp-content/uploads/2026/02/njxw1vcfyj7dgwcxeipe.webp",
    "bakedpotato": "https://i0.wp.com/simplygoodcooking.com/wp-content/uploads/2024/08/Texas-Roadhouse-Baked-Potato-Recipe.jpg?resize=683,1024&ssl=1",
-   "sweetpotato": "https://www.tastingtable.com/img/gallery/the-texas-roadhouse-side-dish-that-could-double-as-dessert/how-to-customize-your-texas-roadhouse-sweet-potato-1734458568.jpg"
+   "sweetpotato": "https://www.tastingtable.com/img/gallery/the-texas-roadhouse-side-dish-that-could-double-as-dessert/how-to-customize-your-texas-roadhouse-sweet-potato-1734458568.jpg",
+   "mashedpotatoes": "https://www.mashed.com/img/gallery/method-behind-texas-roadhouse-creamy-mashed-potatoes/diners-love-texas-roadhouses-mashed-potatoes-gravy-and-theyre-easy-to-replicate-1776097937.jpg",
+   "steakfries": "https://thetexasroadhousemenu.com/wp-content/uploads/2025/05/Steak-Fries-1024x660.webp",
+   "cactusblossom": "https://thetexasroadhousemenu.com/wp-content/uploads/2025/05/cactus-blossom-1024x660.webp",
+   "caesarsidesalad": "https://www.texas-roadhouse-menu.onl/wp-content/uploads/2024/02/Caesar-Salad-1.jpg",
+   "friedpickles": "https://thetexasroadhousemenu.com/wp-content/uploads/2025/05/Fried-pickles-1024x660.webp",
+   "whippedbutteryspread": "https://i5.walmartimages.com/seo/Texas-Roadhouse-Original-Whipped-Buttery-Spread-7-35-oz_c25dbe27-0d54-4766-8e4f-a2d899f91336.43bb9c3ae2eaf6db205f4c2523112da5.jpeg?odnHeight=573&odnWidth=573&odnBg=FFFFFF",
+   "ranchdressing": "https://copykat.com/wp-content/uploads/2026/01/Texas-Roadhouse-Ranch-Dressing-Pin-2-500x500.jpg",
+   "honeycinnamonbutteryspread": "https://i5.walmartimages.com/seo/Texas-Roadhouse-Honey-Cinnamon-Whipped-Buttery-Spread-7-35-oz_62348607-3223-4b2c-92f7-27e6ebc9a255.0ab6dca040f1426b066b41f6b81324d4.jpeg?odnHeight=573&odnWidth=573&odnBg=FFFFFF",
+   "applesauce": "https://www.texasroadhousesmenus.com/wp-content/uploads/2024/12/Texas-Roadhouse-Applesauce.jpg"
   },
   "th": {
    "usdachoicesirloin8oz": "https://imgs.search.brave.com/3AuZqUcEg3k1Dq87F_3HDi1-6DmYi7Qs9gAkAFIw9lU/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9nZXRm/b29kbWVudXMuY29t/L2ltYWdlcy9pdGVt/cy90ZXhhcy1yb2Fk/aG91c2Uvc2lybG9p/bi53ZWJwP3c9OTAw",
@@ -3678,9 +3687,19 @@
    "freshvegetables": "https://imgs.search.brave.com/LwewOt2KRbId25n5Uu8tQheo-tZaZgcACcC5xcYiR-Q/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zbmFw/Y2Fsb3JpZS13ZWJm/bG93LXdlYnNpdGUu/czMudXMtZWFzdC0y/LmFtYXpvbmF3cy5j/b20vbWVkaWEvZm9v/ZF9waWNzX3YyL21l/ZGl1bS90ZXhhc19y/b2FkaG91c2VfZnJl/c2hfdmVnZXRhYmxl/cy5qcGc",
    "steamedbroccoli": "https://imgs.search.brave.com/BrPpArp4vkp_Gx3Nk9Qn0RRbFHKu19qlvie6_OPkozA/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/bWFybGVlcmVjaXBl/cy5jb20vd3AtY29u/dGVudC91cGxvYWRz/LzIwMjYvMDIvbmp4/dzF2Y2Z5ajdkZ3dj/eGVpcGUud2VicA",
    "bakedpotato": "https://imgs.search.brave.com/JSEqPSpvZcMz-yD7URDfrCPtzgaqgo81BwMAObu5UPk/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pMC53/cC5jb20vc2ltcGx5/Z29vZGNvb2tpbmcu/Y29tL3dwLWNvbnRl/bnQvdXBsb2Fkcy8y/MDI0LzA4L1RleGFz/LVJvYWRob3VzZS1C/YWtlZC1Qb3RhdG8t/UmVjaXBlLmpwZz9y/ZXNpemU9NjgzLDEw/MjQmc3NsPTE",
-   "sweetpotato": "https://imgs.search.brave.com/gNJTf_8H7P0QjPUzygeZbM0OiMWtS2wTbq4T7D8segc/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/dGFzdGluZ3RhYmxl/LmNvbS9pbWcvZ2Fs/bGVyeS90aGUtdGV4/YXMtcm9hZGhvdXNl/LXNpZGUtZGlzaC10/aGF0LWNvdWxkLWRv/dWJsZS1hcy1kZXNz/ZXJ0L2hvdy10by1j/dXN0b21pemUteW91/ci10ZXhhcy1yb2Fk/aG91c2Utc3dlZXQt/cG90YXRvLTE3MzQ0/NTg1NjguanBn"
+   "sweetpotato": "https://imgs.search.brave.com/gNJTf_8H7P0QjPUzygeZbM0OiMWtS2wTbq4T7D8segc/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/dGFzdGluZ3RhYmxl/LmNvbS9pbWcvZ2Fs/bGVyeS90aGUtdGV4/YXMtcm9hZGhvdXNl/LXNpZGUtZGlzaC10/aGF0LWNvdWxkLWRv/dWJsZS1hcy1kZXNz/ZXJ0L2hvdy10by1j/dXN0b21pemUteW91/ci10ZXhhcy1yb2Fk/aG91c2Utc3dlZXQt/cG90YXRvLTE3MzQ0/NTg1NjguanBn",
+   "steakfries": "https://imgs.search.brave.com/2WPdAz1Rt5_BSHmrQr-2W1gaPTsvIJTOfXOdOjqIrso/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aGV0/ZXhhc3JvYWRob3Vz/ZW1lbnUuY29tL3dw/LWNvbnRlbnQvdXBs/b2Fkcy8yMDI1LzA1/L1N0ZWFrLUZyaWVz/LTEwMjR4NjYwLndl/YnA",
+   "cactusblossom": "https://imgs.search.brave.com/cMKCopcgkYWH7nTQoHvno-xULuG2oJUAIrrYHhU23v4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aGV0/ZXhhc3JvYWRob3Vz/ZW1lbnUuY29tL3dw/LWNvbnRlbnQvdXBs/b2Fkcy8yMDI1LzA1/L2NhY3R1cy1ibG9z/c29tLTEwMjR4NjYw/LndlYnA",
+   "caesarsidesalad": "https://imgs.search.brave.com/eFSCG4owzWtvkYT2r5OmHCQjPMrS6BXz9JUDmMnvl20/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/dGV4YXMtcm9hZGhv/dXNlLW1lbnUub25s/L3dwLWNvbnRlbnQv/dXBsb2Fkcy8yMDI0/LzAyL0NhZXNhci1T/YWxhZC0xLmpwZw",
+   "friedpickles": "https://imgs.search.brave.com/eHQNQn0dTutMIzeeVc6hqMFQeY2-0c5WND8ugj6DOOY/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aGV0/ZXhhc3JvYWRob3Vz/ZW1lbnUuY29tL3dw/LWNvbnRlbnQvdXBs/b2Fkcy8yMDI1LzA1/L0ZyaWVkLXBpY2ts/ZXMtMTAyNHg2NjAu/d2VicA",
+   "whippedbutteryspread": "https://imgs.search.brave.com/mMm4x6vPAU8yq7ZAeNcK4WZZYSpi1hJxhseEDBNFJxQ/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pNS53/YWxtYXJ0aW1hZ2Vz/LmNvbS9zZW8vVGV4/YXMtUm9hZGhvdXNl/LU9yaWdpbmFsLVdo/aXBwZWQtQnV0dGVy/eS1TcHJlYWQtNy0z/NS1vel9jMjVkYmUy/Ny0wZDU0LTQ3NjYt/OGU0Zi1hMmQ4OTlm/OTEzMzYuNDNiYjlj/M2FlMmVhZjZkYjIw/NWY0YzI1MjMxMTJk/YTUuanBlZz9vZG5I/ZWlnaHQ9NTczJm9k/bldpZHRoPTU3MyZv/ZG5CZz1GRkZGRkY",
+   "ranchdressing": "https://imgs.search.brave.com/1WNCyE3I52hGHfX8H_IYsHuS_jXvBeGeRrSR8CvgaA0/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9jb3B5/a2F0LmNvbS93cC1j/b250ZW50L3VwbG9h/ZHMvMjAyNi8wMS9U/ZXhhcy1Sb2FkaG91/c2UtUmFuY2gtRHJl/c3NpbmctUGluLTIt/NTAweDUwMC5qcGc",
+   "honeycinnamonbutteryspread": "https://imgs.search.brave.com/6umNnrFQTEYtluFNMDQRF--QGrn_E-LDXaQLnK3DBJA/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pNS53/YWxtYXJ0aW1hZ2Vz/LmNvbS9zZW8vVGV4/YXMtUm9hZGhvdXNl/LUhvbmV5LUNpbm5h/bW9uLVdoaXBwZWQt/QnV0dGVyeS1TcHJl/YWQtNy0zNS1vel82/MjM0ODYwNy0zMjIz/LTRiMmMtOTJmNy0y/N2U2ZWJjOWEyNTUu/MGFiNmRjYTA0MGYx/NDI2YjA2NmI0MWY2/YjgxMzI0ZDQuanBl/Zz9vZG5IZWlnaHQ9/NTczJm9kbldpZHRo/PTU3MyZvZG5CZz1G/RkZGRkY",
+   "applesauce": "https://imgs.search.brave.com/CvHpFlOCO9NJc3hrVKOlawn9x_10Jtd4sr43owmTN5I/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/dGV4YXNyb2FkaG91/c2VzbWVudXMuY29t/L3dwLWNvbnRlbnQv/dXBsb2Fkcy8yMDI0/LzEyL1RleGFzLVJv/YWRob3VzZS1BcHBs/ZXNhdWNlLmpwZw"
   },
-  "miss": {},
+  "miss": {
+   "strawberrymargaritarocks10oz": "2026-12-01T03:29:24.930Z"
+  },
   "src": "search",
   "cr": "2026-12-01T03:27:02.325Z"
  }

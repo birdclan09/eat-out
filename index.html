@@ -1686,7 +1686,7 @@ const plCard=(j,box)=>{const p0=j.place,name=p0.name||"",RM=()=>matchMedia("(pre
  /* switching: the strip scrolls under your finger and snaps; the map, dots and hours follow the tile that lands */
  const setCur=i=>{if(i===cur)return;const was=cur,wz=zIn;cur=i;zIn=false;clearTimeout(zt);box.querySelectorAll(".pl-dots i").forEach((d,k)=>d.classList.toggle("on",k===i));hours();view(was===0||i===0||wz);need(i);need(i+1);
   /* after a few seconds on another location, zoom the map in on it */
-  if(i>0)zt=setTimeout(()=>{if(cur===i&&box.isConnected){zIn=true;view(true)}},3500)};
+  if(i>0)zt=setTimeout(()=>{if(cur===i&&box.isConnected){zIn=true;view(true)}},1750)};
  const idxNow=()=>{const max=car.scrollWidth-car.clientWidth;if(car.scrollLeft>=max-4)return N-1;const w=tl[1].offsetLeft-tl[0].offsetLeft;return Math.max(0,Math.min(N-1,Math.round(car.scrollLeft/w)))};
  const go=i=>{if(!car||i<0||i>=N)return;car.scrollTo({left:Math.min(tl[i].offsetLeft-tl[0].offsetLeft,car.scrollWidth-car.clientWidth),behavior:RM()?"auto":"smooth"})};
  if(car){let tm=0;car.addEventListener("scroll",()=>{const i=idxNow();box.querySelectorAll(".pl-dots i").forEach((d,k)=>d.classList.toggle("on",k===i));clearTimeout(tm);tm=setTimeout(()=>setCur(idxNow()),90)},{passive:true})}

@@ -674,7 +674,9 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
  fetch("/api/logo",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(r=>r.json().then(j=>[r,j])).then(([r,j])=>{
   if(j&&j.rec){LGR[norm(n)]=j.rec;lgrSave();lgSwap(n)}
   w.innerHTML=r.ok?(j.rec&&j.rec.src==="none"?"<span>No other logo found · showing the Eat Out letter tile</span>":"<span>Thanks · logo updated for everyone</span>"):`<span>${esc(j&&j.error||"Couldn't check the logo right now.")}</span>`}).catch(()=>{w.innerHTML="<span>Couldn't check the logo right now.</span>"})});
-function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+// Every word in a pop-up message is capitalized (units after a number, emails, links and words like iPhone stay as they are).
+function tc(s){const T=String(s).split(/(\s+)/);return T.map((t,i)=>{if(!t||/^\s+$/.test(t)||/@|:\/\/|^[a-z]+[A-Z]/.test(t))return t;if(/^(g|mi|cal|oz|kg|lb|km|x|min|mg|ml)\b/.test(t)&&/\d\s*$/.test(T.slice(0,i).join("")))return t;return t.replace(/^([(“"‘'¿✗✓]*)([a-z])/,(m,p,c)=>p+c.toUpperCase()).replace(/([\/–—-])([a-z])/g,(m,p,c)=>p+c.toUpperCase())}).join("")}
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=tc(m);document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
 function cmpToggle(x){const id=norm(x.name),i=st.cmp.findIndex(c=>c.id===id);
  if(i>=0){st.cmp.splice(i,1);return}
  if(st.cmp.length>=10){toast("You can compare up to 10");return}

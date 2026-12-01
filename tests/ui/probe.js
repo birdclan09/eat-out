@@ -150,7 +150,7 @@
       // every word in buttons and headers starts with a capital (descriptions in <span>/<small> are not labels)
       const UNITS = new Set(["g", "mi", "cal", "oz", "kg", "lb", "km", "x", "min", "am", "pm"]);
       for (const [el] of vis) {
-        if (!el.matches("button,[role=button],h1,h2,h3,h4,.shh b,.tgl,.pri,.addb,a.btn")) continue;
+        if (!el.matches("button,[role=button],h1,h2,h3,h4,.shh b,.tgl,.pri,.addb,a.btn,.toast")) continue;
         if (el.querySelector("div,p,ul") && !el.matches("h1,h2,h3,h4")) continue; // whole-row buttons (food rows) are not labels
         if (el.closest("button,[role=button],h1,h2,h3,h4") !== el && el.matches("b")) {} // bold title inside a row button: checked as part of the button
         let txt = "";

@@ -14109,5 +14109,919 @@
    "kept": 0,
    "t": "2026-11-29T22:22:06.557Z"
   }
+ },
+ "daveshotchicken": {
+  "name": "Dave's Hot Chicken",
+  "by": [
+   "bLc9N1SX6THa"
+  ],
+  "items": [
+   {
+    "n": "Dave's #1, Not Hot & Lite Mild Spice",
+    "c": "Combos",
+    "cal": 1230,
+    "p": 56,
+    "cb": 119,
+    "f": 58,
+    "b": "553g",
+    "v": 1
+   },
+   {
+    "n": "Dave's #1, Mild-Reaper Spice",
+    "c": "Combos",
+    "cal": 1350,
+    "p": 56,
+    "cb": 115,
+    "f": 71,
+    "b": "570g",
+    "v": 1
+   },
+   {
+    "n": "Dave's #2, Not Hot & Lite Mild Spice",
+    "c": "Combos",
+    "cal": 1500,
+    "p": 68,
+    "cb": 143,
+    "f": 75,
+    "b": "660g",
+    "v": 1
+   },
+   {
+    "n": "Dave's #2, Mild-Reaper Spice",
+    "c": "Combos",
+    "cal": 1620,
+    "p": 68,
+    "cb": 145,
+    "f": 87,
+    "b": "677g",
+    "v": 1
+   },
+   {
+    "n": "Dave's #3, Not Hot & Lite Mild Spice",
+    "c": "Combos",
+    "cal": 1370,
+    "p": 62,
+    "cb": 128,
+    "f": 67,
+    "b": "609g",
+    "v": 1
+   },
+   {
+    "n": "Dave's #3, Mild-Reaper Spice",
+    "c": "Combos",
+    "cal": 1490,
+    "p": 62,
+    "cb": 130,
+    "f": 79,
+    "b": "625g",
+    "v": 1
+   },
+   {
+    "n": "Dave's #4, Not Hot & Lite Mild Spice",
+    "c": "Combos",
+    "cal": 1060,
+    "p": 37,
+    "cb": 103,
+    "f": 56,
+    "b": "437g",
+    "v": 1
+   },
+   {
+    "n": "Dave's #4, Mild-Reaper Spice",
+    "c": "Combos",
+    "cal": 1110,
+    "p": 37,
+    "cb": 104,
+    "f": 63,
+    "b": "445g",
+    "v": 1
+   },
+   {
+    "n": "Dave's #5, Not Hot & Lite Mild Spice",
+    "c": "Combos",
+    "cal": 930,
+    "p": 31,
+    "cb": 92,
+    "f": 48,
+    "b": "404g",
+    "v": 1
+   },
+   {
+    "n": "Dave's #5, Mild-Reaper Spice",
+    "c": "Combos",
+    "cal": 990,
+    "p": 31,
+    "cb": 93,
+    "f": 54,
+    "b": "412g",
+    "v": 1
+   },
+   {
+    "n": "Dave's Not Chicken #1, Not Hot & Lite Mild Spice",
+    "c": "Combos",
+    "cal": 970,
+    "p": 10,
+    "cb": 114,
+    "f": 51,
+    "b": "419g",
+    "v": 1
+   },
+   {
+    "n": "Dave's Not Chicken #1, Mild-Reaper Spice",
+    "c": "Combos",
+    "cal": 1040,
+    "p": 10,
+    "cb": 117,
+    "f": 58,
+    "b": "431g",
+    "v": 1
+   },
+   {
+    "n": "Dave's Not Chicken #2, Not Hot & Lite Mild Spice",
+    "c": "Combos",
+    "cal": 1230,
+    "p": 22,
+    "cb": 138,
+    "f": 68,
+    "b": "526g",
+    "v": 1
+   },
+   {
+    "n": "Dave's Not Chicken #2, Mild-Reaper Spice",
+    "c": "Combos",
+    "cal": 1310,
+    "p": 23,
+    "cb": 140,
+    "f": 75,
+    "b": "538g",
+    "v": 1
+   },
+   {
+    "n": "Dave's Not Chicken #3, Not Hot & Lite Mild Spice",
+    "c": "Combos",
+    "cal": 1100,
+    "p": 16,
+    "cb": 127,
+    "f": 60,
+    "b": "493g",
+    "v": 1
+   },
+   {
+    "n": "Dave's Not Chicken #3, Mild-Reaper Spice",
+    "c": "Combos",
+    "cal": 1180,
+    "p": 16,
+    "cb": 129,
+    "f": 67,
+    "b": "505g",
+    "v": 1
+   },
+   {
+    "n": "Dave's Not Chicken #4, Not Hot & Lite Mild Spice",
+    "c": "Combos",
+    "cal": 920,
+    "p": 14,
+    "cb": 101,
+    "f": 53,
+    "b": "370g",
+    "v": 1
+   },
+   {
+    "n": "Dave's Not Chicken #4, Mild-Reaper Spice",
+    "c": "Combos",
+    "cal": 960,
+    "p": 14,
+    "cb": 102,
+    "f": 56,
+    "b": "376g",
+    "v": 1
+   },
+   {
+    "n": "Dave's Not Chicken #5, Not Hot & Lite Mild Spice",
+    "c": "Combos",
+    "cal": 790,
+    "p": 8,
+    "cb": 90,
+    "f": 45,
+    "b": "337g",
+    "v": 1
+   },
+   {
+    "n": "Dave's Not Chicken #5, Mild-Reaper Spice",
+    "c": "Combos",
+    "cal": 830,
+    "p": 8,
+    "cb": 91,
+    "f": 48,
+    "b": "343g",
+    "v": 1
+   },
+   {
+    "n": "Dave's Bites 10 pc, Not Hot & Lite Mild Spice",
+    "c": "Bites & Sides",
+    "cal": 650,
+    "p": 41,
+    "cb": 39,
+    "f": 35,
+    "b": "299g",
+    "v": 1
+   },
+   {
+    "n": "Dave's Bites 10 pc, Mild-Reaper Spice",
+    "c": "Bites & Sides",
+    "cal": 750,
+    "p": 41,
+    "cb": 41,
+    "f": 45,
+    "b": "313g",
+    "v": 1
+   },
+   {
+    "n": "Dave's Bites 10 pc w/Fries, Not Hot & Lite Mild Spice",
+    "c": "Bites & Sides",
+    "cal": 1090,
+    "p": 47,
+    "cb": 98,
+    "f": 55,
+    "b": "469g",
+    "v": 1
+   },
+   {
+    "n": "Dave's Bites 10 pc w/Fries, Mild-Reaper Spice",
+    "c": "Bites & Sides",
+    "cal": 1190,
+    "p": 48,
+    "cb": 100,
+    "f": 65,
+    "b": "483g",
+    "v": 1
+   },
+   {
+    "n": "Dave's Bites Hot Box (40 pc), Not Hot & Lite Mild Spice",
+    "c": "Bites & Sides",
+    "cal": 3450,
+    "p": 165,
+    "cb": 167,
+    "f": 226,
+    "b": "1385g",
+    "v": 1
+   },
+   {
+    "n": "Dave's Bites Hot Box (40 pc), Mild-Reaper Spice",
+    "c": "Bites & Sides",
+    "cal": 3840,
+    "p": 166,
+    "cb": 174,
+    "f": 267,
+    "b": "1440g",
+    "v": 1
+   },
+   {
+    "n": "Mac & Cheese",
+    "c": "Bites & Sides",
+    "cal": 290,
+    "p": 14,
+    "cb": 25,
+    "f": 16,
+    "b": "215g",
+    "v": 1
+   },
+   {
+    "n": "Kale Slaw",
+    "c": "Bites & Sides",
+    "cal": 270,
+    "p": 2,
+    "cb": 8,
+    "f": 26,
+    "b": "144g",
+    "v": 1
+   },
+   {
+    "n": "French Fries",
+    "c": "Bites & Sides",
+    "cal": 440,
+    "p": 6,
+    "cb": 58,
+    "f": 20,
+    "b": "170g",
+    "v": 1
+   },
+   {
+    "n": "Cheese Fries",
+    "c": "Bites & Sides",
+    "cal": 450,
+    "p": 7,
+    "cb": 60,
+    "f": 20,
+    "b": "190g",
+    "v": 1
+   },
+   {
+    "n": "Single Slider (no sides), Not Hot & Lite Mild Spice",
+    "c": "Bites & Sides",
+    "cal": 620,
+    "p": 31,
+    "cb": 41,
+    "f": 37,
+    "b": "249g",
+    "v": 1
+   },
+   {
+    "n": "Single Slider (no sides), Mild-Reaper Spice",
+    "c": "Bites & Sides",
+    "cal": 680,
+    "p": 31,
+    "cb": 42,
+    "f": 43,
+    "b": "257g",
+    "v": 1
+   },
+   {
+    "n": "Single Tender (no sides), Not Hot & Lite Mild Spice",
+    "c": "Bites & Sides",
+    "cal": 490,
+    "p": 25,
+    "cb": 30,
+    "f": 29,
+    "b": "216g",
+    "v": 1
+   },
+   {
+    "n": "Single Tender (no sides), Mild-Reaper Spice",
+    "c": "Bites & Sides",
+    "cal": 550,
+    "p": 25,
+    "cb": 31,
+    "f": 35,
+    "b": "224g",
+    "v": 1
+   },
+   {
+    "n": "Single Not Chicken Slider (no sides), Not Hot & Lite Mild Spice",
+    "c": "Bites & Sides",
+    "cal": 490,
+    "p": 8,
+    "cb": 38,
+    "f": 33,
+    "b": "182g",
+    "v": 1
+   },
+   {
+    "n": "Single Not Chicken Slider (no sides), Mild-Reaper Spice",
+    "c": "Bites & Sides",
+    "cal": 520,
+    "p": 8,
+    "cb": 40,
+    "f": 37,
+    "b": "188g",
+    "v": 1
+   },
+   {
+    "n": "Not Chicken Bites (no sides), Not Hot & Lite Mild Spice",
+    "c": "Bites & Sides",
+    "cal": 490,
+    "p": 8,
+    "cb": 53,
+    "f": 27,
+    "b": "227g",
+    "v": 1
+   },
+   {
+    "n": "Not Chicken Bites (no sides), Mild-Reaper Spice",
+    "c": "Bites & Sides",
+    "cal": 590,
+    "p": 8,
+    "cb": 55,
+    "f": 37,
+    "b": "242g",
+    "v": 1
+   },
+   {
+    "n": "Cheese Slice",
+    "c": "Bites & Sides",
+    "cal": 70,
+    "p": 3,
+    "cb": 1,
+    "f": 6,
+    "b": "30g",
+    "v": 1
+   },
+   {
+    "n": "Cheese Sauce",
+    "c": "Bites & Sides",
+    "cal": 25,
+    "p": 1,
+    "cb": 4,
+    "f": 1,
+    "b": "57g",
+    "v": 1
+   },
+   {
+    "n": "Top-Loaded Fries, Not Hot",
+    "c": "Bites & Sides",
+    "cal": 980,
+    "p": 20,
+    "cb": 90,
+    "f": 59,
+    "b": "389g",
+    "v": 1
+   },
+   {
+    "n": "Top-Loaded Fries, Med/Hot Spice",
+    "c": "Bites & Sides",
+    "cal": 1000,
+    "p": 20,
+    "cb": 91,
+    "f": 61,
+    "b": "389g",
+    "v": 1
+   },
+   {
+    "n": "Top-Loaded Fries (Small)",
+    "c": "Bites & Sides",
+    "cal": 700,
+    "p": 19,
+    "cb": 68,
+    "f": 39,
+    "b": "292g",
+    "v": 1
+   },
+   {
+    "n": "Top-Loaded Fries (Regular)",
+    "c": "Bites & Sides",
+    "cal": 1390,
+    "p": 36,
+    "cb": 144,
+    "f": 74,
+    "b": "593g",
+    "v": 1
+   },
+   {
+    "n": "Top-Loaded Fries (Large)",
+    "c": "Bites & Sides",
+    "cal": 1630,
+    "p": 51,
+    "cb": 158,
+    "f": 88,
+    "b": "731g",
+    "v": 1
+   },
+   {
+    "n": "Ketchup Packet",
+    "c": "Sauces",
+    "cal": 10,
+    "p": 0,
+    "cb": 2,
+    "f": 0,
+    "b": "9g",
+    "v": 1
+   },
+   {
+    "n": "Mike's Hot Honey Sauce",
+    "c": "Sauces",
+    "cal": 150,
+    "p": 0,
+    "cb": 36,
+    "f": 0,
+    "b": "42g",
+    "v": 1
+   },
+   {
+    "n": "Spicy BBQ Sauce",
+    "c": "Sauces",
+    "cal": 80,
+    "p": 0,
+    "cb": 18,
+    "f": 0,
+    "b": "42g",
+    "v": 1
+   },
+   {
+    "n": "Buffalo Sauce",
+    "c": "Sauces",
+    "cal": 30,
+    "p": 0,
+    "cb": 1,
+    "f": 3,
+    "b": "42g",
+    "v": 1
+   },
+   {
+    "n": "Dave's Sauce Dipper Cup - 1.5 oz",
+    "c": "Sauces",
+    "cal": 290,
+    "p": 0,
+    "cb": 3,
+    "f": 30,
+    "b": "42g",
+    "v": 1
+   },
+   {
+    "n": "Dave's Sauce Packet - .80 oz",
+    "c": "Sauces",
+    "cal": 150,
+    "p": 0,
+    "cb": 1,
+    "f": 16,
+    "b": "22g",
+    "v": 1
+   },
+   {
+    "n": "Large Dave's Sauce Cup - 4 oz",
+    "c": "Sauces",
+    "cal": 760,
+    "p": 0,
+    "cb": 7,
+    "f": 80,
+    "b": "113g",
+    "v": 1
+   },
+   {
+    "n": "Large Side Ranch Cup - 4 oz",
+    "c": "Sauces",
+    "cal": 530,
+    "p": 3,
+    "cb": 8,
+    "f": 55,
+    "b": "113g",
+    "v": 1
+   },
+   {
+    "n": "Ranch Dipper Cup - 1.5 oz",
+    "c": "Sauces",
+    "cal": 200,
+    "p": 0,
+    "cb": 3,
+    "f": 21,
+    "b": "42g",
+    "v": 1
+   },
+   {
+    "n": "Reaper Ranch Dipper Cup - 1.5 oz",
+    "c": "Sauces",
+    "cal": 210,
+    "p": 0,
+    "cb": 3,
+    "f": 22,
+    "b": "42g",
+    "v": 1
+   },
+   {
+    "n": "Side Dave's Sauce Cup - 1.5 oz",
+    "c": "Sauces",
+    "cal": 270,
+    "p": 0,
+    "cb": 3,
+    "f": 28,
+    "b": "39g",
+    "v": 1
+   },
+   {
+    "n": "Side Hot Hot Honey Sauce - 1.5 oz",
+    "c": "Sauces",
+    "cal": 140,
+    "p": 0,
+    "cb": 34,
+    "f": 0,
+    "b": "39g",
+    "v": 1
+   },
+   {
+    "n": "Side Spicy BBQ Sauce - 1.5 oz",
+    "c": "Sauces",
+    "cal": 70,
+    "p": 0,
+    "cb": 17,
+    "f": 0,
+    "b": "39g",
+    "v": 1
+   },
+   {
+    "n": "Side Spicy Buffalo Sauce - 1.5 oz",
+    "c": "Sauces",
+    "cal": 25,
+    "p": 0,
+    "cb": 1,
+    "f": 2.5,
+    "b": "39g",
+    "v": 1
+   },
+   {
+    "n": "Top-Loaded Buffalo Mac (Small)",
+    "c": "Other",
+    "cal": 900,
+    "p": 20,
+    "cb": 49,
+    "f": 70,
+    "b": "321g",
+    "v": 1
+   },
+   {
+    "n": "Top-Loaded Buffalo Mac (Regular)",
+    "c": "Other",
+    "cal": 1720,
+    "p": 39,
+    "cb": 96,
+    "f": 133,
+    "b": "614g",
+    "v": 1
+   },
+   {
+    "n": "Top-Loaded Buffalo Mac (Large)",
+    "c": "Other",
+    "cal": 2960,
+    "p": 66,
+    "cb": 183,
+    "f": 220,
+    "b": "1068g",
+    "v": 1
+   },
+   {
+    "n": "10 Saucy Bites w/Buffalo Sauce",
+    "c": "Other",
+    "cal": 670,
+    "p": 37,
+    "cb": 27,
+    "f": 44,
+    "b": "343g",
+    "v": 1
+   },
+   {
+    "n": "10 Saucy Bites w/Mikes Hot Honey",
+    "c": "Other",
+    "cal": 920,
+    "p": 37,
+    "cb": 98,
+    "f": 40,
+    "b": "368g",
+    "v": 1
+   },
+   {
+    "n": "10 Saucy Bites w/Spicy BBQ",
+    "c": "Other",
+    "cal": 810,
+    "p": 37,
+    "cb": 67,
+    "f": 40,
+    "b": "382g",
+    "v": 1
+   },
+   {
+    "n": "Dave's Hot Mozz 1 Piece - Mild-Reaper",
+    "c": "Hot Mozz",
+    "cal": 580,
+    "p": 7,
+    "cb": 29,
+    "f": 47,
+    "b": "",
+    "v": 1
+   },
+   {
+    "n": "Dave's Hot Mozz 1 Piece - Not Hot & Lite Mild",
+    "c": "Hot Mozz",
+    "cal": 570,
+    "p": 7,
+    "cb": 28,
+    "f": 46,
+    "b": "",
+    "v": 1
+   },
+   {
+    "n": "Dave's Hot Mozz 1 Piece No Sides - Mild-Reaper",
+    "c": "Hot Mozz",
+    "cal": 430,
+    "p": 5,
+    "cb": 13,
+    "f": 39,
+    "b": "",
+    "v": 1
+   },
+   {
+    "n": "Dave's Hot Mozz 1 Piece No Sides - Not Hot & Lite Mild",
+    "c": "Hot Mozz",
+    "cal": 420,
+    "p": 5,
+    "cb": 12,
+    "f": 38,
+    "b": "",
+    "v": 1
+   },
+   {
+    "n": "Dave's Hot Mozz 3 Piece - Mild-Reaper",
+    "c": "Hot Mozz",
+    "cal": 1430,
+    "p": 17,
+    "cb": 55,
+    "f": 124,
+    "b": "",
+    "v": 1
+   },
+   {
+    "n": "Dave's Hot Mozz 3 Piece - Not Hot & Lite Mild",
+    "c": "Hot Mozz",
+    "cal": 1410,
+    "p": 17,
+    "cb": 52,
+    "f": 123,
+    "b": "",
+    "v": 1
+   },
+   {
+    "n": "Dave's Hot Mozz 3 Piece Meal - Mild-Reaper",
+    "c": "Hot Mozz",
+    "cal": 1900,
+    "p": 18,
+    "cb": 99,
+    "f": 154,
+    "b": "",
+    "v": 1
+   },
+   {
+    "n": "Dave's Hot Mozz 3 Piece Meal - Not Hot & Lite Mild",
+    "c": "Hot Mozz",
+    "cal": 1890,
+    "p": 17,
+    "cb": 96,
+    "f": 154,
+    "b": "",
+    "v": 1
+   },
+   {
+    "n": "Dave's Hot Mozz 5 Piece - Mild-Reaper",
+    "c": "Hot Mozz",
+    "cal": 2350,
+    "p": 29,
+    "cb": 93,
+    "f": 202,
+    "b": "",
+    "v": 1
+   },
+   {
+    "n": "Dave's Hot Mozz 5 Piece - Not Hot & Lite Mild",
+    "c": "Hot Mozz",
+    "cal": 2330,
+    "p": 29,
+    "cb": 88,
+    "f": 201,
+    "b": "",
+    "v": 1
+   },
+   {
+    "n": "Dave's Hot Mozz 5 Piece Meal - Mild-Reaper",
+    "c": "Hot Mozz",
+    "cal": 2750,
+    "p": 28,
+    "cb": 125,
+    "f": 231,
+    "b": "",
+    "v": 1
+   },
+   {
+    "n": "Dave's Hot Mozz 5 Piece Meal - Not Hot & Lite Mild",
+    "c": "Hot Mozz",
+    "cal": 2730,
+    "p": 27,
+    "cb": 120,
+    "f": 231,
+    "b": "",
+    "v": 1
+   },
+   {
+    "n": "Dave's Hot Mozz Hot Box - Mild-Reaper",
+    "c": "Hot Mozz",
+    "cal": 9510,
+    "p": 107,
+    "cb": 321,
+    "f": 845,
+    "b": "",
+    "v": 1
+   },
+   {
+    "n": "Dave's Hot Mozz Hot Box - Not Hot & Lite Mild",
+    "c": "Hot Mozz",
+    "cal": 9490,
+    "p": 107,
+    "cb": 316,
+    "f": 845,
+    "b": "",
+    "v": 1
+   },
+   {
+    "n": "Dave's Hot Mozz Slider - Mild-Reaper",
+    "c": "Hot Mozz",
+    "cal": 650,
+    "p": 11,
+    "cb": 41,
+    "f": 49,
+    "b": "",
+    "v": 1
+   },
+   {
+    "n": "Dave's Hot Mozz Slider - Not Hot & Lite Mild",
+    "c": "Hot Mozz",
+    "cal": 650,
+    "p": 11,
+    "cb": 40,
+    "f": 49,
+    "b": "",
+    "v": 1
+   },
+   {
+    "n": "Dave's Hot Mozz Slider w/ Fries - Mild-Reaper",
+    "c": "Hot Mozz",
+    "cal": 1200,
+    "p": 14,
+    "cb": 97,
+    "f": 81,
+    "b": "",
+    "v": 1
+   },
+   {
+    "n": "Dave's Hot Mozz Slider w/ Fries - Not Hot & Lite Mild",
+    "c": "Hot Mozz",
+    "cal": 1190,
+    "p": 14,
+    "cb": 96,
+    "f": 80,
+    "b": "",
+    "v": 1
+   },
+   {
+    "n": "Spice - Extra Hot - Per Hot Mozz Piece",
+    "c": "Hot Mozz",
+    "cal": 10,
+    "p": 0,
+    "cb": 2,
+    "f": 0,
+    "b": "",
+    "v": 1
+   },
+   {
+    "n": "Spice - Hot - Per Hot Mozz Piece",
+    "c": "Hot Mozz",
+    "cal": 10,
+    "p": 0,
+    "cb": 2,
+    "f": 0,
+    "b": "",
+    "v": 1
+   },
+   {
+    "n": "Spice - Medium - Per Hot Mozz Piece",
+    "c": "Hot Mozz",
+    "cal": 10,
+    "p": 0,
+    "cb": 2,
+    "f": 0,
+    "b": "",
+    "v": 1
+   },
+   {
+    "n": "Spice - Mild - Per Hot Mozz Piece",
+    "c": "Hot Mozz",
+    "cal": 10,
+    "p": 0,
+    "cb": 2,
+    "f": 0,
+    "b": "",
+    "v": 1
+   }
+  ],
+  "source": {
+   "url": "https://store.daveshotchicken.com/wp-content/uploads/2026/06/DHC-Nutrition-Chart_FOODS.pdf",
+   "read": "https://store.daveshotchicken.com/wp-content/uploads/2026/06/DHC-Nutrition-Chart_FOODS.pdf",
+   "kind": "pdf",
+   "t": "2026-12-01T23:08:00.754Z",
+   "official": true
+  },
+  "updated": "2026-12-01T23:08:00.754Z",
+  "log": [
+   {
+    "t": "2026-12-01T23:08:00.754Z",
+    "n": 87,
+    "how": "pdf",
+    "replace": false,
+    "u": "bLc9N1SX6THa",
+    "check": {
+     "ok": true,
+     "n": 87,
+     "held": 0,
+     "kept": 0,
+     "t": "2026-12-01T23:08:00.754Z"
+    }
+   }
+  ],
+  "check": {
+   "ok": true,
+   "n": 87,
+   "held": 0,
+   "kept": 0,
+   "t": "2026-12-01T23:08:00.754Z"
+  },
+  "own": {
+   "how": "name",
+   "site": "store.daveshotchicken.com",
+   "t": "2026-12-01T23:08:00.754Z"
+  }
  }
 }

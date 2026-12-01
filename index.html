@@ -2116,11 +2116,10 @@ body.selmode #jbar,body:has(#sheet) #jbar,body:has(input:focus,textarea:focus) #
 body:has(#jbar) #app{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}body.hasmeal:has(#jbar) #app{padding-bottom:calc(210px + env(safe-area-inset-bottom))!important}
 body:has(#jbar) .toast{bottom:calc(136px + env(safe-area-inset-bottom))}body.hasmeal:has(#jbar) .toast{bottom:calc(194px + env(safe-area-inset-bottom))}
 #jbar .jbp{position:fixed;top:0;height:env(safe-area-inset-top);width:0;visibility:hidden;box-shadow:none}
-#jbar button{flex:1 1 auto;min-width:0;height:42px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;border-radius:999px;border:1px solid #ffffff60;background:var(--accent);color:#fff;font-family:inherit;font-size:14px;font-weight:800;line-height:1;letter-spacing:.2px;white-space:nowrap;cursor:pointer;transition:transform .2s,background .2s,color .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+#jbar button{flex:0 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;padding:11px 10px;border-radius:999px;border:1px solid #ffffff60;background:var(--accent);color:#fff;font-family:inherit;font-size:13.3333px;font-weight:400;line-height:1;letter-spacing:.2px;white-space:nowrap;cursor:pointer;box-shadow:0 8px 24px #0006;transition:transform .2s,box-shadow .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
 body.brand #jbar button{background:color-mix(in srgb,var(--brand,#2f5f9e) 68%,#1a1a18)}
-#jbar>button{box-shadow:0 8px 24px #0006}
-#jbar .jb-bk{flex:none;width:42px;padding:0}#jbar .jb-in{flex:1.6 1 auto}#jbar svg{width:20px;height:20px}
-#jbar button.on,body.brand #jbar button.on{background:#fff;color:color-mix(in srgb,var(--brand,var(--accent)) 68%,#1a1a18);border-color:color-mix(in srgb,var(--brand,var(--accent)) 68%,#1a1a18);transform:scale(1.05)}
+#jbar{justify-content:center}#jbar .jb-bk{padding:11px}#jbar svg{width:18px;height:18px;flex:none}
+#jbar button.on{transform:scale(1.05);border:1.5px solid #fff;box-shadow:0 10px 28px #0008}
 #jbar button.pop{animation:jbp .32s ease-out}@keyframes jbp{45%{transform:scale(1.14)}}
 #jbar button[hidden]{display:none}
 body:has(#jbar) #btt{display:none!important}`;
@@ -2137,7 +2136,7 @@ body:has(#jbar) #btt{display:none!important}`;
   ensure=()=>{if(typeof st==="undefined"||st.tab!=="rest"||!(st.view||st.web))return;const hr=document.querySelector("#app .hrow");if(!hr)return;
    let j=bar();if(j&&j.isConnected&&j.parentElement===hr.parentElement)return;if(j)j.remove();const p=hr.parentElement;
    j=document.createElement("div");j.id="jbar";
-   j.innerHTML='<button type="button" class="jb-bk" data-j="bk" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="jb-in" data-j="in">Restaurant Info</button><button type="button" data-j="sr">Search</button><button type="button" data-j="mn">Menu</button><i class="jbp"></i>';
+   j.innerHTML='<button type="button" class="jb-bk" data-j="bk" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="jb-in" data-j="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Restaurant Info</button><button type="button" data-j="sr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>Search</button><button type="button" data-j="mn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Menu</button><i class="jbp"></i>';
    p.appendChild(j);
    j.querySelector('[data-j="sr"]').hidden=!tgt("sr");j.querySelector('[data-j="mn"]').hidden=!tgt("mn");cur="";spy()};
  document.addEventListener("click",e=>{const b=e.target.closest("#jbar [data-j]");if(!b)return;e.preventDefault();const k=b.dataset.j;

@@ -487,6 +487,20 @@ async def sc_audit(pw, br, root, out):
     await page.wait_for_timeout(500)
     tp = await page.evaluate("""()=>{const p=document.getElementById('hpop'),h=document.querySelector('#app>h1:first-child+.sub'),b=document.querySelector('.hii');if(!p||!h||!b)return null;
       const r=p.getBoundingClientRect(),hb=h.getBoundingClientRect(),bb=b.getBoundingClientRect();return{l:r.left,r:r.right,t:r.top,b:r.bottom,hb:hb.bottom,bl:bb.right,w:innerWidth}}""")
+    if tp:
+        up, dn = tp["t"] - 26, tp["hb"] - tp["b"]
+        if abs(up - dn) > 1.5:
+            probs.append(("tip", "Search (i) tip", f"the tip is not centered in the solid header: {up:.1f}px above it, {dn:.1f}px below it"))
+    await page.click(".hii")
+    await page.wait_for_timeout(500)
+    if await page.query_selector("#hpop"):
+        probs.append(("tip", "Search (i) tip", "tapping the (i) again must close the tip"))
+    await page.click(".hii")
+    await page.wait_for_timeout(15600)
+    if await page.query_selector("#hpop"):
+        probs.append(("tip", "Search (i) tip", "the tip must close by itself after 15 seconds"))
+    await page.click(".hii")
+    await page.wait_for_timeout(500)
     if not tp:
         probs.append(("tip", "Search (i) tip", "the tip did not open"))
     else:

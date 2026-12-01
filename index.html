@@ -2194,19 +2194,19 @@ body:has(#jbar) #btt{display:none!important}`;
   tgt=k=>k==="sr"?document.querySelector("#app .sr"):k==="mn"?document.querySelector("#app #items .row[data-sid]")||document.querySelector("#app #items"):document.querySelector(".hrow"),
   set=k=>{cur=k;document.querySelectorAll("#jbar [data-j]").forEach(b=>b.classList.toggle("on",b.dataset.j===k))},
   top=()=>{const p=document.querySelector("#jbar .jbp");return p?p.offsetHeight:0},
-  spy=()=>{const j=bar();if(!j||Date.now()<lock)return;const line=top()+innerHeight*0.3,m=tgt("mn"),s=tgt("sr");let k="in";
-   if(m&&m.getBoundingClientRect().top<=line)k="mn";else if(s&&s.getBoundingClientRect().top<=line)k="sr";if(k!==cur||!j.querySelector(".on"))set(k)},
+  spy=()=>{const j=bar();if(!j||Date.now()<lock)return;const line=top()+innerHeight*0.3,s=tgt("sr");let k="";
+   if(s&&s.getBoundingClientRect().top<=line)k="sr";if(k!==cur)set(k)},
   ensure=()=>{if(typeof st==="undefined"||st.tab!=="rest"||!(st.view||st.web))return;const hr=document.querySelector("#app .hrow");if(!hr)return;
    let j=bar();if(j&&j.isConnected&&j.parentElement===hr.parentElement)return;if(j)j.remove();const p=hr.parentElement;
    j=document.createElement("div");j.id="jbar";
-   j.innerHTML='<button type="button" class="jb-bk" data-j="bk" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="jb-in" data-j="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Restaurant Info</button><button type="button" data-j="sr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>Search</button><button type="button" data-j="mn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Menu</button><i class="jbp"></i>';
+   j.innerHTML='<button type="button" class="jb-bk" data-j="bk" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-j="tp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>Back To Top</button><button type="button" data-j="sr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>Search</button><i class="jbp"></i>';
    p.appendChild(j);
-   j.querySelector('[data-j="sr"]').hidden=!tgt("sr");j.querySelector('[data-j="mn"]').hidden=!tgt("mn");cur="";spy()};
+   j.querySelector('[data-j="sr"]').hidden=!tgt("sr");cur="";spy()};
  document.addEventListener("click",e=>{const b=e.target.closest("#jbar [data-j]");if(!b)return;e.preventDefault();const k=b.dataset.j;
   if(k==="bk"){if(typeof backRest==="function")backRest();return}
+  if(k==="tp"){lock=Date.now()+900;set("");b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");go(0,matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth");return}
   lock=Date.now()+900;set(k);b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");
   const bh=matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
-  if(k==="in"){const t=document.getElementById("inf-t");if(t&&!t.classList.contains("open"))t.click();go(0,bh);return}
   const el=tgt(k),j=bar();if(!el||!j)return;
   /* Search also opens the keyboard (focus must happen inside the tap for iPhone to allow it) */
   const off=top()+10;

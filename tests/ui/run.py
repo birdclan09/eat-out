@@ -592,6 +592,20 @@ async def sc_audit(pw, br, root, out):
     if not await page.query_selector("#sheet.wiz"):
         probs.append(("profile", "Change Macro Goals", "the goals wizard did not open"))
     await page.evaluate("shClose&&shClose()")
+    # floating buttons on a restaurant page: Back, Back To Top, Search and nothing else; Back To Top really goes to the top
+    await page.evaluate("(()=>{const k=Object.keys(R).find(k=>R[k].n==='Rumbi Island Grill');st.tab='rest';st.view=k;render()})()")
+    await page.wait_for_timeout(1500)
+    jb = await page.evaluate("[...document.querySelectorAll('#jbar button')].filter(b=>!b.hidden).map(b=>b.textContent.trim()||b.getAttribute('aria-label'))")
+    if jb != ["Back", "Back To Top", "Search"]:
+        probs.append(("jump-bar", "Restaurant page buttons", f"expected Back, Back To Top, Search; found {jb}"))
+    else:
+        await page.evaluate("window.scrollTo(0,900);document.body.scrollTop=900;document.scrollingElement.scrollTop=900")
+        await page.wait_for_timeout(500)
+        await page.click("#jbar [data-j=tp]")
+        await page.wait_for_timeout(1300)
+        yy = await page.evaluate("Math.max(scrollY,document.body.scrollTop,document.scrollingElement.scrollTop)")
+        if yy > 4:
+            probs.append(("jump-bar", "Back To Top", f"still {yy:.0f}px down after tapping Back To Top"))
     # Restaurant info panel: Nutrition and Location sit in two matching boxes, each with its own centered button
     await page.evaluate("(()=>{const k=Object.keys(R).find(k=>R[k].n==='Rumbi Island Grill');st.tab='rest';st.view=k;render()})()")
     await page.wait_for_timeout(1200)

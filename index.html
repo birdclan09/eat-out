@@ -1173,7 +1173,7 @@ const TUT=[
  {t:"Welcome to Eat Out",b:`You've set health and nutrition goals. Then you need to eat out, want to, or get invited. Where should you go? What will fit your plan?<span class="tuans">Eat Out shows the restaurants near you and which meals fit <b>your</b> goals.</span>`,v:()=>`<img class="tuic" alt="" src="/icon.png?v=9">`},
  {t:"Set Your Goals",b:"Tell Eat Out what you're aiming for: calories, protein, carbs and fat, per meal or per day. Every menu is checked against them.",goals:1,
   v:()=>`<div class="tum"><div class="tuch"><span class="tup">Protein <b>40g+</b></span><span class="tuc">Carbs <b>≤ 45g</b></span><span class="tuf">Fat <b>≤ 20g</b></span></div><div class="tur"><span>Calories</span><b>≤ 600</b></div></div>`},
- {t:"Nearby",b:"Restaurants closest to you come first. The number shows how many menu items Eat Out has for that place. Swipe a row to act on it.",
+ {t:"Nearby",b:"Restaurants closest to you come first. The number shows how many menu items Eat Out has for that place. Swipe a row to act on it. Swipe right to start comparing, then tap others to add them.",
   v:()=>`<div class="tum"><div class="tur tunb"><span><b>Ming's Garden</b><small>0.3 mi · Chinese</small></span><span class="bd">42</span></div><div class="tusw"><span class="tuswg">Compare<i>→</i></span><span class="tuswr"><i>←</i>Favorite</span></div><div class="tulg"><span class="bd">#</span>= Number of Menu Items</div></div>`},
  {t:"Inside a Restaurant",b:"Each food is tagged by how well it fits your goals. Use Filter & Sort to rank them, and tap <b>+</b> to add a food to your meal.",
   v:()=>`<div class="tum">${[["Grilled Chicken Bowl","520 cal · 48g P","ok","✓ Fits"],["Orange Chicken","610 cal · 26g P","cl","~ Close"],["Fried Rice Combo","980 cal · 22g P","no","✗ Misses"]].map(([n,m,f,l])=>`<div class="tur tufd"><span><b>${n}</b><small>${m}</small><em class="fbad ${f}">${l}</em></span><i class="tuadd">+</i></div>`).join("")}</div>`},
@@ -1844,7 +1844,9 @@ function wire(){
     $("#fo").onclick=()=>{st.favOnly=!st.favOnly;try{localStorage.setItem("eo_fo",st.favOnly?"1":"")}catch(e){}syncSoon();draw(1)};
     $("#mo").onclick=()=>{st.menuOnly=!st.menuOnly;try{localStorage.setItem("eo_mo",st.menuOnly?"1":"")}catch(e){}syncSoon();draw(1)};
     $("#rl").querySelectorAll("[data-rfav]").forEach(b=>b.onclick=e=>{e.stopPropagation();const x=E[+b.dataset.rfav],on=toggleFavR(x.name,"");toast(on?"Added "+x.name+" to Favorites":"Removed "+x.name+" from Favorites");draw(1)});
-    $("#rl").querySelectorAll("[data-e]").forEach(r=>r.onclick=e=>{if(e.target.closest("[data-s],[data-rfav]"))return;open(E[+r.dataset.e])});
+    $("#rl").querySelectorAll("[data-e]").forEach(r=>r.onclick=e=>{if(e.target.closest("[data-s],[data-rfav]"))return;const x=E[+r.dataset.e];
+      /* Compare select mode: once one restaurant is picked, a tap adds or removes others instead of opening them */
+      if(st.cmp.length){if(x.has===0){toast("No menu to compare for "+x.name);return}cmpToggle(x);draw(1);return}open(x)});
     $("#rl").querySelectorAll("[data-s]").forEach(b=>b.onclick=e=>{e.stopPropagation();cmpToggle(E[+b.dataset.s]);draw(1)});
     if(layer){layer.clearLayers();L.circle([HOME.la,HOME.lo],{radius:st.rad,color:"#e8291c",weight:2,opacity:.75,fillColor:"#e8291c",fillOpacity:.06,dashArray:"6 6",interactive:false}).addTo(layer);L.marker([ME.la,ME.lo],{icon:icon(1,1),interactive:false}).addTo(layer);
      E.forEach(x=>{if(x.la==null||x.pc&&!st.pcOpen)return;const on=x.has>0,m=L.marker([x.la,x.lo],{icon:icon(on,0,cmpHas(x),x.has,x.name)}).addTo(layer);
@@ -1853,7 +1855,7 @@ function wire(){
       if(x.has!==0){const s=document.createElement("button");s.textContent=cmpHas(x)?"Remove from compare":"Add to compare";s.style.cssText=b.style.cssText+";margin-left:6px;background:#e5e7eb";s.onclick=()=>{cmpToggle(x);m.closePopup();draw(1)};d.appendChild(s)}
       m.on("click",()=>{const c=$("#pc");if(!c)return;c.innerHTML='<button class="x" aria-label="Close">×</button>';c.appendChild(d);c.querySelector(".x").onclick=()=>c.classList.remove("on");c.classList.add("on")})})}
     pts=E;placeLabels();
-    const cb=$("#cbar");cb.innerHTML=st.cmp.length?`<button id="cgo">Compare ${st.cmp.length} restaurant${st.cmp.length>1?"s":""} ›</button><button id="cclr">Deselect All</button>`:"";if(st.cmp.length){$("#cgo").onclick=()=>{st.cv=true;render()};$("#cclr").onclick=()=>{st.cmp=[];draw(1)}}};
+    const cb=$("#cbar");cb.innerHTML=st.cmp.length?`<button id="cgo">Compare ${st.cmp.length} restaurant${st.cmp.length>1?"s":""} ›</button><button id="cclr" aria-label="Cancel">Cancel</button>`:"";if(st.cmp.length){$("#cgo").onclick=()=>{st.cv=true;render()};$("#cclr").onclick=()=>{st.cmp=[];draw(1)}}};
    const scan=async()=>{const T=EA.filter(x=>!x.ok&&x.has==null).slice(0,30);let k=0;for(const x of T){if(my!==st.run)return;try{await hasMenu(x.name)}catch(e){break}if(++k%5===0&&my===st.run)draw()}if(my===st.run){const f=!st.nearOk;st.nearOk=1;if(k||f)draw()}};
    const load=(recenter=true,keep=false)=>{const q=++lq;lockOrd=false;if(!keep){st.near=null;st.nearOk=0}if(recenter)center(HOME.la,HOME.lo);draw();nearby(HOME.la,HOME.lo,st.rad).then(j=>{if(my!==st.run||q!==lq)return;st.near=j;lockOrd=false;clearTimeout(st.nrT);if(!st.nearOk)st.nrT=setTimeout(()=>{if(my===st.run&&q===lq&&!st.nearOk){st.nearOk=1;draw()}},3500);draw();lockOrd=true;scan()}).catch(e=>{if(my!==st.run||q!==lq)return;st.near={err:"Couldn't reach the map service ("+String(e&&e.message||e).slice(0,160)+"). Tap Refresh to try again."};draw()})};
    const goCity=async()=>{const q=$("#cq").value.trim();if(q.length<2)return;$("#cq").blur();toast("Finding “"+q+"”…");

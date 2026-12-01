@@ -189,7 +189,11 @@ const byImageSearchChecked = async (n, st, pick) => {
       if (tried >= 6) break; seen.add(x.img);
       const img = await getImg(x.img, 1500) || (x.thumb && await getImg(x.thumb, 1200)); if (!img) continue;
       tried++; img.why = "search:" + (x.host || "");
-      if (await pick(img)) return img;
+      if (await pick(img)) {
+        // A big original can't be stored for phones; the search's own small copy of the same picture is plenty for an icon.
+        if (img.b.length > 500000 && x.thumb) { const t = await getImg(x.thumb, 1200); if (t && t.b.length <= 500000) { t.why = img.why; return t; } }
+        return img;
+      }
     }
   }
   return null;
@@ -343,9 +347,9 @@ const bfGet = async (dom, type) => {
 // food photo, other business, or an abstract mark most people wouldn't know on its own, like KFC's three stripes)?
 // true / false ; null = couldn't check (no key, error, or a format the check can't read).
 const OWN = /^(site-logo|site-icon|favicon)$/;
-const LOGO_RULE = 6; // records made under an older rule are looked up again
+const LOGO_RULE = 7; // records made under an older rule are looked up again
 const canCheck = () => !!process.env.ANTHROPIC_API_KEY;
-const stale = r => canCheck() && r.ai !== LOGO_RULE && !((r.ai === 4 || r.ai === 5) && r.src !== "none");
+const stale = r => canCheck() && r.ai !== LOGO_RULE && !(r.ai >= 4 && r.src !== "none" && r.src !== "live"); // checked logos are kept; missing or unstored ones are looked up again
 async function looksRight(n, site, img, own) {
   if (!canCheck() || !img || !img.b) return { v: null, why: "no key" };
   const ct = String(img.ct || "").split(";")[0];

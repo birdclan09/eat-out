@@ -91,13 +91,24 @@ async function crawl(starts, t0) {
   return { cands, pages, host };
 }
 
-// Image search (SERPER_KEY = Google Images via serper.dev, or BRAVE_KEY = Brave image search). Returns [{title, img, thumb, host}],
+// Image search, cheapest first: BRIGHTDATA_KEY (+ BRIGHTDATA_ZONE, Bright Data SERP API, Google Images; 5,000 free a month),
+// then BRAVE_KEY (Brave image search), then SERPER_KEY (Google Images via serper.dev). Returns [{title, img, thumb, host}],
 // null when no key is set, and THROWS when the search service itself fails (out of credits, bad key, outage), so a failure
 // is never saved as "no photo for this item". If Serper fails and a Brave key is also set, Brave is tried.
 async function imgSearch(q) {
   const one = async (svc) => {
     const c = new AbortController(), tm = setTimeout(() => c.abort(), 8000);
     try {
+      if (svc === "brightdata") {
+        const u = "https://www.google.com/search?q=" + encodeURIComponent(q) + "&tbm=isch&gl=us&hl=en&brd_json=1";
+        const r = await fetch("https://api.brightdata.com/request", { method: "POST", signal: c.signal, headers: { Authorization: "Bearer " + process.env.BRIGHTDATA_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ zone: process.env.BRIGHTDATA_ZONE || "serp_api1", url: u, format: "raw" }) });
+        const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch (e) {}
+        const arr = j && (j.images || j.image_results || j.images_results);
+        if (!r.ok || !Array.isArray(arr)) throw new Error("Bright Data " + r.status + ": " + String((j && (j.message || j.error)) || t || "no image list").slice(0, 120));
+        const http = v => typeof v === "string" && /^https?:\/\//.test(v) ? v : "";
+        return arr.map(x => { const link = x.link || x.source_link || x.url || ""; let host = String(x.source || x.domain || ""); try { if (link) host = new URL(link).hostname; } catch (e) {}
+          return { title: x.title || x.image_alt || "", img: http(x.original_image) || http(x.image_url) || http(x.original) || http(x.image), thumb: http(x.image) || http(x.thumbnail), host: host.replace(/^www\./, ""), w: x.original_width || x.image_width, h: x.original_height || x.image_height }; }).filter(x => x.img);
+      }
       if (svc === "serper") {
         const r = await fetch("https://google.serper.dev/images", { method: "POST", signal: c.signal, headers: { "X-API-KEY": process.env.SERPER_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ q, num: 10, gl: "us" }) });
         const j = await r.json().catch(() => null);
@@ -110,7 +121,7 @@ async function imgSearch(q) {
       return j.results.map(x => { let host = ""; try { host = new URL(x.url).hostname.replace(/^www\./, ""); } catch (e) {} return { title: x.title || "", img: x.properties && x.properties.url, thumb: x.thumbnail && x.thumbnail.src, host }; });
     } catch (e) { throw e.name === "AbortError" ? new Error(svc + " timed out") : e; } finally { clearTimeout(tm); }
   };
-  const svcs = [process.env.SERPER_KEY && "serper", process.env.BRAVE_KEY && "brave"].filter(Boolean);
+  const svcs = [process.env.BRIGHTDATA_KEY && "brightdata", process.env.BRAVE_KEY && "brave", process.env.SERPER_KEY && "serper"].filter(Boolean);
   if (!svcs.length) return null;
   let err = null;
   for (const s of svcs) { try { return await one(s); } catch (e) { err = e; } }
@@ -162,36 +173,48 @@ async function findSite(name, near) {
 
 // Public: find photos for a restaurant's menu items by image search. Each item is searched once; results (and misses) are saved for every device.
 async function searchMode(b, res) {
+  const T0 = Date.now();
   const name = String(b.name || "").trim().slice(0, 100), id = norm(name);
   const items = [...new Set((Array.isArray(b.items) ? b.items : []).map(x => String(x || "").trim().slice(0, 120)).filter(Boolean))].slice(0, 400);
   if (!id || !items.length) return res.status(400).json({ error: "Missing restaurant name or items." });
-  if (!process.env.SERPER_KEY && !process.env.BRAVE_KEY) return res.status(200).json({ rec: null, note: "No image search key (SERPER_KEY or BRAVE_KEY) is set." });
-  const site = String(b.web || "").toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/^www\./, "");
+    const site = String(b.web || "").toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/^www\./, "");
   const { menus: all0 } = await readMenus(FILE);
   const cur = all0[id] || { name, p: {}, miss: {} }, now = Date.now();
   const todo = items.filter(it => { const k = norm(it); return !(cur.p || {})[k] && !((cur.miss || {})[k] && now - Date.parse(cur.miss[k]) < 30 * 864e5); }).slice(0, 40);
   if (!todo.length) return res.status(200).json({ rec: cur, searched: 0 });
-  const found = {}, miss = {}; let fails = 0, lastErr = "";
-  for (let i = 0; i < todo.length; i += 8) {
+  const found = {}, miss = {}; let fails = 0, lastErr = "", crawled = "";
+  // 1) The restaurant's own website first (free, official pictures). Read at most once every 30 days per restaurant.
+  if (site && !(cur.cr && now - Date.parse(cur.cr) < 30 * 864e5)) {
+    try {
+      const { cands } = await crawl(["https://www." + site, "https://" + site], Date.now() - 20000); // ~25 s budget
+      crawled = new Date().toISOString();
+      for (const it of todo) { let best = null, bs = 0; for (const c of cands) { const v = score(it, c.label); if (v > bs) { bs = v; best = c; } } if (best && bs >= 0.62) found[norm(it)] = best.url; }
+    } catch (e) {}
+  }
+  const left = todo.filter(it => !found[norm(it)]);
+  // 2) Image search for what the website didn't have.
+  if (!process.env.BRIGHTDATA_KEY && !process.env.BRAVE_KEY && !process.env.SERPER_KEY) left.length = 0;
+  for (let i = 0; i < left.length; i += 8) {
     // Stop early when the search service is failing (e.g. out of credits): nothing is marked as a miss, so these items are tried again later.
     if (fails >= 3 && !Object.keys(found).length) break;
-    await Promise.all(todo.slice(i, i + 8).map(async it => {
+    if (Date.now() - T0 > 42000) break; // stay inside the 60 s function limit; the rest are searched on the next open
+    await Promise.all(left.slice(i, i + 8).map(async it => {
       let list;
       try { list = await imgSearch(`${name} ${it}`); } catch (e) { fails++; lastErr = String(e.message || e); return; }
       const pk = pickImg(list, it, name, site);
       if (pk) found[norm(it)] = pk.u, found["~" + norm(it)] = pk.t; else miss[norm(it)] = new Date().toISOString();
     }));
   }
-  if (!Object.keys(found).length && !Object.keys(miss).length) return res.status(200).json({ rec: cur, searched: 0, error: "Image search failed: " + lastErr });
+  if (!Object.keys(found).length && !Object.keys(miss).length && !crawled) return res.status(200).json({ rec: cur, searched: 0, error: lastErr ? "Image search failed: " + lastErr : "No image search key is set." });
   let rec = null;
   for (let attempt = 0; attempt < 2; attempt++) {
     const { menus: all, sha } = await readMenus(FILE);
     const c = all[id] || { name, p: {}, miss: {} };
     const p = Object.assign({}, c.p || {}), th = Object.assign({}, c.th || {});
     for (const k in found) if (k[0] === "~") { if (found[k]) th[k.slice(1)] = found[k]; } else p[k] = found[k];
-    rec = { name: c.name || name, site: site || c.site || "", t: new Date().toISOString(), n: Object.keys(p).length, p, th, miss: Object.assign({}, c.miss || {}, miss), src: "search" };
+    rec = { name: c.name || name, site: site || c.site || "", t: new Date().toISOString(), n: Object.keys(p).length, p, th, miss: Object.assign({}, c.miss || {}, miss), src: "search", cr: crawled || c.cr || "" };
     all[id] = rec;
-    try { await writeMenus(all, sha, `Photos: ${name} (+${Object.keys(found).length / 2})`, FILE); break; } catch (e) { if (e.status === 409 && attempt === 0) continue; throw e; }
+    try { await writeMenus(all, sha, `Photos: ${name} (+${Object.keys(found).filter(k => k[0] !== "~").length})`, FILE); break; } catch (e) { if (e.status === 409 && attempt === 0) continue; throw e; }
   }
   return res.status(200).json({ rec, searched: todo.length, failed: fails, error: fails ? "Image search failed for " + fails + " item(s): " + lastErr : undefined });
 }

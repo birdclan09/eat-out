@@ -3108,7 +3108,7 @@
  "subway": {
   "name": "Subway",
   "site": "subway.com",
-  "t": "2026-11-29T21:11:15.489Z",
+  "t": "2026-12-01T00:20:44.221Z",
   "n": 46,
   "p": {
    "grilledchicken": "https://fastfoodnutrition.org/item-photos/full/176047891763942.png",
@@ -3207,7 +3207,8 @@
    "mayonnaisesandwich": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdVhfRa3AJbnvqL-BeuYAFkSxwM-sv4kQcsz8m3bNPCg&s=10"
   },
   "miss": {
-   "tomatoes3wheels": "2026-11-29T21:11:13.501Z"
+   "tomatoes3wheels": "2026-11-29T21:11:13.501Z",
+   "allamericanclubclubs": "2026-12-01T00:20:44.097Z"
   },
   "src": "search"
  },

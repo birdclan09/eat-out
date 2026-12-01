@@ -945,7 +945,11 @@ const PCS=(()=>{try{const o=JSON.parse(localStorage.getItem("eo_pcs2")||"{}"),t=
 const pcKey=x=>norm(x.name)+"|"+(+x.la).toFixed(4)+"|"+(+x.lo).toFixed(4),gWhy=x=>{const c=x.la!=null&&PCS[pcKey(x)];return!c?"":c.s==="closed"?"Google lists it as permanently closed.":c.s==="missing"?"Google has no listing for it at this spot.":""};
 // Your own call wins over Google's: OC[place] = "open" (it's still open) or "closed" (you marked it out of business). Synced with your app data.
 let OC=(()=>{try{return JSON.parse(localStorage.getItem("eo_oc")||"{}")||{}}catch(e){return{}}})();
-const ocOf=x=>x&&x.la!=null?OC[pcKey(x)]||"":"",ocSet=(x,v)=>{const k=pcKey(x);if(v)OC[k]=v;else delete OC[k];try{localStorage.setItem("eo_oc",JSON.stringify(OC))}catch(e){}syncSoon()},
+// Matched by name and position. The list's map sources can place the same restaurant a few meters apart, which changes the
+// exact key, so a saved choice also matches the same name within 150 m.
+const ocOf=x=>{if(!x||x.la==null)return"";const k=pcKey(x);if(OC[k])return OC[k];const n=norm(x.name)+"|";let best="",bd=150;
+  for(const q in OC){if(q.indexOf(n)!==0)continue;const[,la,lo]=q.split("|").map(Number);if(!isFinite(la)||!isFinite(lo))continue;
+   const dy=(la-x.la)*111320,dx=(lo-x.lo)*111320*Math.cos(x.la*Math.PI/180),dd=Math.hypot(dx,dy);if(dd<bd){bd=dd;best=OC[q]}}return best},ocSet=(x,v)=>{const k=pcKey(x),n=norm(x.name)+"|";Object.keys(OC).forEach(q=>{if(q!==k&&q.indexOf(n)===0){const[,la,lo]=q.split("|").map(Number);if(Math.hypot((la-x.la)*111320,(lo-x.lo)*111320*Math.cos(x.la*Math.PI/180))<150)delete OC[q]}});if(v)OC[k]=v;else delete OC[k];try{localStorage.setItem("eo_oc",JSON.stringify(OC))}catch(e){}syncSoon()},
  pcWhy=(x,elig)=>{const o=ocOf(x);return o==="open"?"":o==="closed"?"You marked it as out of business.":elig?gWhy(x):""},pcBad=x=>!!pcWhy(x,true);
 function ocDraw(el,x,elig){const w=pcWhy(x,elig),lk=document.getElementById("inf-ocl");
  if(lk&&!w){el.innerHTML="";lk.innerHTML=`<div class="oclk"><a href="#" data-oc="closed">Mark as out of business</a></div>`;const a=lk.querySelector("[data-oc]");a.onclick=e=>{e.preventDefault();e.stopPropagation();ocSet(x,"closed");toast("Marked as out of business. It moves to the bottom of the list.");ocDraw(el,x,elig)};return}

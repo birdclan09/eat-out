@@ -76,9 +76,9 @@ const logoCands = (html, base, n, top) => {
     }
   };
   imgs(head, "header");
-  imgs(html.slice(0, 120000), "page");
+  imgs(html.slice(Math.max(0, html.search(/<body\b/i)), Math.max(0, html.search(/<body\b/i)) + 300000), "page");
   if (top) {
-    const body = html.slice(Math.max(0, html.search(/<body\b/i)), 200000); let i = 0;
+    const bi = html.search(/<body\b/i), body = html.slice(Math.max(0, bi), Math.max(0, bi) + 600000); let i = 0;
     for (const m of body.matchAll(/<img\b[^>]*>/gi)) {
       const t = m[0], at = k => (t.match(new RegExp("\\s" + k + "\\s*=\\s*[\"']([^\"']*)", "i")) || [])[1] || "";
       const src = at("data-src") || at("data-lazy-src") || (at("srcset").split(",").pop() || "").trim().split(/\s+/)[0] || at("src");
@@ -93,6 +93,7 @@ const logoCands = (html, base, n, top) => {
     const g = [u.replace(/on([-_]?)dark/i, "on$1light"), u.replace(/([-_])white/i, "$1black"), u.replace(/([-_])white/i, "$1dark"), u.replace(/([-_])light/i, "$1dark"), u.replace(/([-_])(inverse|reversed?|knockout)/i, ""), u.replace(LIGHT, "")].filter(x => x !== u);
     out.splice(i, 0, ...g.map(x => ({ u: x, why: out[i].why + "-darkvariant" })));
   }
+  for (const c of out) if (/wixstatic\.com/.test(c.u)) c.u = c.u.replace(/,enc_avif/g, "").replace(/,blur_\d+/g, "").replace(/\/fill\/w_(\d+),h_(\d+)/, (m, w, h) => +w < 256 ? `/fill/w_${Math.round(256 * w / Math.max(w, h))},h_${Math.round(256 * h / Math.max(w, h))}` : m);
   const seen = new Set();
   return out.filter(c => c.u && !seen.has(c.u) && seen.add(c.u) && !/sprite|placeholder|loader|spinner|favicon|apple-touch|payment|visa|mastercard|doordash|ubereats|grubhub|yelp|facebook|instagram|google/i.test(c.u)).slice(0, 14);
 };
@@ -113,7 +114,7 @@ const logoFromSite = async (d, n, dbg, pick) => {
     try {
       const r = await timed(base, 5000, { headers: { Accept: "text/html" } });
       if (!r.ok) continue;
-      const html = (await r.text()).slice(0, 400000), c = logoCands(html, r.url || base, n, !!pick);
+      const html = (await r.text()).slice(0, 3000000), c = logoCands(html, r.url || base, n, !!pick);
       if (dbg) dbg.cands = c;
       let tried = 0;
       for (const x of c) {
@@ -377,7 +378,7 @@ const bfGet = async (dom, type) => {
 // food photo, other business, or an abstract mark most people wouldn't know on its own, like KFC's three stripes)?
 // true / false ; null = couldn't check (no key, error, or a format the check can't read).
 const OWN = /^(site-logo|site-icon|favicon)$/;
-const LOGO_RULE = 7; // records made under an older rule are looked up again
+const LOGO_RULE = 8; // records made under an older rule are looked up again
 const canCheck = () => !!process.env.ANTHROPIC_API_KEY;
 const stale = r => canCheck() && r.ai !== LOGO_RULE && !(r.ai >= 4 && r.src !== "none" && r.src !== "live"); // checked logos are kept; missing or unstored ones are looked up again
 async function looksRight(n, site, img, own) {

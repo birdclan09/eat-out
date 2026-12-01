@@ -1671,21 +1671,26 @@ const plCard=(j,box)=>{const p0=j.place,name=p0.name||"",RM=()=>matchMedia("(pre
   delete p._need;delete p._busy;if(!box.isConnected)return;
   if(tl[i]){const n=tileOf(p,i);n.onclick=tl[i].onclick;tl[i].replaceWith(n);tl[i]=n}if(cur===i)hours()};
  /* map */
- let m=null,big=null,dots=[];const pm=box.querySelector(".pm");
+ let m=null,big=null,dots=[],zIn=false,zt=0;const pm=box.querySelector(".pm");
  const view=fly=>{if(!m)return;const p=locs[cur];big.setLatLng([p.la,p.lo]);dots.forEach((d,i)=>{const on=cur>0&&i!==cur;d.setOpacity(on?1:0);const e=d.getElement();if(e)e.style.pointerEvents=on?"":"none"});
+  if(cur>0&&zIn){fly&&!RM()?m.flyTo([p.la,p.lo],15,{duration:.8}):m.setView([p.la,p.lo],15);return}
   let b;if(cur===0)b=p0.mi>0.05?L.latLngBounds([[p0.la,p0.lo],[HOME.la,HOME.lo]]):null;else b=L.latLngBounds(locs.map(o=>[o.la,o.lo]).concat([[HOME.la,HOME.lo]]));
   const o=cur?{paddingTopLeft:[34,66],paddingBottomRight:[34,30],maxZoom:15}:{paddingTopLeft:[30,62],paddingBottomRight:[30,30],maxZoom:15};
   if(fly&&!RM()){b?m.flyToBounds(b,{...o,duration:.6}):m.flyTo([p0.la,p0.lo],15,{duration:.6})}else{b?m.fitBounds(b,o):m.setView([p0.la,p0.lo],15)}};
  if(window.L&&pm){m=L.map(pm,{zoomControl:false,attributionControl:false});(st.pmx=st.pmx||[]).push(m);m.setView([p0.la,p0.lo],15);tiles().addTo(m);
   L.marker([HOME.la,HOME.lo],{icon:L.divIcon({className:"",html:'<div class="pin me"></div>',iconSize:[16,16],iconAnchor:[8,8]}),interactive:false}).addTo(m);
   if(N>1)dots=locs.map((o,i)=>{const d=L.marker([o.la,o.lo],{icon:plDot(i+1),opacity:0,zIndexOffset:-100}).addTo(m);d.on("click",()=>go(i));return d});
-  big=L.marker([p0.la,p0.lo],{icon:plPin(name),interactive:false,zIndexOffset:500}).addTo(m);view(false)}else if(pm)pm.style.display="none";
+  big=L.marker([p0.la,p0.lo],{icon:plPin(name),interactive:false,zIndexOffset:500}).addTo(m);view(false);
+  /* touching the map yourself cancels the automatic zoom-in */
+  m.on("dragstart",()=>clearTimeout(zt));pm.addEventListener("touchstart",()=>clearTimeout(zt),{passive:true})}else if(pm)pm.style.display="none";
  /* switching: the strip scrolls under your finger and snaps; the map, dots and hours follow the tile that lands */
- const setCur=i=>{if(i===cur)return;const was=cur;cur=i;box.querySelectorAll(".pl-dots i").forEach((d,k)=>d.classList.toggle("on",k===i));hours();view(was===0||i===0);need(i);need(i+1)};
+ const setCur=i=>{if(i===cur)return;const was=cur,wz=zIn;cur=i;zIn=false;clearTimeout(zt);box.querySelectorAll(".pl-dots i").forEach((d,k)=>d.classList.toggle("on",k===i));hours();view(was===0||i===0||wz);need(i);need(i+1);
+  /* after a few seconds on another location, zoom the map in on it */
+  if(i>0)zt=setTimeout(()=>{if(cur===i&&box.isConnected){zIn=true;view(true)}},3500)};
  const idxNow=()=>{const max=car.scrollWidth-car.clientWidth;if(car.scrollLeft>=max-4)return N-1;const w=tl[1].offsetLeft-tl[0].offsetLeft;return Math.max(0,Math.min(N-1,Math.round(car.scrollLeft/w)))};
  const go=i=>{if(!car||i<0||i>=N)return;car.scrollTo({left:Math.min(tl[i].offsetLeft-tl[0].offsetLeft,car.scrollWidth-car.clientWidth),behavior:RM()?"auto":"smooth"})};
  if(car){let tm=0;car.addEventListener("scroll",()=>{const i=idxNow();box.querySelectorAll(".pl-dots i").forEach((d,k)=>d.classList.toggle("on",k===i));clearTimeout(tm);tm=setTimeout(()=>setCur(idxNow()),90)},{passive:true})}
- hours();box._plGo=go;box._plFit=()=>{if(m)requestAnimationFrame(()=>{m.invalidateSize();view(false)})};if(N>1)need(1)};
+ hours();box._plGo=go;box._plMap=()=>m;box._plFit=()=>{if(m)requestAnimationFrame(()=>{m.invalidateSize();view(false)})};if(N>1)need(1)};
 const showPlace=(j,q,box0,tag)=>{if(box0&&j&&j.place)return plCard(j,box0);const box=box0||$("#pc");if(!box)return;const p=j.place,who=(HOME.label||"you").replace(/^from /,"");
  const hrs=p.hours?p.hours.split(/;\s*/).filter(Boolean).map(esc).join("<br>"):"";
  if(box0)box.innerHTML=plH(j,p,hrs,who,tag);else box.innerHTML=(box0?"":hdP("Nearest location"))+`<div class="supbox" style="margin:0"><div style="font-size:18px;font-weight:700">${esc(p.name)}</div><div class="mu" style="margin-top:2px">${p.addr?esc(p.addr):"Address not listed"} · ${Math.round(p.mi*10)/10} mi from ${esc(who)}</div>`+

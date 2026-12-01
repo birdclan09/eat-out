@@ -28,7 +28,7 @@ html.th-d{--bg:#161614;--card:#222220;--ink:#e9edf5;--mute:#98a2b3;--line:#37362
 html,body{margin:0;height:100%}
 @media (display-mode: standalone){html{height:auto;min-height:100lvh}body{min-height:100lvh}}
 body{background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,system-ui,sans-serif}
-#app{max-width:640px;margin:0 auto;min-height:100%;padding:calc(14px + env(safe-area-inset-top)) 14px calc(84px + env(safe-area-inset-bottom))}
+#app{max-width:640px;margin:0 auto;min-height:100%;padding:calc(30px + env(safe-area-inset-top)) 14px calc(84px + env(safe-area-inset-bottom))}
 h1{font-size:24px;margin:6px 0 2px}.sub{color:var(--mute);font-size:14px;margin-bottom:16px}
 .back{background:none;border:0;color:var(--tx);font-size:16px;padding:6px 0;margin-bottom:4px}
 .pg{display:flex;flex-direction:column;align-items:center;padding:18px 8px 12px;text-align:center}.spw{width:100vw;margin-left:calc(50% - 50vw);overflow:hidden}.plate{width:120px;height:120px;color:var(--tx)}.plate .orb{transform-origin:50px 50px;animation:eoSpin 3.2s linear infinite}@keyframes eoSpin{to{transform:rotate(360deg)}}
@@ -159,7 +159,7 @@ body.brand .hrow{box-shadow:0 6px 18px #0004}.pl-hr>div{flex:1;min-width:0}.pl-h
 .hrow:has(#inf-t.open) .hmenu~*{grid-column:3;grid-row:1}.hrow .hmenu{display:none!important}.hrow #inf-t>.av{border-radius:18px!important;width:76px!important;height:76px!important;min-width:76px!important;margin-right:14px!important}.hrow #inf-t>.av img{width:58px!important;height:58px!important}.hrow h1{display:flex;align-items:center}#mfab{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translate(-50%,24px);opacity:0;pointer-events:none;z-index:60;display:flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;border:1px solid #ffffff30;background:color-mix(in srgb,var(--brand,#2f5f9e) 55%,#1a1a1a);color:#fff;font:800 16px/1 inherit;font-family:inherit;box-shadow:0 8px 24px #0008;transition:opacity .2s,transform .2s}#mfab.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#mfab svg{width:20px;height:20px}.av.lg,.av{border-radius:12px!important}.av.lg img{border-radius:4px}.hb.rh{color:#e5484d!important}.rw>.hb.rh{order:-1;padding:6px 2px;margin-left:-6px}.crt svg{width:30px;height:30px;flex:none}.crt{gap:14px}html.th-l{--bg:#f8f4f1;--card:#fff;--ink:#1d1a1a;--mute:#6b6463;--line:#eee3df;--accent:#e8291c;--accent2:#fde6e3;--tx:#d0241a;--tab:#e8291c;--ol:#e8291c;--ol2:#fde6e3;--hb:#e8291c}
 
 html.th-l body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:var(--hb);z-index:9999}
-html.th-l #app>h1:first-child{background:var(--hb);color:#fff;margin:calc(-14px - env(safe-area-inset-top)) -14px 0;padding:calc(22px + env(safe-area-inset-top)) 18px 2px;font-size:30px}
+html.th-l #app>h1:first-child{background:var(--hb);color:#fff;margin:calc(-30px - env(safe-area-inset-top)) -14px 0;padding:calc(22px + env(safe-area-inset-top)) 18px 2px;font-size:30px}
 html.th-l #app>h1:first-child+.sub{background:var(--hb);color:#ffffffe0;margin:0 -14px 18px;padding:2px 18px 22px;border-radius:0 0 26px 26px;box-shadow:0 8px 20px -10px var(--hb)}
 html.th-l .sgo{background:var(--hb);box-shadow:0 4px 14px -4px var(--hb)}
 html.th-l[data-tab=rest] .sgo,html.th-l[data-tab=fav] .sgo{background:#2a6fd6;box-shadow:0 4px 14px -4px #2a6fd6}
@@ -187,7 +187,7 @@ html.th-d body::before,html.th-l body::before{content:"";position:fixed;left:0;r
 html.th-d body::before,html.th-l body::before{background:color-mix(in srgb,var(--bg) 14%,transparent);-webkit-backdrop-filter:saturate(170%) blur(14px);backdrop-filter:saturate(170%) blur(14px);box-shadow:none;transition:box-shadow .2s}html.scl.th-d body::before,html.scl.th-l body::before{box-shadow:0 .5px 0 #0000001a}html.th-d:not(.scl) body::before,html.th-l:not(.scl) body::before{background:var(--hb);-webkit-backdrop-filter:none;backdrop-filter:none}html.th-d:not(.scl) body.brand::before,html.th-l:not(.scl) body.brand::before{background:var(--brand,var(--hb))}
 /* At the top of a page there is no strip at all, so the red header runs cleanly up behind the clock; the frost appears once you scroll past it. */
 
-html.th-d #app>h1:first-child,html.th-l #app>h1:first-child{background:var(--hb);color:#fff;margin:calc(-14px - env(safe-area-inset-top)) -14px 0;padding:calc(22px + env(safe-area-inset-top)) 18px 2px;font-size:30px}
+html.th-d #app>h1:first-child,html.th-l #app>h1:first-child{background:var(--hb);color:#fff;margin:calc(-30px - env(safe-area-inset-top)) -14px 0;padding:calc(22px + env(safe-area-inset-top)) 18px 2px;font-size:30px}
 html.th-d #app>h1:first-child+.sub,html.th-l #app>h1:first-child+.sub{background:var(--hb);color:#ffffffe0;margin:0 -14px 18px;padding:2px 18px 22px;border-radius:0 0 26px 26px;box-shadow:0 8px 20px -10px var(--hb)}
 html.th-d .sgo,html.th-l .sgo,html.th-l[data-tab] .sgo{background:#2a6fd6;box-shadow:0 4px 14px -4px #2a6fd6}
 html.th-l .tabs button.on,html.th-d .tabs button.on{color:#e8291c}

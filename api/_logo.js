@@ -279,7 +279,7 @@ const live = async (req, res) => {
       const pj = await r.json(); out.placesStatus = r.status; out.hasKey = !!gk; if (pj.error) out.placesError = pj.error.message || pj.error.status;
       out.places = (pj.places || []).map(g => ({ name: g.displayName && g.displayName.text, web: g.websiteUri || "", match: sameName(n, g.displayName && g.displayName.text) }));
     } catch (e) { out.places = String(e); }
-    const st = req.query.site || await siteByName(n, ll[0], ll[1]); out.site = st;
+    const st = req.query.site || await siteByName(n, ll[0], ll[1]); out.site = st; out.siteSearch = await cap(siteBySearch(n, ll), 10000);
     if (st) {
       const pages = [];
       for (const base of [`https://${st}/`, `https://www.${st}/`]) {
@@ -499,7 +499,7 @@ module.exports = async (req, res) => {
       const n = String(q.n || "").trim().slice(0, 60), k = keyOf(n);
       if (k.length < 2) return res.status(400).json({ error: "Missing restaurant name." });
       const old = await recGet(k);
-      if (old && Date.now() - Date.parse(old.c) < YEAR && !stale(old)) return res.status(200).json({ rec: pubRec(old, 1) });
+      if (old && Date.now() - Date.parse(old.c) < YEAR && !stale(old) && !(q.d && !old.d && (old.src === "none" || old.src === "live"))) return res.status(200).json({ rec: pubRec(old, 1) });
       const rec = await resolve({ ...q, n }, old);
       await recSet(k, rec);
       return res.status(200).json({ rec: pubRec(rec, 1) });

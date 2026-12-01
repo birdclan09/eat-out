@@ -13,6 +13,7 @@ const privOn = u => db.configured() && u && u.id && u.id !== "owner-key";
 const PK = u => "pm:" + u.id;
 const readPriv = async u => (privOn(u) ? (await db.getJ(PK(u))) || {} : {});
 const writePriv = async (u, m) => { if (!privOn(u)) return; if (Object.keys(m).length) await db.setJ(PK(u), m); else await db.cmd("DEL", PK(u)); };
+const NN_PATH = "data/nonut.json";
 const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, "");
 const n = v => { const x = typeof v === "number" ? v : parseFloat(v); return Number.isFinite(x) && x >= 0 ? Math.round(x * 10) / 10 : null; };
 function clean(items) {
@@ -25,7 +26,7 @@ module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   if (!process.env.GITHUB_TOKEN) return req.method === "GET" ? res.status(200).json({ menus: {}, configured: false }) : res.status(501).json({ error: "GITHUB_TOKEN is not set on the server." });
   try {
-    if (req.method === "GET") { const { menus } = await readMenus(); let mine = null; try { const w = await require("./_auth").user(req); if (privOn(w)) mine = await readPriv(w); } catch (e) {} return res.status(200).json({ menus, configured: true, locked: !!process.env.EDIT_KEY, ...(mine ? { mine } : {}) }); }
+    if (req.method === "GET") { const { menus } = await readMenus(); let mine = null; try { const w = await require("./_auth").user(req); if (privOn(w)) mine = await readPriv(w); } catch (e) {} let nonut = {}; try { nonut = (await readMenus(NN_PATH)).menus || {}; } catch (e) {} return res.status(200).json({ menus, nonut, configured: true, locked: !!process.env.EDIT_KEY, ...(mine ? { mine } : {}) }); }
     if (req.method !== "POST") return res.status(405).json({ error: "Use GET or POST." });
     const _u = await require("./_auth").need(req, res); if (!_u) return;
     const b = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
@@ -35,6 +36,17 @@ module.exports = async (req, res) => {
     const now = new Date().toISOString(), ci = x => Math.max(0, Math.min(9999, parseInt(x, 10) || 0));
     const reply = (menus, priv, outId, extra) => res.status(200).json({ ok: true, id: outId, menu: menus[outId] || null, mine: priv[outId] || null, priv: !menus[outId] && !!priv[outId], ...(extra || {}) });
 
+    // "No nutrition published": anyone signed in can mark a restaurant that publishes no nutrition anywhere (shared with everyone),
+    // with the date checked and where it was checked. "nonut-clear" removes the mark (Re-check, or a menu was saved after all).
+    if (b.action === "nonut" || b.action === "nonut-clear") {
+      const url = /^https?:\/\//i.test(String(b.url || "").trim()) ? String(b.url).trim().slice(0, 400) : "";
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const { menus: nn, sha } = await readMenus(NN_PATH);
+        if (b.action === "nonut") nn[id] = { name, date: now, ...(url ? { url } : {}) }; else if (nn[id]) delete nn[id]; else return res.status(200).json({ ok: true, nonut: nn });
+        try { await writeMenus(nn, sha, (b.action === "nonut" ? "No nutrition published: " : "Cleared no-nutrition mark: ") + name, NN_PATH); return res.status(200).json({ ok: true, nonut: nn }); }
+        catch (e) { if (e.status !== 409 || attempt) throw e; }
+      }
+    }
     if (b.action === "delete") {
       // Your own private copy: anyone can delete it. The shared menu: owner only.
       const priv = await readPriv(_u);

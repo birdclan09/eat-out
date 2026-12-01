@@ -918,7 +918,7 @@ function lgGet(n){const c=lgLoad()[norm(String(n))];return c&&Date.now()-c.t<604
 let LGR=(()=>{try{return JSON.parse(localStorage.getItem("eo_lgr")||"{}")||{}}catch(e){return{}}})();const LGQ=[],LGA=new Set();let LGN=0;
 const lgrSave=()=>{try{localStorage.setItem("eo_lgr",JSON.stringify(LGR))}catch(e){}},
  lgRecUrl=n=>{const k=norm(String(n)),r=LGR[k];if(!r)return null;if(Date.now()-Date.parse(r.c)>31536e6)lgAsk(n);
-  if(r.src==="bf-symbol"||r.src==="bf-icon")return r.d?bfUrl(r.d,r.src.slice(3)):null;if(r.src==="own")return"/api/logo?k="+k+"&v="+r.v;if(r.src==="none")return"";return null},
+  if(r.src==="bf-symbol"||r.src==="bf-icon")return r.d?bfUrl(r.d,r.src.slice(3)):null;if(r.src==="own")return"/api/logo?lk="+k+"&v="+r.v;if(r.src==="none")return"";return null},
  lgParams=n=>{const k=norm(String(n)),d=domOf(n),w=wdOf(n);return"n="+encodeURIComponent(String(n).trim())+(d&&!BFX.test(d)?"&d="+encodeURIComponent(d):"")+(w?"&wd="+w:"")+(DOM[k]?"&b=1":"")+(typeof ME!=="undefined"&&ME&&ME.la?"&ll="+ME.la.toFixed(1)+","+ME.lo.toFixed(1):"")},
  lgAsk=n=>{const k=norm(String(n));if(k.length<2||LGA.has(k))return;LGA.add(k);LGQ.push(n);setTimeout(lgPump,0)},
  lgPump=()=>{while(LGN<2&&LGQ.length){const n=LGQ.shift();LGN++;fetch("/api/logo?r=1&"+lgParams(n)).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.rec){LGR[norm(String(n))]=j.rec;lgrSave();lgSwap(n)}}).catch(()=>{}).finally(()=>{LGN--;lgPump()})}},

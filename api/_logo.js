@@ -282,12 +282,12 @@ const live = async (req, res) => {
 // ---------- Shared, confirmed logos (one record per restaurant, re-checked once a year) ----------
 // Record (Upstash hash "logos", field = restaurant key): { n, src, d, v, c, skip, rp, why }
 //   src: "bf-symbol" / "bf-icon" (load from Brandfetch's CDN, which must not be copied), "own" (picture found by this app,
-//   saved once in Vercel Blob and served from /api/logo?k=<key>), or "none" (nothing usable: the app shows its letter tile).
+//   saved once in Vercel Blob and served from /api/logo?lk=<key>), or "none" (nothing usable: the app shows its letter tile).
 //   c = date checked; it is not looked up again for a year. skip = sources reported wrong (never used again for this place).
 //   rp = last "Report wrong logo"; one report per restaurant per week.
 // GET ?list=1          -> { logos: { key: record } } (all records, for phones to load at start)
 // GET ?r=1&n=&d=&wd=&b=&ll= -> the record, looked up first if missing or over a year old
-// GET ?k=<key>&v=      -> the saved picture (immutable; v changes when the logo changes)
+// GET ?lk=<key>&v=     -> the saved picture (immutable; v changes when the logo changes)
 // POST {report:1, n, d, wd, b, ll} (signed in) -> looks again, skipping the current source
 const db = require("./_db");
 let BL = null; try { BL = require("@vercel/blob"); } catch (e) {}
@@ -368,8 +368,8 @@ module.exports = async (req, res) => {
       res.setHeader("Cache-Control", "public, s-maxage=120, stale-while-revalidate=86400");
       return res.status(200).json({ logos: out });
     }
-    if (q.k) {
-      const k = keyOf(q.k), r = hasDb && await recGet(k);
+    if (q.lk) { // not "k": the /api/logo rewrite already sets k=logo
+      const k = keyOf(q.lk), r = hasDb && await recGet(k);
       if (!r || r.src !== "own" || !r.bk || !useBlob()) { res.setHeader("Cache-Control", "s-maxage=300"); return res.status(404).end(); }
       const hit = await blobGet(r.bk);
       if (!hit || !hit.b.length) { res.setHeader("Cache-Control", "s-maxage=300"); return res.status(404).end(); }

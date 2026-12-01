@@ -3303,8 +3303,8 @@
  "tacobell": {
   "name": "Taco Bell",
   "site": "tacobell.com",
-  "t": "2026-12-01T02:35:12.409Z",
-  "n": 40,
+  "t": "2026-12-01T02:35:25.124Z",
+  "n": 48,
   "p": {
    "softtacochicken": "https://www.tacobell.com/images/23470_new_cantina_chicken_soft_taco_269x269.jpg",
    "3cheesechickenflatbreadmelt": "https://www.tacobell.com/images/23499_new_3_cheese_chicken_flatbread_melt_269x269.jpg",
@@ -3345,11 +3345,27 @@
    "cheesybeanriceburrito": "https://www.tacobell.com/images/22283_cheesy_bean_and_rice_burrito_269x269.jpg",
    "nachosbellgrandebeef": "https://www.tacobell.com/images/22502_nachos_bellgrande_269x269.jpg",
    "enchirito": "https://amandascookin.com/wp-content/uploads/2012/10/taco-bell-enchirito-print-2-500x500.png",
-   "cheesydoublebeefburrito": "https://tacobellsmenus.com/wp-content/uploads/2026/01/FurryBurrito-295x300.webp"
+   "cheesydoublebeefburrito": "https://tacobellsmenus.com/wp-content/uploads/2026/01/FurryBurrito-295x300.webp",
+   "cinnabondelights2pack": "https://www.tacobell.com/images/30045_cinnabon_delights_12_pack_269x269.jpg",
+   "largenachofries": "https://www.tacobell.com/images/28095_nacho_fries_269x269.jpg",
+   "nachofries": "https://www.tacobell.com/images/28183_nacho_fries_large_269x269.jpg",
+   "chipotlesauce": "https://tacobellmenuu.us/wp-content/uploads/2025/12/Taco-Bell-Chipotle-Sauce-1024x576.webp",
+   "spicypotatosofttaco": "https://jessicainthekitchen.com/wp-content/uploads/2025/12/Spicy-Potato-Soft-Tacos_09-720x1080.jpg",
+   "avocadosalsaverdepacket": "https://tacbell.online/assets/food/images/products/23476_new_avocado_verde_salsa_sauce_packet_750x660.jpg",
+   "cheesyfiestapotatoes": "https://www.sidechef.com/recipe/4845b08a-f9d8-4be8-b0c1-b6220b0dc502.jpg?d=1408x1120",
+   "cinnamontwists": "https://copykat.com/wp-content/uploads/2023/03/Taco-Bell-Cinnamon-Twists-Pin-10.jpg"
   },
   "th": {
    "enchirito": "https://imgs.search.brave.com/57fI10xwJhJ9e31juidmE7HIVFL_q5nB7ej12L5QYBg/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9hbWFu/ZGFzY29va2luLmNv/bS93cC1jb250ZW50/L3VwbG9hZHMvMjAx/Mi8xMC90YWNvLWJl/bGwtZW5jaGlyaXRv/LXByaW50LTItNTAw/eDUwMC5wbmc",
-   "cheesydoublebeefburrito": "https://imgs.search.brave.com/UUF-Hcanos-od8tLSJD3E4a2At2DcEn4GMWZDATjh_k/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90YWNv/YmVsbHNtZW51cy5j/b20vd3AtY29udGVu/dC91cGxvYWRzLzIw/MjYvMDEvRnVycnlC/dXJyaXRvLTI5NXgz/MDAud2VicA"
+   "cheesydoublebeefburrito": "https://imgs.search.brave.com/UUF-Hcanos-od8tLSJD3E4a2At2DcEn4GMWZDATjh_k/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90YWNv/YmVsbHNtZW51cy5j/b20vd3AtY29udGVu/dC91cGxvYWRzLzIw/MjYvMDEvRnVycnlC/dXJyaXRvLTI5NXgz/MDAud2VicA",
+   "cinnabondelights2pack": "https://imgs.search.brave.com/Q_lUi9s6c-Jyp3sDvsN1D_KlsfSX3iTp2UTFxVn6mqs/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/dGFjb2JlbGwuY29t/L2ltYWdlcy8zMDA0/NV9jaW5uYWJvbl9k/ZWxpZ2h0c18xMl9w/YWNrXzI2OXgyNjku/anBn",
+   "largenachofries": "https://imgs.search.brave.com/a53OIspzS6XGhW42MTRloyv6UWPV_NaR0HWGFVwcQsw/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/dGFjb2JlbGwuY29t/L2ltYWdlcy8yODA5/NV9uYWNob19mcmll/c18yNjl4MjY5Lmpw/Zw",
+   "nachofries": "https://imgs.search.brave.com/vgiionZ-q8IVpkGaW68SwoicDO8PhqFwJ-Zlwm0C7n8/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/dGFjb2JlbGwuY29t/L2ltYWdlcy8yODE4/M19uYWNob19mcmll/c19sYXJnZV8yNjl4/MjY5LmpwZw",
+   "chipotlesauce": "https://imgs.search.brave.com/Hf008QQFyrJBQshPoJ7p8FISNV_fPtqROZsKBvVj_Vk/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90YWNv/YmVsbG1lbnV1LnVz/L3dwLWNvbnRlbnQv/dXBsb2Fkcy8yMDI1/LzEyL1RhY28tQmVs/bC1DaGlwb3RsZS1T/YXVjZS0xMDI0eDU3/Ni53ZWJw",
+   "spicypotatosofttaco": "https://imgs.search.brave.com/dW9ud8wVGOdiHZgHqBoD8-fdUtY8S6ocyxT9Um3l_XE/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9qZXNz/aWNhaW50aGVraXRj/aGVuLmNvbS93cC1j/b250ZW50L3VwbG9h/ZHMvMjAyNS8xMi9T/cGljeS1Qb3RhdG8t/U29mdC1UYWNvc18w/OS03MjB4MTA4MC5q/cGc",
+   "avocadosalsaverdepacket": "https://imgs.search.brave.com/sIms3ZNmgh9dNAjwNe9LxmKqJBD59ZDg5K3V5KbmwQg/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90YWNi/ZWxsLm9ubGluZS9h/c3NldHMvZm9vZC9p/bWFnZXMvcHJvZHVj/dHMvMjM0NzZfbmV3/X2F2b2NhZG9fdmVy/ZGVfc2Fsc2Ffc2F1/Y2VfcGFja2V0Xzc1/MHg2NjAuanBn",
+   "cheesyfiestapotatoes": "https://imgs.search.brave.com/pkm3egBpR1pteoc4rkqxNh1EZsUf-NiXrtdCNa2O0Ic/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/c2lkZWNoZWYuY29t/L3JlY2lwZS80ODQ1/YjA4YS1mOWQ4LTRi/ZTgtYjBjMS1iNjIy/MGIwZGM1MDIuanBn/P2Q9MTQwOHgxMTIw",
+   "cinnamontwists": "https://imgs.search.brave.com/4QXdjlng0SFcOaOI6zFmrZgLzw0F1Rpul3QX7-gP4dc/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9jb3B5/a2F0LmNvbS93cC1j/b250ZW50L3VwbG9h/ZHMvMjAyMy8wMy9U/YWNvLUJlbGwtQ2lu/bmFtb24tVHdpc3Rz/LVBpbi0xMC5qcGc"
   },
   "miss": {},
   "src": "search",

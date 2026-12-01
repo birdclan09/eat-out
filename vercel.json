@@ -28,7 +28,7 @@
       "maxDuration": 10
     },
     "api/media.js": {
-      "maxDuration": 60
+      "maxDuration": 120
     }
   },
   "git": {

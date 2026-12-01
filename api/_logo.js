@@ -167,6 +167,33 @@ const siteByName = async (n, la, lo) => {
   return "";
 };
 const STOCK = /(shutterstock|istockphoto|gettyimages|alamy|dreamstime|123rf|depositphotos|vecteezy|freepik|pinterest|etsy|amazon|ebay|redbubble|teepublic)/i;
+// With the AI check (pick): a real web image search for the logo. Every result that names the restaurant is a candidate and the
+// check decides, trying up to 6 per search; a second search adds the website. Without the check, the strict rules below.
+const byImageSearchChecked = async (n, st, pick) => {
+  const qs = [n + " logo", st ? n + " " + st + " logo" : n + " restaurant logo"], seen = new Set(), base = st ? st.split(".").slice(-2).join(".") : "";
+  for (const q of qs) {
+    let list = null;
+    try { list = await require("./_photos").imgSearch(q); } catch (e) { list = null; }
+    if (!list || !list.length) continue;
+    const scored = list.map(x => {
+      if (!x.img || seen.has(x.img) || STOCK.test(x.host || "")) return null;
+      const host = String(x.host || "").toLowerCase(), mine = base && host.endsWith(base);
+      if (!mine && !sameName(n, (x.title || "") + " " + host.replace(/\W/g, " "))) return null;
+      if (x.w && x.h && (x.w / x.h > 2.5 || x.w / x.h < 0.4)) return null;
+      let v = (mine ? 3 : 0) + (/logo/i.test((x.title || "") + " " + x.img) ? 2 : 0) + (/\.png|\.svg|\.webp/i.test(x.img) ? 0.5 : 0);
+      if (x.w && x.h) v += Math.min(x.w, x.h) < 100 ? -1.5 : 0;
+      return { x, v };
+    }).filter(Boolean).sort((a, b) => b.v - a.v);
+    let tried = 0;
+    for (const { x } of scored) {
+      if (tried >= 6) break; seen.add(x.img);
+      const img = await getImg(x.img, 1500) || (x.thumb && await getImg(x.thumb, 1200)); if (!img) continue;
+      tried++; img.why = "search:" + (x.host || "");
+      if (await pick(img)) return img;
+    }
+  }
+  return null;
+};
 const byImageSearch = async n => {
   let list = null;
   try { list = await require("./_photos").imgSearch(n + " restaurant logo"); } catch (e) { list = null; }
@@ -316,9 +343,9 @@ const bfGet = async (dom, type) => {
 // food photo, other business, or an abstract mark most people wouldn't know on its own, like KFC's three stripes)?
 // true / false ; null = couldn't check (no key, error, or a format the check can't read).
 const OWN = /^(site-logo|site-icon|favicon)$/;
-const LOGO_RULE = 5; // records made under an older rule are looked up again
+const LOGO_RULE = 6; // records made under an older rule are looked up again
 const canCheck = () => !!process.env.ANTHROPIC_API_KEY;
-const stale = r => canCheck() && r.ai !== LOGO_RULE && !(r.ai === 4 && r.src !== "none");
+const stale = r => canCheck() && r.ai !== LOGO_RULE && !((r.ai === 4 || r.ai === 5) && r.src !== "none");
 async function looksRight(n, site, img, own) {
   if (!canCheck() || !img || !img.b) return { v: null, why: "no key" };
   const ct = String(img.ct || "").split(";")[0];
@@ -345,7 +372,10 @@ async function ownFind(n, st, wd, ll, skip, accept) {
   let si = null;
   if (st && ok("site-icon")) { si = await cap(fromSite(st, 256), 10000); if (si && si.w >= 256 && (r = await A(si, "site-icon"))) return r; }
   if (ok("wikidata")) { const q = wd || await cap(wdByName(n), 5000); if (q && (r = await A(await cap(fromWikidata(q), 8000), "wikidata"))) return r; }
-  if (ok("image-search") && (r = await A(await cap(byImageSearch(n), 14000), "image-search"))) return r;
+  if (ok("image-search")) {
+    if (canCheck()) { const x = await cap(byImageSearchChecked(n, st, img => accept(img, "image-search")), 50000); if (x) return { img: x, id: "image-search" }; }
+    else if ((r = await A(await cap(byImageSearch(n), 14000), "image-search"))) return r;
+  }
   if (si && si.w < 256 && (r = await A(si, "site-icon"))) return r;
   if (st && ok("favicon") && (r = await A(await cap(getImg(`https://www.google.com/s2/favicons?domain=${st}&sz=256`, 1200), 6000), "favicon"))) return r;
   return null;
@@ -362,7 +392,7 @@ async function resolve(q, old) {
   // Each candidate must pass the AI check. Brandfetch pictures that can't be checked are not used (its icon can be a promo or a
   // placeholder); the app's own finds are used unchecked only when the check can't run. Out of time: take what's left unchecked.
   const accept = async (img, id) => {
-    if (!ai || Date.now() - T0 > 40000) { chk.push(id + ":unchecked"); return !id.startsWith("bf-") || !ai; }
+    if (!ai || Date.now() - T0 > 95000) { chk.push(id + ":unchecked"); return !ai || OWN.test(id); }
     const c = await looksRight(n, st, img, OWN.test(id)); chk.push(id + ":" + (c.v === true ? "yes" : c.v === false ? "no" : "?") + " " + c.why);
     if (c.v === false) { rej.push(id); return false; } return c.v === true || !id.startsWith("bf-");
   };

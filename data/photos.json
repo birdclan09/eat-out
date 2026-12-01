@@ -3513,5 +3513,44 @@
    "tomato": "2026-11-30T04:49:15.407Z"
   },
   "src": "search"
+ },
+ "cucina": {
+  "name": "Cucina",
+  "site": "cucinadeli.com",
+  "t": "2026-12-01T00:17:50.968Z",
+  "n": 0,
+  "p": {},
+  "th": {},
+  "miss": {
+   "rosaalfredo": "2026-12-01T00:17:50.639Z",
+   "caramelizedpeargorgonzolaravioli": "2026-12-01T00:17:50.641Z",
+   "spinachandricottaravioli": "2026-12-01T00:17:50.644Z",
+   "tomatobasilcookingsauce": "2026-12-01T00:17:50.646Z",
+   "tomatobasilorganicpastasauce": "2026-12-01T00:17:50.647Z",
+   "butternutsquashravioli": "2026-12-01T00:17:50.648Z",
+   "gnocchi": "2026-12-01T00:17:50.652Z",
+   "trufflealfredo": "2026-12-01T00:17:50.655Z",
+   "italianpastasauceformaggio": "2026-12-01T00:17:50.711Z",
+   "quesocheesedipwithjalapenos": "2026-12-01T00:17:50.712Z",
+   "tomatobasil": "2026-12-01T00:17:50.714Z",
+   "lavodkacookingsauce": "2026-12-01T00:17:50.714Z",
+   "garlicmarinarasauce": "2026-12-01T00:17:50.715Z",
+   "marinara": "2026-12-01T00:17:50.716Z",
+   "quesocheesedip": "2026-12-01T00:17:50.716Z",
+   "lapizzacookingsauce": "2026-12-01T00:17:50.718Z",
+   "tomatovodkasauce": "2026-12-01T00:17:50.767Z",
+   "puttanescasauce": "2026-12-01T00:17:50.770Z",
+   "marinarafradiavolo": "2026-12-01T00:17:50.771Z",
+   "arrabbiata": "2026-12-01T00:17:50.772Z",
+   "polenta": "2026-12-01T00:17:50.772Z",
+   "marinarawithmerlot": "2026-12-01T00:17:50.775Z",
+   "gnocchiwithtomato": "2026-12-01T00:17:50.776Z",
+   "tuscanypumpkinpastasauce": "2026-12-01T00:17:50.777Z",
+   "lowfatitaliandressing": "2026-12-01T00:17:50.828Z",
+   "bruschettaeggplantredpepper": "2026-12-01T00:17:50.831Z",
+   "bruschettaolivemedley": "2026-12-01T00:17:50.833Z",
+   "bruschettasundriedtomatoes": "2026-12-01T00:17:50.836Z"
+  },
+  "src": "search"
  }
 }

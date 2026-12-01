@@ -280,7 +280,8 @@ const live = async (req, res) => {
 };
 
 // ---------- Shared, confirmed logos (one record per restaurant, re-checked once a year) ----------
-// Record (Upstash hash "logos", field = restaurant key): { n, src, d, v, c, skip, rp, why }
+// Record (Upstash hash "logos", field = restaurant key): { n, src, d, v, c, skip, rp, why, ai, rej }
+//   ai = rule version the AI check ran under (0 = not checked); rej = candidates the check turned down.
 //   src: "bf-symbol" / "bf-icon" (load from Brandfetch's CDN, which must not be copied), "own" (picture found by this app,
 //   saved once in Vercel Blob and served from /api/logo?lk=<key>), or "none" (nothing usable: the app shows its letter tile).
 //   c = date checked; it is not looked up again for a year. skip = sources reported wrong (never used again for this place).
@@ -300,22 +301,45 @@ async function blobGet(k) { for (const a of accs()) { try { const r = await BL.g
 async function blobPut(k, b, ct) { for (const a of accs()) { try { await BL.put(k, b, { access: a, addRandomSuffix: false, allowOverwrite: true, contentType: ct, cacheControlMaxAge: 31536000 }); ACC = a; return true; } catch (e) {} } return false; }
 const recGet = async k => { const v = await db.cmd("HGET", "logos", k); try { return v ? JSON.parse(v) : null; } catch (e) { return null; } };
 const recSet = (k, r) => db.cmd("HSET", "logos", k, JSON.stringify(r));
-// Does Brandfetch have this type of logo for the domain? 404 = no. Other errors = can't tell: assume yes (the phone falls back if it fails).
-const bfHas = async (dom, type) => {
+// Brandfetch picture for the domain: { b, ct } ; null = 404 (none) ; "err" = couldn't tell.
+const bfGet = async (dom, type) => {
   try { const r = await timed(`https://cdn.brandfetch.io/domain/${encodeURIComponent(dom)}/w/192/h/192/fallback/404/${type}?c=${process.env.BRANDFETCH_CLIENT_ID || "1idV1osLGLw2CjgZvWv"}`, 6000);
-    if (r.status === 404) return false; if (!r.ok) return true;
-    const ct = r.headers.get("content-type") || "", b = Buffer.from(await r.arrayBuffer()); return /^image\//.test(ct) && b.length > 300; } catch (e) { return true; }
+    if (r.status === 404) return null; if (!r.ok) return "err";
+    const ct = (r.headers.get("content-type") || "").split(";")[0], b = Buffer.from(await r.arrayBuffer()); return /^image\//.test(ct) && b.length > 300 ? { b, ct } : null; } catch (e) { return "err"; }
 };
+// AI check before a logo is saved for a year: is this picture the restaurant's recognizable logo (not an ad, placeholder,
+// food photo, other business, or an abstract mark most people wouldn't know on its own, like KFC's three stripes)?
+// true / false ; null = couldn't check (no key, error, or a format the check can't read).
+const LOGO_RULE = 2; // records made under an older rule are looked up again
+const canCheck = () => !!process.env.ANTHROPIC_API_KEY;
+async function looksRight(n, site, img) {
+  if (!canCheck() || !img || !img.b) return null;
+  const ct = String(img.ct || "").split(";")[0];
+  if (!/^image\/(png|jpeg|gif|webp)$/.test(ct) || img.b.length > 4e6) return null;
+  const c = new AbortController(), tm = setTimeout(() => c.abort(), 15000);
+  try {
+    const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", signal: c.signal, headers: { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+      body: JSON.stringify({ model: process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5", max_tokens: 150, messages: [{ role: "user", content: [
+        { type: "image", source: { type: "base64", media_type: ct, data: img.b.toString("base64") } },
+        { type: "text", text: `This picture was found as the logo for the restaurant "${String(n).slice(0, 80)}"${site ? " (website " + site + ")" : ""}. It will be shown as a small square app icon next to the restaurant's name.
+Is it this restaurant's own logo that a typical customer would recognize as that restaurant (its logo, wordmark, or well-known emblem)?
+Answer false if it is an ad or promotion, a food or store photo, a placeholder or question mark, a generic icon, a different business, blank or unreadable, or an abstract shape most customers would not recognize on its own.
+Reply with ONLY compact JSON: {"logo":true,"reason":"short"}` }] }] }) });
+    const j = await r.json().catch(() => null), t = j && (j.content || []).filter(x => x.type === "text").map(x => x.text).join("");
+    const m = r.ok && t && t.match(/\{[\s\S]*\}/); if (!m) return null;
+    const o = JSON.parse(m[0]); return o.logo === true ? true : o.logo === false ? false : null;
+  } catch (e) { return null; } finally { clearTimeout(tm); }
+}
 // The app's own finder, in order of quality; each step has an id so a wrong one can be skipped next time.
-async function ownFind(n, st, wd, ll, skip) {
-  const ok = id => !skip.includes(id);
-  if (st && ok("site-logo")) { const x = await cap(logoFromSite(st, n), 10000); if (x) return { img: x, id: "site-logo" }; }
+async function ownFind(n, st, wd, ll, skip, accept) {
+  const ok = id => !skip.includes(id), A = async (x, id) => x && (await accept(x, id)) ? { img: x, id } : null; let r;
+  if (st && ok("site-logo") && (r = await A(await cap(logoFromSite(st, n), 10000), "site-logo"))) return r;
   let si = null;
-  if (st && ok("site-icon")) { si = await cap(fromSite(st, 256), 10000); if (si && si.w >= 256) return { img: si, id: "site-icon" }; }
-  if (ok("wikidata")) { const q = wd || await cap(wdByName(n), 5000); const x = q ? await cap(fromWikidata(q), 8000) : null; if (x) return { img: x, id: "wikidata" }; }
-  if (ok("image-search")) { const x = await cap(byImageSearch(n), 14000); if (x) return { img: x, id: "image-search" }; }
-  if (si) return { img: si, id: "site-icon" };
-  if (st && ok("favicon")) { const x = await cap(getImg(`https://www.google.com/s2/favicons?domain=${st}&sz=256`, 1200), 6000); if (x) return { img: x, id: "favicon" }; }
+  if (st && ok("site-icon")) { si = await cap(fromSite(st, 256), 10000); if (si && si.w >= 256 && (r = await A(si, "site-icon"))) return r; }
+  if (ok("wikidata")) { const q = wd || await cap(wdByName(n), 5000); if (q && (r = await A(await cap(fromWikidata(q), 8000), "wikidata"))) return r; }
+  if (ok("image-search") && (r = await A(await cap(byImageSearch(n), 14000), "image-search"))) return r;
+  if (si && si.w < 256 && (r = await A(si, "site-icon"))) return r;
+  if (st && ok("favicon") && (r = await A(await cap(getImg(`https://www.google.com/s2/favicons?domain=${st}&sz=256`, 1200), 6000), "favicon"))) return r;
   return null;
 }
 async function resolve(q, old) {
@@ -325,13 +349,21 @@ async function resolve(q, old) {
   if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)) d = "";
   const wd = /^Q\d+$/.test(String(q.wd || "")) ? q.wd : "";
   const st = d || (old && old.d) || await cap(siteByName(n, ll[0], ll[1]), 6000) || "";
-  const rec = { n, d: st, c: new Date().toISOString(), skip, rp: old && old.rp || "", v: Date.now() };
+  const rej = [], ai = canCheck() ? LOGO_RULE : 0, T0 = Date.now();
+  const rec = { n, d: st, c: new Date().toISOString(), skip, rp: old && old.rp || "", v: Date.now(), ai, rej };
+  // Each candidate must pass the AI check (when it can run). Out of time: take what's left unchecked rather than nothing.
+  const accept = async (img, id) => { if (!ai || Date.now() - T0 > 40000) return true; const v = await looksRight(n, st, img); if (v === false) { rej.push(id); return false; } return true; };
   // Brandfetch only for known brands (listed in the app, or a Wikidata brand): for small places it just has the site's tiny icon.
+  // Its square "icon" (the brand's social avatar) is usually the most recognizable, but can be a promo or a placeholder; the check catches those.
   if (st && !SOCIAL.test(st) && (q.b || wd || await cap(wdByName(n), 5000))) {
     const dom = st.split(".").slice(-2).join(".");
-    for (const t of ["symbol", "icon"]) if (!skip.includes("bf-" + t) && await bfHas(dom, t)) return { ...rec, src: "bf-" + t, d: dom, why: "brandfetch" };
+    for (const t of ai ? ["icon", "symbol"] : ["symbol", "icon"]) {
+      if (skip.includes("bf-" + t)) continue;
+      const g = await bfGet(dom, t); if (!g) continue;
+      if (g === "err" || await accept(g, "bf-" + t)) return { ...rec, src: "bf-" + t, d: dom, why: "brandfetch" };
+    }
   }
-  const f = await ownFind(n, st, wd, ll, skip);
+  const f = await ownFind(n, st, wd, ll, skip, accept);
   if (f && useBlob()) {
     const ext = /svg/.test(f.img.ct) ? "svg" : /png/.test(f.img.ct) ? "png" : /webp/.test(f.img.ct) ? "webp" : "jpg";
     const bk = `logo/${k}-${rec.v}.${ext}`;
@@ -364,7 +396,7 @@ module.exports = async (req, res) => {
     if (q.list) {
       if (!hasDb) { res.setHeader("Cache-Control", "no-store"); return res.status(200).json({ logos: {} }); }
       const a = await db.cmd("HGETALL", "logos") || [], out = {};
-      for (let i = 0; i + 1 < a.length; i += 2) { try { out[a[i]] = pubRec(JSON.parse(a[i + 1])); } catch (e) {} }
+      for (let i = 0; i + 1 < a.length; i += 2) { try { const r = JSON.parse(a[i + 1]); if (canCheck() && r.ai !== LOGO_RULE) continue; out[a[i]] = pubRec(r); } catch (e) {} } // older-rule records are left out so phones ask again
       res.setHeader("Cache-Control", "public, s-maxage=120, stale-while-revalidate=86400");
       return res.status(200).json({ logos: out });
     }
@@ -383,7 +415,7 @@ module.exports = async (req, res) => {
       const n = String(q.n || "").trim().slice(0, 60), k = keyOf(n);
       if (k.length < 2) return res.status(400).json({ error: "Missing restaurant name." });
       const old = await recGet(k);
-      if (old && Date.now() - Date.parse(old.c) < YEAR) return res.status(200).json({ rec: pubRec(old) });
+      if (old && Date.now() - Date.parse(old.c) < YEAR && !(canCheck() && old.ai !== LOGO_RULE)) return res.status(200).json({ rec: pubRec(old) });
       const rec = await resolve({ ...q, n }, old);
       await recSet(k, rec);
       return res.status(200).json({ rec: pubRec(rec) });

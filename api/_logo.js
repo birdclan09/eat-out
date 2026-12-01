@@ -99,13 +99,14 @@ const onDark = img => {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100"><rect width="100" height="100" fill="#1f1f1d"/><image x="10" y="10" width="80" height="80" preserveAspectRatio="xMidYMid meet" href="data:${img.ct.split(";")[0]};base64,${img.b.toString("base64")}" xlink:href="data:${img.ct.split(";")[0]};base64,${img.b.toString("base64")}"/></svg>`;
   return { b: Buffer.from(svg), ct: "image/svg+xml", w: 0, why: (img.why || "") + "-ondark" };
 };
-const logoFromSite = async (d, n, dbg) => {
+const logoFromSite = async (d, n, dbg, pick) => {
   for (const base of [`https://${d}/`, `https://www.${d}/`]) {
     try {
       const r = await timed(base, 5000, { headers: { Accept: "text/html" } });
       if (!r.ok) continue;
       const html = (await r.text()).slice(0, 400000), c = logoCands(html, r.url || base, n);
       if (dbg) dbg.cands = c;
+      let tried = 0;
       for (const x of c) {
         const img = await getImg(x.u, 300);
         if (!img) continue;
@@ -113,7 +114,11 @@ const logoFromSite = async (d, n, dbg) => {
         if (img.w && img.w < 48) continue;
         img.why = x.why;
         const light = /svg/.test(img.ct) ? svgIsLight(img.b.toString("utf8")) : /(on[-_]?dark|[-_]white|[-_]inverse|[-_]reversed?|[-_]knockout)(?=[-_.])/i.test(x.u);
-        return light ? onDark(img) : img;
+        const out = light ? onDark(img) : img;
+        // With a check, a rejected candidate (a food photo marked as the logo) moves on to the next one instead of ending the step.
+        if (!pick) return out;
+        if (++tried > 4) return null;
+        if (await pick(out)) return out;
       }
       return null;
     } catch (e) {}
@@ -310,9 +315,11 @@ const bfGet = async (dom, type) => {
 // AI check before a logo is saved for a year: is this picture the restaurant's recognizable logo (not an ad, placeholder,
 // food photo, other business, or an abstract mark most people wouldn't know on its own, like KFC's three stripes)?
 // true / false ; null = couldn't check (no key, error, or a format the check can't read).
-const LOGO_RULE = 4; // records made under an older rule are looked up again
+const OWN = /^(site-logo|site-icon|favicon)$/;
+const LOGO_RULE = 5; // records made under an older rule are looked up again
 const canCheck = () => !!process.env.ANTHROPIC_API_KEY;
-async function looksRight(n, site, img) {
+const stale = r => canCheck() && r.ai !== LOGO_RULE && !(r.ai === 4 && r.src !== "none");
+async function looksRight(n, site, img, own) {
   if (!canCheck() || !img || !img.b) return { v: null, why: "no key" };
   const ct = String(img.ct || "").split(";")[0];
   if (!/^image\/(png|jpeg|gif|webp)$/.test(ct) || img.b.length > 4e6) return { v: null, why: "format " + ct };
@@ -322,8 +329,9 @@ async function looksRight(n, site, img) {
       body: JSON.stringify({ model: process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5", max_tokens: 150, messages: [{ role: "user", content: [
         { type: "image", source: { type: "base64", media_type: ct, data: img.b.toString("base64") } },
         { type: "text", text: `This picture was found as the logo for the restaurant "${String(n).slice(0, 80)}"${site ? " (website " + site + ")" : ""}. It will be shown as a small square app icon next to the restaurant's name.
-Is it this restaurant's own logo that a typical customer would recognize as that restaurant (its logo, wordmark, or well-known emblem)?
-Answer false if it is an ad or promotion, a food or store photo, a placeholder or question mark, a generic icon, a different business, blank or unreadable, or an abstract shape most customers would not recognize on its own.
+${own ? `It came from the restaurant's own website, so a simple emblem, silhouette or mark the restaurant uses as its icon counts as its logo.
+Answer false ONLY if it is a food, dish or store photo, an ad or promotion, a placeholder or question mark, blank or unreadable, another company's logo (delivery app, payment, social network, website builder), or a website builder's default icon.` : `Is it this restaurant's own logo that a typical customer would recognize as that restaurant (its logo, wordmark, or well-known emblem)?
+Answer false if it is an ad or promotion, a food or store photo, a placeholder or question mark, a generic icon, a different business, blank or unreadable, or an abstract shape most customers would not recognize on its own.`}
 Reply with ONLY compact JSON: {"logo":true,"reason":"short"}` }] }] }) });
     const j = await r.json().catch(() => null), t = j && (j.content || []).filter(x => x.type === "text").map(x => x.text).join("");
     const m = r.ok && t && t.match(/\{[\s\S]*\}/); if (!m) return { v: null, why: "api " + r.status + " " + String(j && j.error && j.error.message || t || "").slice(0, 80) };
@@ -333,7 +341,7 @@ Reply with ONLY compact JSON: {"logo":true,"reason":"short"}` }] }] }) });
 // The app's own finder, in order of quality; each step has an id so a wrong one can be skipped next time.
 async function ownFind(n, st, wd, ll, skip, accept) {
   const ok = id => !skip.includes(id), A = async (x, id) => x && (await accept(x, id)) ? { img: x, id } : null; let r;
-  if (st && ok("site-logo") && (r = await A(await cap(logoFromSite(st, n), 10000), "site-logo"))) return r;
+  if (st && ok("site-logo")) { const x = await cap(logoFromSite(st, n, null, img => accept(img, "site-logo")), 35000); if (x) return { img: x, id: "site-logo" }; }
   let si = null;
   if (st && ok("site-icon")) { si = await cap(fromSite(st, 256), 10000); if (si && si.w >= 256 && (r = await A(si, "site-icon"))) return r; }
   if (ok("wikidata")) { const q = wd || await cap(wdByName(n), 5000); if (q && (r = await A(await cap(fromWikidata(q), 8000), "wikidata"))) return r; }
@@ -355,7 +363,7 @@ async function resolve(q, old) {
   // placeholder); the app's own finds are used unchecked only when the check can't run. Out of time: take what's left unchecked.
   const accept = async (img, id) => {
     if (!ai || Date.now() - T0 > 40000) { chk.push(id + ":unchecked"); return !id.startsWith("bf-") || !ai; }
-    const c = await looksRight(n, st, img); chk.push(id + ":" + (c.v === true ? "yes" : c.v === false ? "no" : "?") + " " + c.why);
+    const c = await looksRight(n, st, img, OWN.test(id)); chk.push(id + ":" + (c.v === true ? "yes" : c.v === false ? "no" : "?") + " " + c.why);
     if (c.v === false) { rej.push(id); return false; } return c.v === true || !id.startsWith("bf-");
   };
   // Brandfetch only for known brands (listed in the app, or a Wikidata brand): for small places it just has the site's tiny icon.
@@ -406,7 +414,7 @@ module.exports = async (req, res) => {
     if (q.list) {
       if (!hasDb) { res.setHeader("Cache-Control", "no-store"); return res.status(200).json({ logos: {} }); }
       const a = await db.cmd("HGETALL", "logos") || [], out = {};
-      for (let i = 0; i + 1 < a.length; i += 2) { try { const r = JSON.parse(a[i + 1]); if (canCheck() && r.ai !== LOGO_RULE) continue; out[a[i]] = pubRec(r); } catch (e) {} } // older-rule records are left out so phones ask again
+      for (let i = 0; i + 1 < a.length; i += 2) { try { const r = JSON.parse(a[i + 1]); if (stale(r)) continue; out[a[i]] = pubRec(r); } catch (e) {} } // older-rule records are left out so phones ask again
       res.setHeader("Cache-Control", "public, s-maxage=120, stale-while-revalidate=86400");
       return res.status(200).json({ logos: out });
     }
@@ -427,7 +435,7 @@ module.exports = async (req, res) => {
       const n = String(q.n || "").trim().slice(0, 60), k = keyOf(n);
       if (k.length < 2) return res.status(400).json({ error: "Missing restaurant name." });
       const old = await recGet(k);
-      if (old && Date.now() - Date.parse(old.c) < YEAR && !(canCheck() && old.ai !== LOGO_RULE)) return res.status(200).json({ rec: pubRec(old, 1) });
+      if (old && Date.now() - Date.parse(old.c) < YEAR && !stale(old)) return res.status(200).json({ rec: pubRec(old, 1) });
       const rec = await resolve({ ...q, n }, old);
       await recSet(k, rec);
       return res.status(200).json({ rec: pubRec(rec, 1) });

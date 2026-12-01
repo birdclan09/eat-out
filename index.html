@@ -2109,18 +2109,19 @@ function ohState(str,now=new Date()){const P=ohParse(str);if(!P)return null;if(P
    (above the meal bar when there is one) that stay put while scrolling; the page gets extra bottom room so nothing is hidden behind them.
    The button for the part of the page on screen is filled in and slightly bigger; a tapped button pops. Back To Top is hidden on the restaurant page only. */
  const B="var(--brand,var(--accent))",css=document.createElement("style");
- css.textContent=`#jbar{position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:940;max-width:616px;margin:0 auto;display:flex;gap:6px;pointer-events:none}
-#jbar>*{pointer-events:auto;box-shadow:0 4px 14px #00000033}
+ css.textContent=`#jbar{position:fixed;left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:940;max-width:616px;margin:0 auto;display:flex;gap:6px;pointer-events:none}
+#jbar>*{pointer-events:auto}
 body.hasmeal #jbar{bottom:calc(128px + env(safe-area-inset-bottom))}
 body.selmode #jbar,body:has(#sheet) #jbar,body:has(input:focus,textarea:focus) #jbar{display:none}
 body:has(#jbar) #app{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}body.hasmeal:has(#jbar) #app{padding-bottom:calc(210px + env(safe-area-inset-bottom))!important}
 body:has(#jbar) .toast{bottom:calc(136px + env(safe-area-inset-bottom))}body.hasmeal:has(#jbar) .toast{bottom:calc(194px + env(safe-area-inset-bottom))}
 #jbar .jbp{position:fixed;top:0;height:env(safe-area-inset-top);width:0;visibility:hidden;box-shadow:none}
-#jbar button{flex:1 1 auto;min-width:0;height:42px;display:flex;align-items:center;justify-content:center;padding:0 8px;border-radius:14px;border:2px solid color-mix(in srgb,${B} 68%,#1a1a18);background:linear-gradient(160deg,color-mix(in srgb,${B} 20%,#fff),color-mix(in srgb,${B} 6%,#fff));color:color-mix(in srgb,${B} 45%,#2a2a28);font:inherit;font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer;transition:transform .2s,background .2s,color .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+#jbar button{flex:1 1 auto;min-width:0;height:42px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;border-radius:999px;border:1px solid #ffffff60;background:var(--accent);color:#fff;font-family:inherit;font-size:14px;font-weight:800;line-height:1;letter-spacing:.2px;white-space:nowrap;cursor:pointer;transition:transform .2s,background .2s,color .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+body.brand #jbar button{background:color-mix(in srgb,var(--brand,#2f5f9e) 68%,#1a1a18)}
+#jbar>button{box-shadow:0 8px 24px #0006}
 #jbar .jb-bk{flex:none;width:42px;padding:0}#jbar .jb-in{flex:1.6 1 auto}#jbar svg{width:20px;height:20px}
-#jbar button.on{background:color-mix(in srgb,${B} 68%,#1a1a18);color:#fff;transform:scale(1.06);box-shadow:0 6px 16px #00000047}
-#jbar button.pop{animation:jbp .32s ease-out}@keyframes jbp{45%{transform:scale(1.13)}}
-html.th-d #jbar button:not(.on){background:#232321;color:#eee}
+#jbar button.on,body.brand #jbar button.on{background:#fff;color:color-mix(in srgb,var(--brand,var(--accent)) 68%,#1a1a18);border-color:color-mix(in srgb,var(--brand,var(--accent)) 68%,#1a1a18);transform:scale(1.05)}
+#jbar button.pop{animation:jbp .32s ease-out}@keyframes jbp{45%{transform:scale(1.14)}}
 #jbar button[hidden]{display:none}
 body:has(#jbar) #btt{display:none!important}`;
  document.head.appendChild(css);
@@ -2128,7 +2129,7 @@ body:has(#jbar) #btt{display:none!important}`;
  /* the page scrolls inside <body> (not the window) in this app; fall back to the window when it doesn't */
  const SE=()=>{const b=document.body;return b.scrollHeight>b.clientHeight+5&&getComputedStyle(b).overflowY!=="visible"&&getComputedStyle(b).overflowY!=="hidden"?b:document.scrollingElement||document.documentElement},Y=()=>SE().scrollTop,go=(y,bh)=>SE().scrollTo({top:Math.max(0,y),behavior:bh});
  const bar=()=>document.getElementById("jbar"),
-  tgt=k=>k==="sr"?document.querySelector("#app .sr"):k==="mn"?document.querySelector("#app #msort")||document.querySelector("#app #items"):document.querySelector(".hrow"),
+  tgt=k=>k==="sr"?document.querySelector("#app .sr"):k==="mn"?document.querySelector("#app #items .row[data-sid]")||document.querySelector("#app #items"):document.querySelector(".hrow"),
   set=k=>{cur=k;document.querySelectorAll("#jbar [data-j]").forEach(b=>b.classList.toggle("on",b.dataset.j===k))},
   top=()=>{const p=document.querySelector("#jbar .jbp");return p?p.offsetHeight:0},
   spy=()=>{const j=bar();if(!j||Date.now()<lock)return;const line=top()+innerHeight*0.3,m=tgt("mn"),s=tgt("sr");let k="in";
@@ -2146,8 +2147,10 @@ body:has(#jbar) #btt{display:none!important}`;
   if(k==="in"){const t=document.getElementById("inf-t");if(t&&!t.classList.contains("open"))t.click();go(0,bh);return}
   const el=tgt(k),j=bar();if(!el||!j)return;
   /* Search also opens the keyboard (focus must happen inside the tap for iPhone to allow it) */
-  if(k==="sr"){const q=el.querySelector("input");if(q)try{q.focus({preventScroll:true})}catch(_){q.focus()}}
   const off=top()+10;
+  if(k==="sr"){go(el.getBoundingClientRect().top+Y()-off,"auto");const q=el.querySelector("input");if(q)try{q.focus({preventScroll:true})}catch(_){q.focus()}
+   /* if the keyboard opening pushed the box off the top anyway, put it back */
+   setTimeout(()=>{if(scrollY&&document.body===SE())scrollTo(0,0);const t=el.getBoundingClientRect().top;if(t<top()+4)go(t+Y()-off,"auto")},450);return}
   go(el.getBoundingClientRect().top+Y()-off,bh)});
  document.addEventListener("scroll",spy,{capture:true,passive:true});addEventListener("resize",spy);
  new MutationObserver(()=>{ensure();spy()}).observe(document.body,{childList:true,subtree:true});ensure()})();

@@ -200,7 +200,7 @@ const wdByName = async n => {
 };
 // Never let one slow source eat the whole time limit: give each a cap and resolve to null when it runs out.
 const cap = (p, ms) => Promise.race([Promise.resolve(p).catch(() => null), new Promise(r => setTimeout(() => r(null), ms))]);
-module.exports = async (req, res) => {
+const live = async (req, res) => {
   const n = String(req.query.n || "").trim().slice(0, 60), ll = String(req.query.ll || "").split(",").map(Number);
   if (req.query.debug && n.length >= 2) {
     // Diagnostic: report what each logo source returns for this name, as JSON.
@@ -277,4 +277,117 @@ module.exports = async (req, res) => {
   res.setHeader("Content-Type", img.ct);
   res.setHeader("Cache-Control", "public, max-age=604800, s-maxage=2592000");
   res.status(200).send(img.b);
+};
+
+// ---------- Shared, confirmed logos (one record per restaurant, re-checked once a year) ----------
+// Record (Upstash hash "logos", field = restaurant key): { n, src, d, v, c, skip, rp, why }
+//   src: "bf-symbol" / "bf-icon" (load from Brandfetch's CDN, which must not be copied), "own" (picture found by this app,
+//   saved once in Vercel Blob and served from /api/logo?k=<key>), or "none" (nothing usable: the app shows its letter tile).
+//   c = date checked; it is not looked up again for a year. skip = sources reported wrong (never used again for this place).
+//   rp = last "Report wrong logo"; one report per restaurant per week.
+// GET ?list=1          -> { logos: { key: record } } (all records, for phones to load at start)
+// GET ?r=1&n=&d=&wd=&b=&ll= -> the record, looked up first if missing or over a year old
+// GET ?k=<key>&v=      -> the saved picture (immutable; v changes when the logo changes)
+// POST {report:1, n, d, wd, b, ll} (signed in) -> looks again, skipping the current source
+const db = require("./_db");
+let BL = null; try { BL = require("@vercel/blob"); } catch (e) {}
+const useBlob = () => !!(BL && process.env.BLOB_READ_WRITE_TOKEN);
+let ACC = null; const accs = () => ACC ? [ACC, ACC === "public" ? "private" : "public"] : ["public", "private"];
+const YEAR = 365 * 864e5, WEEK = 7 * 864e5;
+const keyOf = n => String(n || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+async function toBuf(st) { const c = []; const rd = st.getReader(); for (;;) { const { done, value } = await rd.read(); if (done) break; c.push(Buffer.from(value)); } return Buffer.concat(c); }
+async function blobGet(k) { for (const a of accs()) { try { const r = await BL.get(k, { access: a }); ACC = a; if (!r || r.statusCode !== 200) return null; return { b: await toBuf(r.stream), ct: r.blob.contentType }; } catch (e) { if (e && /not ?found/i.test(e.name + e.message)) return null; } } return null; }
+async function blobPut(k, b, ct) { for (const a of accs()) { try { await BL.put(k, b, { access: a, addRandomSuffix: false, allowOverwrite: true, contentType: ct, cacheControlMaxAge: 31536000 }); ACC = a; return true; } catch (e) {} } return false; }
+const recGet = async k => { const v = await db.cmd("HGET", "logos", k); try { return v ? JSON.parse(v) : null; } catch (e) { return null; } };
+const recSet = (k, r) => db.cmd("HSET", "logos", k, JSON.stringify(r));
+// Does Brandfetch have this type of logo for the domain? 404 = no. Other errors = can't tell: assume yes (the phone falls back if it fails).
+const bfHas = async (dom, type) => {
+  try { const r = await timed(`https://cdn.brandfetch.io/domain/${encodeURIComponent(dom)}/w/192/h/192/fallback/404/${type}?c=${process.env.BRANDFETCH_CLIENT_ID || "1idV1osLGLw2CjgZvWv"}`, 6000);
+    if (r.status === 404) return false; if (!r.ok) return true;
+    const ct = r.headers.get("content-type") || "", b = Buffer.from(await r.arrayBuffer()); return /^image\//.test(ct) && b.length > 300; } catch (e) { return true; }
+};
+// The app's own finder, in order of quality; each step has an id so a wrong one can be skipped next time.
+async function ownFind(n, st, wd, ll, skip) {
+  const ok = id => !skip.includes(id);
+  if (st && ok("site-logo")) { const x = await cap(logoFromSite(st, n), 10000); if (x) return { img: x, id: "site-logo" }; }
+  let si = null;
+  if (st && ok("site-icon")) { si = await cap(fromSite(st, 256), 10000); if (si && si.w >= 256) return { img: si, id: "site-icon" }; }
+  if (ok("wikidata")) { const q = wd || await cap(wdByName(n), 5000); const x = q ? await cap(fromWikidata(q), 8000) : null; if (x) return { img: x, id: "wikidata" }; }
+  if (ok("image-search")) { const x = await cap(byImageSearch(n), 14000); if (x) return { img: x, id: "image-search" }; }
+  if (si) return { img: si, id: "site-icon" };
+  if (st && ok("favicon")) { const x = await cap(getImg(`https://www.google.com/s2/favicons?domain=${st}&sz=256`, 1200), 6000); if (x) return { img: x, id: "favicon" }; }
+  return null;
+}
+async function resolve(q, old) {
+  const n = String(q.n || "").trim().slice(0, 60), k = keyOf(n), ll = String(q.ll || "").split(",").map(Number);
+  const skip = (old && old.skip) || [];
+  let d = String(q.d || "").toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0];
+  if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)) d = "";
+  const wd = /^Q\d+$/.test(String(q.wd || "")) ? q.wd : "";
+  const st = d || (old && old.d) || await cap(siteByName(n, ll[0], ll[1]), 6000) || "";
+  const rec = { n, d: st, c: new Date().toISOString(), skip, rp: old && old.rp || "", v: Date.now() };
+  // Brandfetch only for known brands (listed in the app, or a Wikidata brand): for small places it just has the site's tiny icon.
+  if (st && !SOCIAL.test(st) && (q.b || wd || await cap(wdByName(n), 5000))) {
+    const dom = st.split(".").slice(-2).join(".");
+    for (const t of ["symbol", "icon"]) if (!skip.includes("bf-" + t) && await bfHas(dom, t)) return { ...rec, src: "bf-" + t, d: dom, why: "brandfetch" };
+  }
+  const f = await ownFind(n, st, wd, ll, skip);
+  if (f && useBlob()) {
+    const ext = /svg/.test(f.img.ct) ? "svg" : /png/.test(f.img.ct) ? "png" : /webp/.test(f.img.ct) ? "webp" : "jpg";
+    const bk = `logo/${k}-${rec.v}.${ext}`;
+    if (await blobPut(bk, f.img.b, f.img.ct)) return { ...rec, src: "own", bk, ct: f.img.ct, why: f.id };
+  }
+  if (f) return { ...rec, src: "live", why: f.id }; // no Blob store: the phone uses the live finder (edge-cached 30 days)
+  return { ...rec, src: "none", why: "nothing found" };
+}
+const srcId = r => r.src === "own" || r.src === "live" ? r.why : r.src; // what to skip when this logo is reported wrong
+const pubRec = r => r && { n: r.n, src: r.src, d: r.src.startsWith("bf-") ? r.d : "", v: r.v, c: r.c, rp: r.rp || "" };
+module.exports = async (req, res) => {
+  const q = req.query || {};
+  const hasDb = db.configured();
+  try {
+    if (req.method === "POST") {
+      const b = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
+      if (!b.report) return res.status(400).json({ error: "Unknown request." });
+      if (!hasDb) return res.status(501).json({ error: "The shared logo store isn't set up." });
+      if (!(await require("./_auth").ok(req))) return res.status(401).json({ error: "Please sign in." });
+      const n = String(b.n || "").trim().slice(0, 60), k = keyOf(n);
+      if (k.length < 2) return res.status(400).json({ error: "Missing restaurant name." });
+      const old = await recGet(k);
+      if (old && old.rp && Date.now() - Date.parse(old.rp) < WEEK) return res.status(429).json({ error: "This logo was checked recently. You can report it again after " + new Date(Date.parse(old.rp) + WEEK).toISOString().slice(0, 10) + ".", rec: pubRec(old) });
+      const skip = [...new Set([...(old && old.skip || []), ...(old ? [srcId(old)] : /^bf-(symbol|icon)$/.test(String(b.cur || "")) ? [String(b.cur)] : [])])];
+      const rec = await resolve({ ...b, n }, { ...(old || {}), skip, d: old && old.d });
+      rec.rp = new Date().toISOString();
+      await recSet(k, rec);
+      return res.status(200).json({ ok: true, rec: pubRec(rec) });
+    }
+    if (q.list) {
+      if (!hasDb) { res.setHeader("Cache-Control", "no-store"); return res.status(200).json({ logos: {} }); }
+      const a = await db.cmd("HGETALL", "logos") || [], out = {};
+      for (let i = 0; i + 1 < a.length; i += 2) { try { out[a[i]] = pubRec(JSON.parse(a[i + 1])); } catch (e) {} }
+      res.setHeader("Cache-Control", "public, s-maxage=120, stale-while-revalidate=86400");
+      return res.status(200).json({ logos: out });
+    }
+    if (q.k) {
+      const k = keyOf(q.k), r = hasDb && await recGet(k);
+      if (!r || r.src !== "own" || !r.bk || !useBlob()) { res.setHeader("Cache-Control", "s-maxage=300"); return res.status(404).end(); }
+      const hit = await blobGet(r.bk);
+      if (!hit || !hit.b.length) { res.setHeader("Cache-Control", "s-maxage=300"); return res.status(404).end(); }
+      res.setHeader("Content-Type", hit.ct || r.ct || "image/png");
+      res.setHeader("Cache-Control", "public, max-age=31536000, s-maxage=31536000, immutable");
+      return res.status(200).send(hit.b);
+    }
+    if (q.r) {
+      res.setHeader("Cache-Control", "no-store");
+      if (!hasDb) return res.status(200).json({ rec: null });
+      const n = String(q.n || "").trim().slice(0, 60), k = keyOf(n);
+      if (k.length < 2) return res.status(400).json({ error: "Missing restaurant name." });
+      const old = await recGet(k);
+      if (old && Date.now() - Date.parse(old.c) < YEAR) return res.status(200).json({ rec: pubRec(old) });
+      const rec = await resolve({ ...q, n }, old);
+      await recSet(k, rec);
+      return res.status(200).json({ rec: pubRec(rec) });
+    }
+  } catch (e) { res.setHeader("Cache-Control", "no-store"); return res.status(502).json({ error: String(e.message || e).slice(0, 160) }); }
+  return live(req, res);
 };

@@ -58,7 +58,7 @@ const fromSite = async (d, wantW = 0) => {
   return best;
 };
 // The restaurant's name logo from its own home page: schema.org "logo", then a header/brand image marked as a logo or named after the place.
-const logoCands = (html, base, n) => {
+const logoCands = (html, base, n, top) => {
   const out = [], abs = u => { try { return new URL(String(u).replace(/&amp;/g, "&").trim(), base).href; } catch (e) { return ""; } };
   for (const m of html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
     for (const x of m[1].matchAll(/"logo"\s*:\s*(?:\{[^}]*?"(?:url|contentUrl)"\s*:\s*)?"([^"]+)"/gi)) out.push({ u: abs(x[1]), why: "schema" });
@@ -77,6 +77,15 @@ const logoCands = (html, base, n) => {
   };
   imgs(head, "header");
   imgs(html.slice(0, 120000), "page");
+  if (top) {
+    const body = html.slice(Math.max(0, html.search(/<body\b/i)), 200000); let i = 0;
+    for (const m of body.matchAll(/<img\b[^>]*>/gi)) {
+      const t = m[0], at = k => (t.match(new RegExp("\\s" + k + "\\s*=\\s*[\"']([^\"']*)", "i")) || [])[1] || "";
+      const src = at("data-src") || at("data-lazy-src") || (at("srcset").split(",").pop() || "").trim().split(/\s+/)[0] || at("src");
+      if (!src || /^data:/i.test(src)) continue;
+      out.push({ u: abs(src), why: "page-top" }); if (++i >= 6) break;
+    }
+  }
   // A logo made for dark backgrounds (white text) is invisible on a white tile: try the usual dark-text file names first.
   const LIGHT = /(on[-_]?dark|[-_]white|[-_]light|[-_]inverse|[-_]reversed?|[-_]knockout)(?=[-_.])/i;
   for (let i = out.length - 1; i >= 0; i--) {
@@ -85,7 +94,7 @@ const logoCands = (html, base, n) => {
     out.splice(i, 0, ...g.map(x => ({ u: x, why: out[i].why + "-darkvariant" })));
   }
   const seen = new Set();
-  return out.filter(c => c.u && !seen.has(c.u) && seen.add(c.u) && !/sprite|placeholder|loader|spinner|favicon|apple-touch|payment|visa|mastercard|doordash|ubereats|grubhub|yelp|facebook|instagram|google/i.test(c.u)).slice(0, 10);
+  return out.filter(c => c.u && !seen.has(c.u) && seen.add(c.u) && !/sprite|placeholder|loader|spinner|favicon|apple-touch|payment|visa|mastercard|doordash|ubereats|grubhub|yelp|facebook|instagram|google/i.test(c.u)).slice(0, 14);
 };
 // Is an SVG drawn only in very light colors (white logo for dark backgrounds)?
 const svgIsLight = t => {
@@ -104,7 +113,7 @@ const logoFromSite = async (d, n, dbg, pick) => {
     try {
       const r = await timed(base, 5000, { headers: { Accept: "text/html" } });
       if (!r.ok) continue;
-      const html = (await r.text()).slice(0, 400000), c = logoCands(html, r.url || base, n);
+      const html = (await r.text()).slice(0, 400000), c = logoCands(html, r.url || base, n, !!pick);
       if (dbg) dbg.cands = c;
       let tried = 0;
       for (const x of c) {
@@ -117,7 +126,7 @@ const logoFromSite = async (d, n, dbg, pick) => {
         const out = light ? onDark(img) : img;
         // With a check, a rejected candidate (a food photo marked as the logo) moves on to the next one instead of ending the step.
         if (!pick) return out;
-        if (++tried > 4) return null;
+        if (++tried > 8) return null;
         if (await pick(out)) return out;
       }
       return null;
@@ -162,6 +171,27 @@ const siteByName = async (n, la, lo) => {
       if (!g.websiteUri || !sameName(n, g.displayName && g.displayName.text)) continue;
       const h = new URL(g.websiteUri).hostname.replace(/^www\./, "");
       if (!SOCIAL.test(h)) return h;
+    }
+  } catch (e) {}
+  return "";
+};
+// The restaurant's website from a Google web search (Bright Data, then Serper): the first result that isn't a directory,
+// delivery or social site and whose address or title carries the restaurant's name.
+const DIR = /(yelp|tripadvisor|doordash|ubereats|grubhub|postmates|seamless|facebook|instagram|twitter|x\.com|tiktok|youtube|mapquest|google|apple\.com|yellowpages|zomato|opentable|restaurantguru|menupix|allmenus|menuweb|sirved|foursquare|wanderlog|restaurantji|chamberofcommerce|bbb\.org|nextdoor|linkedin|wikipedia|toasttab|square\.site|order\.online|slicelife|beyondmenu|menufy|clover)/i;
+const siteBySearch = async (n, ll) => {
+  const q = n + " restaurant" + (Number.isFinite(ll[0]) && ll[0] > 36.9 && ll[0] < 42.1 && ll[1] > -114.1 && ll[1] < -109 ? " Utah" : "");
+  const pick = list => { for (const x of list || []) { let h = ""; try { h = new URL(x.link || x.url).hostname.replace(/^www\./, "").toLowerCase(); } catch (e) { continue; }
+    if (DIR.test(h)) continue; const hj = h.replace(/\W/g, " ");
+    if (sameName(n, hj) || sameName(n, x.title || "") && words(n).filter(y => y.length >= 3).some(y => h.replace(/\W/g, "").includes(y))) return h; } return ""; };
+  try {
+    if (process.env.BRIGHTDATA_KEY) {
+      const u = "https://www.google.com/search?q=" + encodeURIComponent(q) + "&gl=us&hl=en&brd_json=1";
+      const r = await timed("https://api.brightdata.com/request", 8000, { method: "POST", headers: { Authorization: "Bearer " + process.env.BRIGHTDATA_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ zone: process.env.BRIGHTDATA_ZONE || "serp_api1", url: u, format: "raw" }) });
+      const j = await r.json().catch(() => null), h = j && pick(j.organic); if (h) return h;
+    }
+    if (process.env.SERPER_KEY) {
+      const r = await timed("https://google.serper.dev/search", 8000, { method: "POST", headers: { "X-API-KEY": process.env.SERPER_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ q, num: 10, gl: "us" }) });
+      const j = await r.json().catch(() => null), h = j && pick(j.organic); if (h) return h;
     }
   } catch (e) {}
   return "";
@@ -372,7 +402,7 @@ Reply with ONLY compact JSON: {"logo":true,"reason":"short"}` }] }] }) });
 // The app's own finder, in order of quality; each step has an id so a wrong one can be skipped next time.
 async function ownFind(n, st, wd, ll, skip, accept) {
   const ok = id => !skip.includes(id), A = async (x, id) => x && (await accept(x, id)) ? { img: x, id } : null; let r;
-  if (st && ok("site-logo")) { const x = await cap(logoFromSite(st, n, null, img => accept(img, "site-logo")), 35000); if (x) return { img: x, id: "site-logo" }; }
+  if (st && ok("site-logo")) { const x = await cap(logoFromSite(st, n, null, img => accept(img, "site-logo")), 50000); if (x) return { img: x, id: "site-logo" }; }
   let si = null;
   if (st && ok("site-icon")) { si = await cap(fromSite(st, 256), 10000); if (si && si.w >= 256 && (r = await A(si, "site-icon"))) return r; }
   if (ok("wikidata")) { const q = wd || await cap(wdByName(n), 5000); if (q && (r = await A(await cap(fromWikidata(q), 8000), "wikidata"))) return r; }
@@ -390,7 +420,7 @@ async function resolve(q, old) {
   let d = String(q.d || "").toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0];
   if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)) d = "";
   const wd = /^Q\d+$/.test(String(q.wd || "")) ? q.wd : "";
-  const st = d || (old && old.d) || await cap(siteByName(n, ll[0], ll[1]), 6000) || "";
+  const st = d || (old && old.d) || await cap(siteByName(n, ll[0], ll[1]), 6000) || (canCheck() && await cap(siteBySearch(n, ll), 10000)) || "";
   const rej = [], chk = [], ai = canCheck() ? LOGO_RULE : 0, T0 = Date.now();
   const rec = { n, d: st, c: new Date().toISOString(), skip, rp: old && old.rp || "", v: Date.now(), ai, rej, chk };
   // Each candidate must pass the AI check. Brandfetch pictures that can't be checked are not used (its icon can be a promo or a

@@ -68,7 +68,7 @@ const logoCands = (html, base, n, top) => {
   const imgs = (h, where) => {
     for (const m of h.matchAll(/<img\b[^>]*>/gi)) {
       const t = m[0], at = k => (t.match(new RegExp("\\s" + k + "\\s*=\\s*[\"']([^\"']*)", "i")) || [])[1] || "";
-      const src = at("data-src") || at("data-lazy-src") || at("data-image") || (at("srcset").split(",").pop() || "").trim().split(/\s+/)[0] || at("src");
+      const src = at("data-src") || at("data-lazy-src") || at("data-image") || (at("srcset").split(/,\s+/).pop() || "").trim().split(/\s+/)[0] || at("src");
       if (!src || /^data:/i.test(src)) continue;
       const tag = (at("class") + " " + at("id") + " " + at("alt") + " " + src).toLowerCase();
       const named = at("alt") && sameName(n, at("alt"));
@@ -81,7 +81,7 @@ const logoCands = (html, base, n, top) => {
     const bi = html.search(/<body\b/i), body = html.slice(Math.max(0, bi), Math.max(0, bi) + 600000); let i = 0;
     for (const m of body.matchAll(/<img\b[^>]*>/gi)) {
       const t = m[0], at = k => (t.match(new RegExp("\\s" + k + "\\s*=\\s*[\"']([^\"']*)", "i")) || [])[1] || "";
-      const src = at("data-src") || at("data-lazy-src") || (at("srcset").split(",").pop() || "").trim().split(/\s+/)[0] || at("src");
+      const src = at("data-src") || at("data-lazy-src") || (at("srcset").split(/,\s+/).pop() || "").trim().split(/\s+/)[0] || at("src");
       if (!src || /^data:/i.test(src)) continue;
       out.push({ u: abs(src), why: "page-top" }); if (++i >= 6) break;
     }
@@ -381,7 +381,7 @@ const bfGet = async (dom, type) => {
 // food photo, other business, or an abstract mark most people wouldn't know on its own, like KFC's three stripes)?
 // true / false ; null = couldn't check (no key, error, or a format the check can't read).
 const OWN = /^(site-logo|site-icon|favicon)$/;
-const LOGO_RULE = 9; // records made under an older rule are looked up again
+const LOGO_RULE = 10; // records made under an older rule are looked up again
 const canCheck = () => !!process.env.ANTHROPIC_API_KEY;
 const stale = r => canCheck() && r.ai !== LOGO_RULE && !(r.ai >= 4 && r.src !== "none" && r.src !== "live"); // checked logos are kept; missing or unstored ones are looked up again
 async function looksRight(n, site, img, own) {

@@ -303,14 +303,14 @@ const recGet = async k => { const v = await db.cmd("HGET", "logos", k); try { re
 const recSet = (k, r) => db.cmd("HSET", "logos", k, JSON.stringify(r));
 // Brandfetch picture for the domain: { b, ct } ; null = 404 (none) ; "err" = couldn't tell.
 const bfGet = async (dom, type) => {
-  try { const r = await fetch(`https://cdn.brandfetch.io/domain/${encodeURIComponent(dom)}/w/192/h/192/fallback/404/${type}?c=${process.env.BRANDFETCH_CLIENT_ID || "1idV1osLGLw2CjgZvWv"}`, { headers: { Accept: "image/png,image/webp,image/jpeg;q=0.9", "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(6000) });
-    if (r.status === 404) return null; if (!r.ok) return "err";
-    const ct = (r.headers.get("content-type") || "").split(";")[0], b = Buffer.from(await r.arrayBuffer()); return /^image\//.test(ct) && b.length > 300 ? { b, ct } : null; } catch (e) { return "err"; }
+  try { const r = await fetch(`https://cdn.brandfetch.io/domain/${encodeURIComponent(dom)}/w/192/h/192/fallback/404/${type}?c=${process.env.BRANDFETCH_CLIENT_ID || "1idV1osLGLw2CjgZvWv"}`, { headers: { Accept: "image/png,image/webp,image/jpeg;q=0.9", "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148", Referer: "https://" + (process.env.VERCEL_PROJECT_PRODUCTION_URL || "eat-out-gamma.vercel.app") + "/" }, signal: AbortSignal.timeout(6000) });
+    if (r.status === 404) return null; if (!r.ok) return "err " + r.status;
+    const ct = (r.headers.get("content-type") || "").split(";")[0], b = Buffer.from(await r.arrayBuffer()); return /^image\//.test(ct) && b.length > 300 ? { b, ct } : null; } catch (e) { return "err " + String(e.name || e).slice(0, 30); }
 };
 // AI check before a logo is saved for a year: is this picture the restaurant's recognizable logo (not an ad, placeholder,
 // food photo, other business, or an abstract mark most people wouldn't know on its own, like KFC's three stripes)?
 // true / false ; null = couldn't check (no key, error, or a format the check can't read).
-const LOGO_RULE = 3; // records made under an older rule are looked up again
+const LOGO_RULE = 4; // records made under an older rule are looked up again
 const canCheck = () => !!process.env.ANTHROPIC_API_KEY;
 async function looksRight(n, site, img) {
   if (!canCheck() || !img || !img.b) return { v: null, why: "no key" };
@@ -365,7 +365,8 @@ async function resolve(q, old) {
     for (const t of ai ? ["icon", "symbol"] : ["symbol", "icon"]) {
       if (skip.includes("bf-" + t)) continue;
       const g = await bfGet(dom, t); if (!g) continue;
-      if (g === "err" ? !ai : await accept(g, "bf-" + t)) return { ...rec, src: "bf-" + t, d: dom, why: "brandfetch" };
+      if (typeof g === "string") chk.push("bf-" + t + ":" + g);
+      if (typeof g === "string" ? !ai : await accept(g, "bf-" + t)) return { ...rec, src: "bf-" + t, d: dom, why: "brandfetch" };
     }
   }
   const f = await ownFind(n, st, wd, ll, skip, accept);
@@ -373,6 +374,10 @@ async function resolve(q, old) {
     const ext = /svg/.test(f.img.ct) ? "svg" : /png/.test(f.img.ct) ? "png" : /webp/.test(f.img.ct) ? "webp" : "jpg";
     const bk = `logo/${k}-${rec.v}.${ext}`;
     if (await blobPut(bk, f.img.b, f.img.ct)) return { ...rec, src: "own", bk, ct: f.img.ct, why: f.id };
+  }
+  // No Blob store (or it failed): keep the approved picture in the database instead (logos are small).
+  if (f && f.img.b.length <= 500000) {
+    try { await db.cmd("SET", "logoimg:" + k, f.img.b.toString("base64")); return { ...rec, src: "own", bk: "redis:" + k, ct: f.img.ct, why: f.id }; } catch (e) { chk.push("save:" + String(e.message || e).slice(0, 60)); }
   }
   if (f) return { ...rec, src: "live", why: f.id }; // no Blob store: the phone uses the live finder (edge-cached 30 days)
   return { ...rec, src: "none", why: "nothing found" };
@@ -407,8 +412,10 @@ module.exports = async (req, res) => {
     }
     if (q.lk) { // not "k": the /api/logo rewrite already sets k=logo
       const k = keyOf(q.lk), r = hasDb && await recGet(k);
-      if (!r || r.src !== "own" || !r.bk || !useBlob()) { res.setHeader("Cache-Control", "s-maxage=300"); return res.status(404).end(); }
-      const hit = await blobGet(r.bk);
+      if (!r || r.src !== "own" || !r.bk || (!useBlob() && !r.bk.startsWith("redis:"))) { res.setHeader("Cache-Control", "s-maxage=300"); return res.status(404).end(); }
+      let hit = null;
+      if (r.bk.startsWith("redis:")) { const v = await db.cmd("GET", "logoimg:" + k); if (v) hit = { b: Buffer.from(v, "base64"), ct: r.ct }; }
+      else hit = await blobGet(r.bk);
       if (!hit || !hit.b.length) { res.setHeader("Cache-Control", "s-maxage=300"); return res.status(404).end(); }
       res.setHeader("Content-Type", hit.ct || r.ct || "image/png");
       res.setHeader("Cache-Control", "public, max-age=31536000, s-maxage=31536000, immutable");

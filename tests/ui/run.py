@@ -406,6 +406,8 @@ async def sc_audit(pw, br, root, out):
         ("Favorites", "st.tab='fav';st.view=null;render()"),
         ("Search", "st.tab='find';st.view=null;render()"),
         ("Profile", "st.tab='me';st.view=null;render()"),
+        # pop-up messages: every word capitalized, whatever text the code passes in
+        ("Pop-up message", "toast('added 40 food photos to your menu. check the numbers: protein 1–500 g')"),
     ]
     for name, js in screens:
         try:

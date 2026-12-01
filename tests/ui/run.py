@@ -25,7 +25,7 @@ kinds of glitches a person notices on their phone:
 Usage:  python3 tests/ui/run.py [--dir PATH] [--only tour,card,load,scroll,audit,wizard,labels] [--out DIR]
 Exit code 1 if any problem is found. Contact sheets are saved to --out for review.
 """
-import argparse, asyncio, io, json, os, sys, time
+import argparse, asyncio, html, io, json, os, re, sys, time
 from pathlib import Path
 from playwright.async_api import async_playwright
 from PIL import Image, ImageChops, ImageDraw, ImageStat
@@ -138,10 +138,20 @@ def analyse_trace(trace, scrolling=False, allow=()):
                 if scrolling and ax == 1 and not e["fx"]:
                     v += frames[k]["sy"]
                 vals.append((k, v))
+            # the step in which an element slides in from, or out through, the edge of the screen cannot be judged
+            # (it is only seen on one side of the edge), so it is left out; every other step still counts
+            edge = lambda e: e["r"][1] > H - 160 or e["r"][1] + e["r"][3] < 160 or e["r"][0] > W - 20 or e["r"][0] + e["r"][2] < 20
+            trimmed = False
+            if hist[-1][0] < len(frames) - 1 and edge(hist[-1][1]):
+                vals, trimmed = vals[:-1], True
+            if hist[0][0] > 0 and edge(hist[0][1]):
+                vals, trimmed = vals[1:], True
             steps = [(vals[n][0], vals[n][1] - vals[n - 1][1]) for n in range(1, len(vals)) if vals[n][0] == vals[n - 1][0] + 1]
             moving = [d for _, d in steps if abs(d) > 0.3]
-            if not moving:
+            if not moving or len(vals) < 2:
                 continue
+            if trimmed and all(frames[k]["anims"] > 0 or frames[k - 1]["anims"] > 0 for k, d in steps if abs(d) > 0.3):
+                continue  # it only moved while a slide was running and then left the screen: it is going where the slide takes it
             total = vals[-1][1] - vals[0][1]
             biggest = max(moving, key=abs)
             # a jump: one frame moves it a lot while the rest barely move, or it moves when nothing is animating
@@ -173,6 +183,8 @@ def analyse_trace(trace, scrolling=False, allow=()):
             # a color that passes through many in-between values is a cross-fade, which is what we want
             if PROPS[p] in ("border color", "background", "text color", "shadow") and len(uniq) >= 5:
                 continue
+            if PROPS[p] in ("border color", "background", "text color") and len(uniq) >= 3 and len({",".join(re.findall(r"[\d.]+", u)[:3]) for u in uniq}) == 1:
+                continue  # same color, only its see-through amount changes: a fade
             if p in SHAPE:
                 probs.append(("style", lab, f"{PROPS[p]} changes during the motion: {uniq[0]} -> {uniq[-1]}" + (f" ({len(uniq)} values)" if len(uniq) > 2 else "")))
             else:
@@ -198,6 +210,64 @@ def analyse_trace(trace, scrolling=False, allow=()):
             elif len(uniq) > 2 and uniq[0] in uniq[2:]:
                 probs.append(("flutter", "top strip (behind the clock)", f"{names[p]} flickers: {' -> '.join(uniq[:4])}"))
     return dedup(probs)
+
+
+# The restaurant card opens as ONE rounded card (the panel slides out from behind the header), and at the last
+# frame hands over to the normal header + panel pair that join in a straight line. Measured one element at a
+# time that looks like corners, a top edge and a height changing, so those readings are judged by what is
+# actually painted instead: film the open and close at 1/20 speed and require that the picture does not pop
+# at the hand-over (every pixel of the card compared with the frame before).
+HANDOFF = ("div#inf-b.infb", "div#app > div.hrow")
+_HANDOFF = {}
+
+
+async def handoff_check(pw, br, root):
+    """Returns a list of problems; the same answer is reused by every scenario in one run."""
+    if "r" in _HANDOFF:
+        return _HANDOFF["r"]
+    import numpy as np
+    probs = []
+    app = App(pw, br, root)
+    page = await app.open()
+    await open_restaurant(page)
+    await page.wait_for_timeout(1500)
+    cdp = await page.context.new_cdp_session(page)
+    await cdp.send("Animation.enable")
+    clip = {"x": 0, "y": 40, "width": W, "height": 520}
+    for what in ("open", "close"):
+        await cdp.send("Animation.setPlaybackRate", {"playbackRate": 0.05})
+        shots = []
+        task = asyncio.ensure_future(page.click("#inf-t"))
+        end = time.time() + 0.5 / 0.05 + 0.5
+        while time.time() < end:
+            shots.append(np.asarray(Image.open(io.BytesIO(await page.screenshot(clip=clip))).convert("RGB")).astype(int))
+        await task
+        await cdp.send("Animation.setPlaybackRate", {"playbackRate": 1})
+        await page.wait_for_timeout(700)
+        shots.append(np.asarray(Image.open(io.BytesIO(await page.screenshot(clip=clip))).convert("RGB")).astype(int))
+        d = [int(np.abs(shots[i] - shots[i - 1]).sum() // 255) for i in range(1, len(shots))]
+        live = [i for i, v in enumerate(d) if v > 0]
+        if len(live) < 5:
+            probs.append(("handoff", f"Card {what}", "could not film the card moving"))
+            continue
+        # an ease-out slide changes less and less each step; a step far bigger than the three before it is a pop
+        for n in range(3, len(live)):
+            i = live[n]
+            prev = max(d[live[n - 1]], d[live[n - 2]], d[live[n - 3]])
+            if d[i] > 1500 and d[i] > 3 * prev:
+                probs.append(("handoff", f"Card {what}", f"the picture pops by {d[i]} pixels in one step (the sliding card hands over to the header and panel, or something changes on top of it)"))
+                break
+    await cdp.detach()
+    await app.close()
+    _HANDOFF["r"] = probs
+    return probs
+
+
+def drop_handoff(probs, probs_handoff):
+    """The element-by-element readings for the card pair are replaced by the picture check when it passes."""
+    if probs_handoff:
+        return probs
+    return [p for p in probs if not any(p[1].endswith(h) or (h in p[1]) for h in HANDOFF)]
 
 
 def close_color(a, b, tol=3):
@@ -358,6 +428,8 @@ async def sc_card(pw, br, root, out):
     for what in ("expand", "collapse"):
         probs += [(k, f"Card {what}: " + e, m) for k, e, m in await traced(page, lambda: page.click("#inf-t"), 900, allow=allow)]
         await page.wait_for_timeout(400)
+    ho = await handoff_check(pw, br, root)
+    probs = drop_handoff(probs, ho) + ho
     for what in ("expand", "collapse"):  # film for review only (whole sections slide, so no flash scoring)
         shots = await filmed(page, lambda: page.click("#inf-t"), ms=500)
         sheet(shots, set(), out / f"card_{what}.png")
@@ -376,6 +448,7 @@ async def sc_load(pw, br, root, out):
     async def tap():
         await page.click("#inf-t")
     probs += [(k, "Card details loading: " + e, m) for k, e, m in await traced(page, tap, 3000, allow=(".chv",))]
+    probs = drop_handoff(probs, await handoff_check(pw, br, root))
     await app.close()
     # nearby list with slow data
     app = App(pw, br, root, delays={"places": 1.2, "nearby": 1.2, "logo": 0.9})
@@ -473,7 +546,6 @@ async def sc_audit(pw, br, root, out):
 # Scans index.html for button labels, headers, empty-state titles and buttons, and pop-up (mDlg)
 # titles and buttons, and lists any word that starts lowercase. Units (g, mi, cal, oz), numbers and
 # text inside ${...} are ignored; descriptions inside a button (<span>, <small>) are not labels.
-import html, re
 
 UNITS = {"g", "mi", "cal", "oz", "kg", "lb", "km", "x", "min", "am", "pm"}
 
@@ -651,13 +723,13 @@ async def sc_wizard(pw, br, root, out):
         await pg.fill("#wz-in", "700"); await snap("c-gn-typed"); await nxt()
         # protein: grams per meal + ratio per 100 calories
         await snap("p-how"); await click('[data-wpt="g"]'); await click('[data-wpt="r"]'); await snap("p-how-checked"); await nxt()
-        await snap("p-gd"); await nxt(); await snap("p-gn"); await nxt()
-        await snap("p-rd"); await nxt(); await snap("p-rm"); await nxt(); await snap("p-rn"); await nxt()
+        await snap("p-gd"); await nxt(); await snap("p-gn-empty"); await nxt(); await toast_ok("p-gn-empty"); await pg.fill("#wz-in", "40"); await snap("p-gn"); await nxt()
+        await snap("p-rd"); await nxt(); await snap("p-rm"); await nxt(); await snap("p-rn-empty"); await pg.fill("#wz-in", "10"); await snap("p-rn"); await nxt()
         # carbs: ratio as a % of calories, at most
         await snap("cb-how"); await click('[data-wpt="r"]'); await nxt()
         await snap("cb-rd"); await click('[data-wd="l"]'); await snap("cb-rd-atmost"); await nxt()
         await click('[data-wme="pct"]'); await snap("cb-rm-pct"); await nxt()
-        await snap("cb-rn-pct"); await nxt()
+        await snap("cb-rn-pct-empty"); await pg.fill("#wz-in", "10"); await snap("cb-rn-pct"); await nxt()
         # fat: per day only
         await snap("f-how"); await click('[data-wpt="day"]'); await nxt()
         await snap("f-day"); await nxt(70)

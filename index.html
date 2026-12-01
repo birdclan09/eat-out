@@ -1669,7 +1669,7 @@ const plCard=(j,box)=>{const p0=j.place,name=p0.name||"";
   delete p._need;delete p._busy;if(cur===i&&box.isConnected)draw(0)};
  /* map */
  let m=null,big=null,dots=[];const pm=box.querySelector(".pm");
- const view=(fly)=>{if(!m)return;const p=locs[cur];big.setLatLng([p.la,p.lo]);dots.forEach((d,i)=>d.setOpacity(i===cur?0:1));
+ const view=(fly)=>{if(!m)return;const p=locs[cur];big.setLatLng([p.la,p.lo]);dots.forEach((d,i)=>{const on=cur>0&&i!==cur;d.setOpacity(on?1:0);const e=d.getElement();if(e)e.style.pointerEvents=on?"":"none"});
   let b;if(cur===0)b=p0.mi>0.05?L.latLngBounds([[p0.la,p0.lo],[HOME.la,HOME.lo]]):null;else b=L.latLngBounds(locs.map(o=>[o.la,o.lo]).concat([[HOME.la,HOME.lo]]));
   const o=cur?{paddingTopLeft:[34,66],paddingBottomRight:[34,30],maxZoom:15}:{paddingTopLeft:[30,62],paddingBottomRight:[30,30],maxZoom:15};
   if(fly&&!matchMedia("(prefers-reduced-motion: reduce)").matches){b?m.flyToBounds(b,{...o,duration:.6}):m.flyTo([p0.la,p0.lo],15,{duration:.6})}else{b?m.fitBounds(b,o):m.setView([p0.la,p0.lo],15)}};
@@ -1678,7 +1678,7 @@ const plCard=(j,box)=>{const p0=j.place,name=p0.name||"";
   dots=locs.map((o,i)=>{const d=L.marker([o.la,o.lo],{icon:plDot(i+1),opacity:0,zIndexOffset:-100}).addTo(m);d.on("click",()=>go(i));return d});
   if(N<2)dots.forEach(d=>m.removeLayer(d));
   big=L.marker([p0.la,p0.lo],{icon:plPin(name),interactive:false,zIndexOffset:500}).addTo(m);view(false)}else if(pm)pm.style.display="none";
- const go=i=>{if(i<0||i>=N||i===cur)return;const dir=i>cur?1:-1;const was=cur;cur=i;draw(dir);if(m&&(was===0||i===0))view(true);else if(m)big.setLatLng([locs[i].la,locs[i].lo]),dots.forEach((d,k)=>d.setOpacity(k===i?0:1));need(i);if(i+1<N)need(i+1)};
+ const go=i=>{if(i<0||i>=N||i===cur)return;const dir=i>cur?1:-1;const was=cur;cur=i;draw(dir);if(m&&(was===0||i===0))view(true);else if(m)view(false);need(i);if(i+1<N)need(i+1)};
  /* swipe on the address row */
  function wireSwipe(el){if(N<2)return;let x0=null,y0=0;el.addEventListener("touchstart",e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY},{passive:true});
   el.addEventListener("touchend",e=>{if(x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1))},{passive:true})}

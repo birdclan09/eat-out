@@ -1685,7 +1685,7 @@ const plCard=(j,box)=>{const p0=j.place,name=p0.name||"",RM=()=>matchMedia("(pre
  const idxNow=()=>{const max=car.scrollWidth-car.clientWidth;if(car.scrollLeft>=max-4)return N-1;const w=tl[1].offsetLeft-tl[0].offsetLeft;return Math.max(0,Math.min(N-1,Math.round(car.scrollLeft/w)))};
  const go=i=>{if(!car||i<0||i>=N)return;car.scrollTo({left:Math.min(tl[i].offsetLeft-tl[0].offsetLeft,car.scrollWidth-car.clientWidth),behavior:RM()?"auto":"smooth"})};
  if(car){let tm=0;car.addEventListener("scroll",()=>{const i=idxNow();box.querySelectorAll(".pl-dots i").forEach((d,k)=>d.classList.toggle("on",k===i));clearTimeout(tm);tm=setTimeout(()=>setCur(idxNow()),90)},{passive:true})}
- hours();box._plGo=go;if(N>1)need(1)};
+ hours();box._plGo=go;box._plFit=()=>{if(m)requestAnimationFrame(()=>{m.invalidateSize();view(false)})};if(N>1)need(1)};
 const showPlace=(j,q,box0,tag)=>{if(box0&&j&&j.place)return plCard(j,box0);const box=box0||$("#pc");if(!box)return;const p=j.place,who=(HOME.label||"you").replace(/^from /,"");
  const hrs=p.hours?p.hours.split(/;\s*/).filter(Boolean).map(esc).join("<br>"):"";
  if(box0)box.innerHTML=plH(j,p,hrs,who,tag);else box.innerHTML=(box0?"":hdP("Nearest location"))+`<div class="supbox" style="margin:0"><div style="font-size:18px;font-weight:700">${esc(p.name)}</div><div class="mu" style="margin-top:2px">${p.addr?esc(p.addr):"Address not listed"} · ${Math.round(p.mi*10)/10} mi from ${esc(who)}</div>`+
@@ -1749,16 +1749,25 @@ window.plFetch=async(url)=>{let last;for(let n=0;n<2;n++){const ac=new AbortCont
  try{const r=await fetch(url,{signal:ac.signal}),j=await r.json().catch(()=>({error:"Bad reply"}));if(r.ok||r.status<500)return{r,j};last=new Error((j.error||"Lookup failed")+(j.detail?" ("+j.detail+")":""))}
  catch(e){last=new Error(e.name==="AbortError"?"It took too long to respond.":e.message)}finally{clearTimeout(tt)}
  if(n===0)await new Promise(z=>setTimeout(z,800))}throw last};
-function infWire(){const t=$("#inf-t");if(!t)return;t.onclick=async()=>{const b=$("#inf-b"),open=b.hidden;if(b.dataset.anim)return;b.dataset.anim=1;eoCard(b,t,open,()=>delete b.dataset.anim);if(!open||b.dataset.l)return;b.dataset.l=1;
+function infWire(){const t=$("#inf-t");if(!t)return;
+ /* Build the card's contents off-screen right away (lookup, map and map images), so tapping the name only has to slide it open. */
+ const b0=$("#inf-b");let off=false;const hr=t.closest(".hrow");
+ const offOn=()=>{if(!b0||!b0.hidden)return;off=true;b0.style.cssText=`position:fixed;left:-10000px;top:0;visibility:hidden;pointer-events:none;width:${(hr||b0.parentElement).getBoundingClientRect().width}px`;b0.hidden=false};
+ const offOff=()=>{if(!off)return;off=false;b0.hidden=true;b0.style.cssText=""};
+ t.onclick=()=>{const b=$("#inf-b");offOff();const open=b.hidden;if(b.dataset.anim)return;b.dataset.anim=1;eoCard(b,t,open,()=>delete b.dataset.anim);
+  if(open){const pc=$("#inf-pc");if(pc&&pc._plFit)pc._plFit()}if(open&&!b.dataset.l)prep(false)};
+ const prep=async(bg)=>{const b=$("#inf-b");if(!b||b.dataset.l)return;b.dataset.l=1;if(bg)offOn();
  const pc=$("#inf-pc"),nm=curName(),r=st.view&&R[st.view];
   /* One draw only: a placeholder the size of the map until the detailed lookup answers (max 5 s), then the map once. */
   const k=norm(nm),x=r?null:((st.near&&st.near.items)||[]).concat((st.snear&&st.snear.items)||[]).filter(o=>norm(o.name)===k&&o.la!=null).sort((a,b)=>a.mi-b.mi)[0]||null;
   const pre=r?{found:true,count:1,others:[],place:{name:r.n,addr:r.a,mi:dist(r),la:r.la,lo:r.lo,hours:"",phone:"",website:""}}:x?{found:true,fallback:1,count:1,others:[],place:{name:x.name,addr:x.addr||"",mi:x.mi,la:x.la,lo:x.lo,hours:x.hours||"",phone:"",website:""}}:null;
   {const oc=$("#inf-oc"),P0=r?{name:r.n,la:r.la,lo:r.lo}:x;if(oc&&P0&&P0.la!=null)ocDraw(oc,P0,!r&&hasGet(nm)===0)}
   pc.innerHTML='<div class="pl"><div class="pl-map"><div class="sk" style="height:170px;border-radius:16px;margin:0;padding:0"></div></div><div class="pl-top" style="margin-top:12px;height:58px"><span class="sk" style="width:58px;height:58px;border-radius:16px;flex:none"></span><div class="skt pl-skt"><span class="sk skl"></span><span class="sk sks"></span></div></div><span class="sk" style="height:45px;border-radius:14px;margin:12px 0 0;padding:0"></span></div>';
-  let j=null,err=null;try{j=await Promise.race([loadPlace(nm),new Promise(res=>setTimeout(()=>res(null),5000))])}catch(e){err=e}
-  if(!pc.isConnected)return;
-  if(j&&j.found)showPlace(j,"",pc,"m");else if(pre)showPlace(pre,"",pc,"m");else pc.innerHTML=err?'<div class="mu">Couldn\'t look up the location. '+esc(String(err.message||err).slice(0,100))+'</div>':'<div class="mu">No location details found for this restaurant.</div>'}}
+  let j=null,err=null;try{j=await Promise.race([loadPlace(nm),new Promise(res=>setTimeout(()=>res(null),bg?12000:5000))])}catch(e){err=e}
+  if(!pc.isConnected)return;if(bg&&!off)offOn();
+  if(j&&j.found)showPlace(j,"",pc,"m");else if(pre)showPlace(pre,"",pc,"m");else pc.innerHTML=err?'<div class="mu">Couldn\'t look up the location. '+esc(String(err.message||err).slice(0,100))+'</div>':'<div class="mu">No location details found for this restaurant.</div>';
+  if(bg)setTimeout(offOff,1500);else if(pc._plFit)pc._plFit()};
+ setTimeout(()=>prep(true),0)}
 function render(){
  document.querySelectorAll("body>.mwrap").forEach(o=>o.remove());
  if(st.sel&&!(st.tab==="rest"&&(st.web||st.view)))st.sel=null;if(!(st.tab==="rest"&&(st.web||st.view)))st.onl=0;selBar();

@@ -94,6 +94,8 @@ class App:
                 return await r.fulfill(json={"configured": False})
             if name in ("places", "nearby"):
                 return await r.fulfill(json={"items": [{"name": n, "addr": a, "la": la, "lo": lo, "mi": mi, "cuisine": "", "web": "", "hours": "Mo-Su 10:00-21:00"} for n, a, la, lo, mi in NEAR]})
+            if name == "menus":
+                return await r.fulfill(json={"nonut": {"rumbi island grill": {"date": "2026-12-01", "url": ""}}})
             if name == "place":
                 return await r.fulfill(json=PLACE)
             if name in ("logo", "img", "tile"):
@@ -480,6 +482,7 @@ async def sc_audit(pw, br, root, out):
     screens = [
         ("Nearby", "st.tab='rest';st.view=null;render()"),
         ("Restaurant", "(()=>{const k=Object.keys(R).find(k=>R[k].n==='Rumbi Island Grill');st.tab='rest';st.view=k;render()})()"),
+        ("Nearby (Favorites and Menus pressed)", "st.tab='rest';st.view=null;st.favOnly=true;st.menuOnly=true;render()"),
         ("Favorites", "st.tab='fav';st.view=null;render()"),
         ("Search", "st.tab='find';st.view=null;render()"),
         ("Profile", "st.tab='me';st.view=null;render()"),
@@ -494,6 +497,24 @@ async def sc_audit(pw, br, root, out):
             continue
         await page.wait_for_timeout(1500)
         await page.screenshot(path=str(out / f"screen_{name}.png"))
+        if name.startswith("Nearby (Favorites"):  # a pressed toggle must be unmistakable at a glance
+            info = await page.evaluate("""()=>['#fo','#mo'].map(q=>{const b=document.querySelector(q);if(!b)return{q,missing:1};
+              const lum=c=>{const m=c.match(/[\\d.]+/g).map(Number);return(0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255};
+              const on=getComputedStyle(b),a=lum(on.backgroundColor),f=lum(on.color),mark=getComputedStyle(b,'::before').content;
+              b.classList.remove('on');const off=lum(getComputedStyle(b).backgroundColor);b.classList.add('on');
+              return{q,pressed:b.getAttribute('aria-pressed'),bgGap:Math.abs(a-off),textGap:Math.abs(a-f),mark}})""")
+            for i in info:
+                if i.get("missing"):
+                    probs.append(("pressed", name, f"{i['q']} is not on screen"))
+                    continue
+                if i["pressed"] != "true":
+                    probs.append(("pressed", i["q"], "a pressed toggle must say aria-pressed=true"))
+                if i["bgGap"] < 0.3:
+                    probs.append(("pressed", i["q"], f"pressed and unpressed look too alike (brightness gap {i['bgGap']:.2f}, needs 0.30)"))
+                if i["textGap"] < 0.5:
+                    probs.append(("pressed", i["q"], "pressed label is hard to read against its fill"))
+                if "✓" not in i["mark"]:
+                    probs.append(("pressed", i["q"], "a pressed toggle must show a check mark, not only a color"))
         for o in await page.evaluate("__ui.audit()"):
             probs.append(("audit:" + o["kind"], f"{name}: {o['el']}", o["msg"]))
         if name == "Restaurant":
@@ -503,6 +524,84 @@ async def sc_audit(pw, br, root, out):
             for o in await page.evaluate("__ui.audit()"):
                 probs.append(("audit:" + o["kind"], f"Restaurant (card open): {o['el']}", o["msg"]))
     # pop-ups and sub-screens
+    # Profile order and the two separate startup flows
+    await page.evaluate("st.tab='me';st.view=null;render()")
+    await page.wait_for_timeout(600)
+    pr = await page.evaluate("""()=>{const y=q=>{const e=document.querySelector(q);return e?e.getBoundingClientRect().top:null};
+      return{acct:y('#acct'),goals:y('#drb'),tour:y('#tour-go'),label:(document.querySelector('#tour-go small')||{}).textContent}}""")
+    if None in (pr["acct"], pr["goals"], pr["tour"]) or not (pr["acct"] < pr["goals"] < pr["tour"]):
+        probs.append(("profile", "Profile", f"order must be Account, Macro Goals, Replay The Tour (tops {pr})"))
+    if pr["label"] != "Replay The Quick Tour":
+        probs.append(("profile", "Profile", f"tour row says {pr['label']!r}, want 'Replay The Quick Tour'"))
+    await page.click("#tour-go")
+    await page.wait_for_timeout(500)
+    seen = []
+    for _ in range(12):
+        seen.append(await page.evaluate("(document.querySelector('#onb h1')||{}).textContent||''"))
+        if await page.query_selector("#tu-g"):
+            probs.append(("profile", "Replay The Quick Tour", "replay shows the goals step; it must be the tour only"))
+            break
+        if not await page.query_selector("#tu-n"):
+            break
+        await page.click("#tu-n")
+        await page.wait_for_timeout(250)
+    if "Set Your Goals" in seen:
+        probs.append(("profile", "Replay The Quick Tour", "'Set Your Goals' card appeared in the replay"))
+    if len(seen) < 5:
+        probs.append(("profile", "Replay The Quick Tour", f"replay ended early: {seen}"))
+    await page.evaluate("document.querySelector('#onb')&&document.querySelector('#onb').remove();document.body.style.overflow=''")
+    await page.click("#dr-go")
+    await page.wait_for_timeout(600)
+    if await page.query_selector("#onb"):
+        probs.append(("profile", "Change Macro Goals", "the tour opened; only the goals wizard should"))
+    if not await page.query_selector("#sheet.wiz"):
+        probs.append(("profile", "Change Macro Goals", "the goals wizard did not open"))
+    await page.evaluate("shClose&&shClose()")
+    # Restaurant info panel: Nutrition and Location sit in two matching boxes, each with its own centered button
+    await page.evaluate("(()=>{const k=Object.keys(R).find(k=>R[k].n==='Rumbi Island Grill');st.tab='rest';st.view=k;render()})()")
+    await page.wait_for_timeout(1200)
+    await page.click("#inf-t")
+    await page.wait_for_timeout(1200)
+    await page.evaluate("document.querySelector('.srcd').open=true")
+    await page.wait_for_timeout(900)
+    await page.screenshot(path=str(out / "screen_Info_panel.png"))
+    ib = await page.evaluate("""()=>{const bb=e=>{if(!e)return null;const r=e.getBoundingClientRect();return[r.left,r.right,r.top,r.bottom]};
+      const bx=[...document.querySelectorAll('#inf-b .srcs')].map(bb),btn=[...document.querySelectorAll('#inf-b .srcs a, #inf-b .srcs button')].map(e=>({b:bb(e),t:e.textContent.trim()}));
+      return{bx,btn,hdr:[...document.querySelectorAll('#inf-b .srch')].map(e=>e.textContent)}}""")
+    if len(ib["bx"]) < 1 or len(ib["hdr"]) != len(ib["bx"]):
+        probs.append(("info", "Info panel", f"expected a headed box per section, got {ib['hdr']}"))
+    for i in range(1, len(ib["bx"])):
+        a, b = ib["bx"][0], ib["bx"][i]
+        if abs(a[0] - b[0]) > 0.5 or abs(a[1] - b[1]) > 0.5:
+            probs.append(("info", "Info panel", "the sections are not the same width and left edge"))
+        if not (b[2] - a[3] > 4):
+            probs.append(("info", "Info panel", "the sections touch or overlap"))
+    for q in ib["btn"]:
+        for bxx in ib["bx"]:
+            if bxx[2] <= q["b"][2] <= bxx[3]:
+                l, rr = q["b"][0] - bxx[0], bxx[1] - q["b"][1]
+                if abs(l - rr) > 1.5 or l < 8:
+                    probs.append(("info", q["t"], f"button is not centered in its box ({l:.1f} vs {rr:.1f})"))
+    for o in await page.evaluate("__ui.audit()"):
+        probs.append(("audit:" + o["kind"], f"Info panel: {o['el']}", o["msg"]))
+    await page.click("#inf-t")
+    await page.wait_for_timeout(800)
+    # an online search that finds nothing offers to mark the restaurant right there
+    await page.evaluate("""()=>{SH.name='Rumbi Island Grill';SH.busy=false;SH.note='';shOpen('search');st.rev={name:'Rumbi Island Grill',mode:'search',items:[],notes:['No items with calories and protein were found.'],source:null,guide:''};shDraw()}""")
+    await page.wait_for_timeout(500)
+    await page.screenshot(path=str(out / "screen_Search_empty.png"))
+    if not await page.query_selector("#rv-nn"):
+        probs.append(("search-empty", "Online search found nothing", "no 'Mark As No Menu Published' button"))
+    else:
+        for o in await page.evaluate("__ui.audit()"):
+            probs.append(("audit:" + o["kind"], f"Empty search: {o['el']}", o["msg"]))
+        await page.click("#rv-nn")
+        await page.wait_for_timeout(700)
+        if await page.query_selector("#sheet"):
+            probs.append(("search-empty", "Mark As No Menu Published", "the sheet stayed open after marking"))
+        tt = await page.evaluate("(document.querySelector('.toast')||{}).textContent||''")
+        if "no menu published" not in tt.lower():
+            probs.append(("search-empty", "Mark As No Menu Published", f"no confirmation pop-up (saw {tt!r})"))
     async def audit_here(name):
         await page.wait_for_timeout(700)
         await page.screenshot(path=str(out / f"screen_{name.replace(' ', '_')}.png"))
@@ -666,7 +765,7 @@ return{title:(q('.wzt')||{}).textContent||'',kick:bb(q('.wzk')),h2:bb(q('.wzt'))
  scroll:sc?sc.scrollHeight-sc.clientHeight:0,hover:Math.max(document.documentElement.scrollWidth-innerWidth,sh.scrollWidth-sh.clientWidth),clip,
  input:inp?{v:inp.value,over:inp.scrollWidth-inp.clientWidth,box:bb(inp)}:null,rule:rule?rule.textContent.replace(/\\s+/g,' ').trim():null,
  sugg:[...sh.querySelectorAll('.wzsg')].map(e=>e.textContent),toast:t?{lines:(()=>{const r=document.createRange();r.selectNodeContents(t);return new Set([...r.getClientRects()].map(x=>Math.round(x.top))).size})(),text:t.textContent,r:bb(t)}:null,
- rulebox:bb(q('.wzr')),step:(q('.shh .mu')||{}).textContent||''}}"""
+ rulebox:bb(q('.wzr')),rulelines:rule?(()=>{const w=document.createTreeWalker(rule,NodeFilter.SHOW_TEXT),t=new Set();let n;while(n=w.nextNode()){if(!n.textContent.replace(/[\\s\\u00a0]/g,''))continue;const r=document.createRange();r.selectNodeContents(n);[...r.getClientRects()].forEach(x=>t.add(Math.round(x.top/4)))}return t.size})():0,step:(q('.shh .mu')||{}).textContent||''}}"""
 
 
 async def sc_wizard(pw, br, root, out):
@@ -811,6 +910,8 @@ async def sc_wizard(pw, br, root, out):
         hs = sorted({round(c[3], 1) for c in m["cards"]})
         if len(hs) > 1 and t not in ("review", "review-p-only", "edit-p-how") and not t.startswith(("rank-worst", "rank")):
             probs.append(("uneven", t, f"cards are not the same height: {hs}"))
+        if m.get("rulelines", 0) > 1 and "day" in t:
+            probs.append(("wrap", t, "the short \"Your Rule\" sentence for a daily goal wraps onto a second line; it should sit on one line"))
         if m["kick"] and m["h2"] and m["h2"][1] - (m["kick"][1] + m["kick"][3]) < 2:
             probs.append(("crowded", t, "the heading touches the label above it"))
         if m["input"] and m["rule"] is not None and "daily" not in t and m["input"]["v"]:

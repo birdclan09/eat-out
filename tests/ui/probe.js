@@ -93,7 +93,8 @@
           const rg = document.createRange(); rg.selectNodeContents(el);
           const kr = rg.getBoundingClientRect();
           if (!kr.width) continue;
-          const dl = kr.left - r.left, dr = r.right - kr.right, dt = kr.top - r.top, db = r.bottom - kr.bottom;
+          const pb = getComputedStyle(el, "::before"), pw = pb.content && pb.content !== "none" && pb.content !== "normal" ? (parseFloat(pb.width) || 0) + (parseFloat(cs.columnGap) || 0) : 0; // a ::before glyph (check mark) is part of the centered group
+          const dl = kr.left - r.left - pw, dr = r.right - kr.right, dt = kr.top - r.top, db = r.bottom - kr.bottom;
           const centeredX = cs.justifyContent === "center" || cs.textAlign === "center" || (cs.display.includes("grid") && cs.placeItems.includes("center"));
           const centeredY = cs.alignItems === "center" || (cs.display.includes("grid") && cs.placeItems.includes("center"));
           if (centeredX && Math.abs(dl - dr) > 1.5) add("off-center", el, `content is ${Math.abs(dl - dr).toFixed(1)}px off center left/right (${dl.toFixed(1)} vs ${dr.toFixed(1)})`);

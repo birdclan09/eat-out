@@ -182,9 +182,9 @@ html.th-d,html.th-l{--hb:#e8291c}
 html.th-d body::before,html.th-l body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:var(--hb);z-index:9999}
 /* Top strip behind the clock: frosted glass in the page color (content shows through, blurred). iOS 26 Safari tints its own
    status area from a fixed element at the top, so this also replaces the faded red tint there. */
-html.th-d body::before,html.th-l body::before{background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 .5px 0 #0000001a}
+html.th-d body::before,html.th-l body::before{background:color-mix(in srgb,var(--bg) 14%,transparent);-webkit-backdrop-filter:saturate(170%) blur(14px);backdrop-filter:saturate(170%) blur(14px);box-shadow:none;transition:box-shadow .2s}html.scl.th-d body::before,html.scl.th-l body::before{box-shadow:0 .5px 0 #0000001a}
 /* At the top of a page there is no strip at all, so the red header runs cleanly up behind the clock; the frost appears once you scroll past it. */
-html:not(.scl) body::before{content:none}
+
 html.th-d #app>h1:first-child,html.th-l #app>h1:first-child{background:var(--hb);color:#fff;margin:calc(-14px - env(safe-area-inset-top)) -14px 0;padding:calc(22px + env(safe-area-inset-top)) 18px 2px;font-size:30px}
 html.th-d #app>h1:first-child+.sub,html.th-l #app>h1:first-child+.sub{background:var(--hb);color:#ffffffe0;margin:0 -14px 18px;padding:2px 18px 22px;border-radius:0 0 26px 26px;box-shadow:0 8px 20px -10px var(--hb)}
 html.th-d .sgo,html.th-l .sgo,html.th-l[data-tab] .sgo{background:#2a6fd6;box-shadow:0 4px 14px -4px #2a6fd6}

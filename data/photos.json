@@ -4010,5 +4010,34 @@
   "miss": {},
   "src": "search",
   "cr": ""
+ },
+ "daveshotchicken": {
+  "name": "Dave's Hot Chicken",
+  "site": "daveshotchicken.com",
+  "t": "2026-12-01T23:06:48.153Z",
+  "n": 3,
+  "p": {
+   "chickentender": "https://i.insider.com/68e8ea8b1c1f80efbec5554d?width=600&format=jpeg&auto=webp",
+   "frenchfries": "https://static.wixstatic.com/media/c1574f_bc5261cfa75d484d82fe202a899212c5~mv2.jpg/v1/fill/w_980,h_735,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/c1574f_bc5261cfa75d484d82fe202a899212c5~mv2.jpg",
+   "daveshotmozzarellasticks": "https://thedaveshotchickenmenus.com/wp-content/uploads/2026/08/ChatGPT-Image-Aug-16-2026-10_13_36-AM.webp"
+  },
+  "th": {
+   "chickentender": "https://imgs.search.brave.com/OqZdyfxqvm9CaGnTJheRPSu_iV9FXlijKUc3k8ofCqM/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pLmlu/c2lkZXIuY29tLzY4/ZThlYThiMWMxZjgw/ZWZiZWM1NTU0ZD93/aWR0aD02MDAmZm9y/bWF0PWpwZWcmYXV0/bz13ZWJw",
+   "daveshotmozzarellasticks": "https://imgs.search.brave.com/1gkmOvQVz5xLVUrOx7W7P3DXaF0MkC1bj4DiWiDSzjI/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aGVk/YXZlc2hvdGNoaWNr/ZW5tZW51cy5jb20v/d3AtY29udGVudC91/cGxvYWRzLzIwMjYv/MDgvQ2hhdEdQVC1J/bWFnZS1BdWctMTYt/MjAyNi0xMF8xM18z/Ni1BTS53ZWJw"
+  },
+  "miss": {
+   "chickenslider": "2026-12-01T23:06:33.111Z",
+   "combo3": "2026-12-01T23:06:33.778Z",
+   "singletendermildreaperspice": "2026-12-01T23:06:34.941Z",
+   "macandcheese": "2026-12-01T23:06:35.219Z",
+   "combo12tendersandfries": "2026-12-01T23:06:35.236Z",
+   "singleslider": "2026-12-01T23:06:35.690Z",
+   "maccheese": "2026-12-01T23:06:37.581Z",
+   "cheesefries": "2026-12-01T23:06:42.033Z",
+   "davessauce": "2026-12-01T23:06:46.499Z",
+   "kaleslaw": "2026-12-01T23:06:46.630Z"
+  },
+  "src": "search",
+  "cr": "2026-12-01T23:06:30.925Z"
  }
 }

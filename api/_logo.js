@@ -303,19 +303,19 @@ const recGet = async k => { const v = await db.cmd("HGET", "logos", k); try { re
 const recSet = (k, r) => db.cmd("HSET", "logos", k, JSON.stringify(r));
 // Brandfetch picture for the domain: { b, ct } ; null = 404 (none) ; "err" = couldn't tell.
 const bfGet = async (dom, type) => {
-  try { const r = await timed(`https://cdn.brandfetch.io/domain/${encodeURIComponent(dom)}/w/192/h/192/fallback/404/${type}?c=${process.env.BRANDFETCH_CLIENT_ID || "1idV1osLGLw2CjgZvWv"}`, 6000);
+  try { const r = await fetch(`https://cdn.brandfetch.io/domain/${encodeURIComponent(dom)}/w/192/h/192/fallback/404/${type}?c=${process.env.BRANDFETCH_CLIENT_ID || "1idV1osLGLw2CjgZvWv"}`, { headers: { Accept: "image/png,image/webp,image/jpeg;q=0.9", "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(6000) });
     if (r.status === 404) return null; if (!r.ok) return "err";
     const ct = (r.headers.get("content-type") || "").split(";")[0], b = Buffer.from(await r.arrayBuffer()); return /^image\//.test(ct) && b.length > 300 ? { b, ct } : null; } catch (e) { return "err"; }
 };
 // AI check before a logo is saved for a year: is this picture the restaurant's recognizable logo (not an ad, placeholder,
 // food photo, other business, or an abstract mark most people wouldn't know on its own, like KFC's three stripes)?
 // true / false ; null = couldn't check (no key, error, or a format the check can't read).
-const LOGO_RULE = 2; // records made under an older rule are looked up again
+const LOGO_RULE = 3; // records made under an older rule are looked up again
 const canCheck = () => !!process.env.ANTHROPIC_API_KEY;
 async function looksRight(n, site, img) {
-  if (!canCheck() || !img || !img.b) return null;
+  if (!canCheck() || !img || !img.b) return { v: null, why: "no key" };
   const ct = String(img.ct || "").split(";")[0];
-  if (!/^image\/(png|jpeg|gif|webp)$/.test(ct) || img.b.length > 4e6) return null;
+  if (!/^image\/(png|jpeg|gif|webp)$/.test(ct) || img.b.length > 4e6) return { v: null, why: "format " + ct };
   const c = new AbortController(), tm = setTimeout(() => c.abort(), 15000);
   try {
     const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", signal: c.signal, headers: { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
@@ -326,9 +326,9 @@ Is it this restaurant's own logo that a typical customer would recognize as that
 Answer false if it is an ad or promotion, a food or store photo, a placeholder or question mark, a generic icon, a different business, blank or unreadable, or an abstract shape most customers would not recognize on its own.
 Reply with ONLY compact JSON: {"logo":true,"reason":"short"}` }] }] }) });
     const j = await r.json().catch(() => null), t = j && (j.content || []).filter(x => x.type === "text").map(x => x.text).join("");
-    const m = r.ok && t && t.match(/\{[\s\S]*\}/); if (!m) return null;
-    const o = JSON.parse(m[0]); return o.logo === true ? true : o.logo === false ? false : null;
-  } catch (e) { return null; } finally { clearTimeout(tm); }
+    const m = r.ok && t && t.match(/\{[\s\S]*\}/); if (!m) return { v: null, why: "api " + r.status + " " + String(j && j.error && j.error.message || t || "").slice(0, 80) };
+    const o = JSON.parse(m[0]); return { v: o.logo === true ? true : o.logo === false ? false : null, why: String(o.reason || "").slice(0, 80) };
+  } catch (e) { return { v: null, why: "error " + String(e.message || e).slice(0, 60) }; } finally { clearTimeout(tm); }
 }
 // The app's own finder, in order of quality; each step has an id so a wrong one can be skipped next time.
 async function ownFind(n, st, wd, ll, skip, accept) {
@@ -349,10 +349,15 @@ async function resolve(q, old) {
   if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)) d = "";
   const wd = /^Q\d+$/.test(String(q.wd || "")) ? q.wd : "";
   const st = d || (old && old.d) || await cap(siteByName(n, ll[0], ll[1]), 6000) || "";
-  const rej = [], ai = canCheck() ? LOGO_RULE : 0, T0 = Date.now();
-  const rec = { n, d: st, c: new Date().toISOString(), skip, rp: old && old.rp || "", v: Date.now(), ai, rej };
-  // Each candidate must pass the AI check (when it can run). Out of time: take what's left unchecked rather than nothing.
-  const accept = async (img, id) => { if (!ai || Date.now() - T0 > 40000) return true; const v = await looksRight(n, st, img); if (v === false) { rej.push(id); return false; } return true; };
+  const rej = [], chk = [], ai = canCheck() ? LOGO_RULE : 0, T0 = Date.now();
+  const rec = { n, d: st, c: new Date().toISOString(), skip, rp: old && old.rp || "", v: Date.now(), ai, rej, chk };
+  // Each candidate must pass the AI check. Brandfetch pictures that can't be checked are not used (its icon can be a promo or a
+  // placeholder); the app's own finds are used unchecked only when the check can't run. Out of time: take what's left unchecked.
+  const accept = async (img, id) => {
+    if (!ai || Date.now() - T0 > 40000) { chk.push(id + ":unchecked"); return !id.startsWith("bf-") || !ai; }
+    const c = await looksRight(n, st, img); chk.push(id + ":" + (c.v === true ? "yes" : c.v === false ? "no" : "?") + " " + c.why);
+    if (c.v === false) { rej.push(id); return false; } return c.v === true || !id.startsWith("bf-");
+  };
   // Brandfetch only for known brands (listed in the app, or a Wikidata brand): for small places it just has the site's tiny icon.
   // Its square "icon" (the brand's social avatar) is usually the most recognizable, but can be a promo or a placeholder; the check catches those.
   if (st && !SOCIAL.test(st) && (q.b || wd || await cap(wdByName(n), 5000))) {
@@ -360,7 +365,7 @@ async function resolve(q, old) {
     for (const t of ai ? ["icon", "symbol"] : ["symbol", "icon"]) {
       if (skip.includes("bf-" + t)) continue;
       const g = await bfGet(dom, t); if (!g) continue;
-      if (g === "err" || await accept(g, "bf-" + t)) return { ...rec, src: "bf-" + t, d: dom, why: "brandfetch" };
+      if (g === "err" ? !ai : await accept(g, "bf-" + t)) return { ...rec, src: "bf-" + t, d: dom, why: "brandfetch" };
     }
   }
   const f = await ownFind(n, st, wd, ll, skip, accept);
@@ -373,7 +378,7 @@ async function resolve(q, old) {
   return { ...rec, src: "none", why: "nothing found" };
 }
 const srcId = r => r.src === "own" || r.src === "live" ? r.why : r.src; // what to skip when this logo is reported wrong
-const pubRec = r => r && { n: r.n, src: r.src, d: r.src.startsWith("bf-") ? r.d : "", v: r.v, c: r.c, rp: r.rp || "" };
+const pubRec = (r, x) => r && Object.assign({ n: r.n, src: r.src, d: r.src.startsWith("bf-") ? r.d : "", v: r.v, c: r.c, rp: r.rp || "" }, x ? { why: r.why, chk: r.chk || [] } : {});
 module.exports = async (req, res) => {
   const q = req.query || {};
   const hasDb = db.configured();
@@ -415,10 +420,10 @@ module.exports = async (req, res) => {
       const n = String(q.n || "").trim().slice(0, 60), k = keyOf(n);
       if (k.length < 2) return res.status(400).json({ error: "Missing restaurant name." });
       const old = await recGet(k);
-      if (old && Date.now() - Date.parse(old.c) < YEAR && !(canCheck() && old.ai !== LOGO_RULE)) return res.status(200).json({ rec: pubRec(old) });
+      if (old && Date.now() - Date.parse(old.c) < YEAR && !(canCheck() && old.ai !== LOGO_RULE)) return res.status(200).json({ rec: pubRec(old, 1) });
       const rec = await resolve({ ...q, n }, old);
       await recSet(k, rec);
-      return res.status(200).json({ rec: pubRec(rec) });
+      return res.status(200).json({ rec: pubRec(rec, 1) });
     }
   } catch (e) { res.setHeader("Cache-Control", "no-store"); return res.status(502).json({ error: String(e.message || e).slice(0, 160) }); }
   return live(req, res);

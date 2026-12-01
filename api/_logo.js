@@ -238,14 +238,14 @@ module.exports = async (req, res) => {
     const favP = siteP.then(st => st ? cap(getImg(`https://www.google.com/s2/favicons?domain=${st}&sz=256`, 1200), 6000) : null);
     const wdP = cap(Promise.resolve(siteP).then(() => wdByName(n)).then(q => q ? fromWikidata(q) : null), 10000);
     const isP = cap(byImageSearch(n), 16000);
-    // A website was found: send the browser to Brandfetch for the brand's current official icon (it must load from their CDN).
+    // A website was found: send the browser to Brandfetch for the brand's symbol (not its square "icon", which is the social avatar and can be a promo graphic) (it must load from their CDN).
     // If Brandfetch has no logo the app asks again with nobf=1 and gets the best one found here instead.
     // Brandfetch only for known brands (a Wikidata entry with a logo): for small local places it just stores the site's tiny icon.
     const st0 = await siteP, wdq = await cap(wdByName(n), 5000);
     if (st0 && wdq && !req.query.nobf && !SOCIAL.test(st0)) {
       const dom = st0.split(".").slice(-2).join(".");
       res.setHeader("Cache-Control", "public, max-age=86400, s-maxage=604800");
-      return res.redirect(302, `https://cdn.brandfetch.io/domain/${encodeURIComponent(dom)}/w/192/h/192/fallback/404/icon?c=${process.env.BRANDFETCH_CLIENT_ID || "1idV1osLGLw2CjgZvWv"}`);
+      return res.redirect(302, `https://cdn.brandfetch.io/domain/${encodeURIComponent(dom)}/w/192/h/192/fallback/404/symbol?c=${process.env.BRANDFETCH_CLIENT_ID || "1idV1osLGLw2CjgZvWv"}`);
     }
     let img = null;
     const lg = st0 ? await cap(logoFromSite(st0, n), 10000) : null;

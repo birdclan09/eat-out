@@ -91,22 +91,30 @@ async function crawl(starts, t0) {
   return { cands, pages, host };
 }
 
-// Image search (SERPER_KEY = Google Images via serper.dev, or BRAVE_KEY = Brave image search). Returns [{title, img, thumb, host}].
+// Image search (SERPER_KEY = Google Images via serper.dev, or BRAVE_KEY = Brave image search). Returns [{title, img, thumb, host}],
+// null when no key is set, and THROWS when the search service itself fails (out of credits, bad key, outage), so a failure
+// is never saved as "no photo for this item". If Serper fails and a Brave key is also set, Brave is tried.
 async function imgSearch(q) {
-  const c = new AbortController(), tm = setTimeout(() => c.abort(), 8000);
-  try {
-    if (process.env.SERPER_KEY) {
-      const r = await fetch("https://google.serper.dev/images", { method: "POST", signal: c.signal, headers: { "X-API-KEY": process.env.SERPER_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ q, num: 10, gl: "us" }) });
-      const j = await r.json().catch(() => null);
-      return ((j && j.images) || []).map(x => ({ title: x.title || "", img: x.imageUrl, thumb: x.thumbnailUrl, host: String(x.domain || x.source || "").replace(/^www\./, ""), w: x.imageWidth, h: x.imageHeight }));
-    }
-    if (process.env.BRAVE_KEY) {
+  const one = async (svc) => {
+    const c = new AbortController(), tm = setTimeout(() => c.abort(), 8000);
+    try {
+      if (svc === "serper") {
+        const r = await fetch("https://google.serper.dev/images", { method: "POST", signal: c.signal, headers: { "X-API-KEY": process.env.SERPER_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ q, num: 10, gl: "us" }) });
+        const j = await r.json().catch(() => null);
+        if (!r.ok || !j || !Array.isArray(j.images)) throw new Error("Serper " + r.status + ": " + String((j && (j.message || j.error)) || "no results list").slice(0, 120));
+        return j.images.map(x => ({ title: x.title || "", img: x.imageUrl, thumb: x.thumbnailUrl, host: String(x.domain || x.source || "").replace(/^www\./, ""), w: x.imageWidth, h: x.imageHeight }));
+      }
       const r = await fetch("https://api.search.brave.com/res/v1/images/search?count=10&country=us&safesearch=strict&q=" + encodeURIComponent(q), { signal: c.signal, headers: { "X-Subscription-Token": process.env.BRAVE_KEY, Accept: "application/json" } });
       const j = await r.json().catch(() => null);
-      return ((j && j.results) || []).map(x => { let host = ""; try { host = new URL(x.url).hostname.replace(/^www\./, ""); } catch (e) {} return { title: x.title || "", img: x.properties && x.properties.url, thumb: x.thumbnail && x.thumbnail.src, host }; });
-    }
-    return null;
-  } catch (e) { return []; } finally { clearTimeout(tm); }
+      if (!r.ok || !j || !Array.isArray(j.results)) throw new Error("Brave " + r.status + ": " + String((j && j.error && (j.error.detail || j.error.code)) || "no results list").slice(0, 120));
+      return j.results.map(x => { let host = ""; try { host = new URL(x.url).hostname.replace(/^www\./, ""); } catch (e) {} return { title: x.title || "", img: x.properties && x.properties.url, thumb: x.thumbnail && x.thumbnail.src, host }; });
+    } catch (e) { throw e.name === "AbortError" ? new Error(svc + " timed out") : e; } finally { clearTimeout(tm); }
+  };
+  const svcs = [process.env.SERPER_KEY && "serper", process.env.BRAVE_KEY && "brave"].filter(Boolean);
+  if (!svcs.length) return null;
+  let err = null;
+  for (const s of svcs) { try { return await one(s); } catch (e) { err = e; } }
+  throw err;
 }
 const FILL = /^(menu|nutrition|calorie|calories|review|reviews|recipe|copycat|price|prices|order|online|delivery|new|official|restaurant|com|www|near|me|photo|image|jpg|png)$/;
 const STOCK = /(shutterstock|istockphoto|gettyimages|alamy|dreamstime|123rf|depositphotos|pinterest|facebook|instagram|tiktok|youtube|reddit|yelp|tripadvisor)/i;
@@ -163,14 +171,18 @@ async function searchMode(b, res) {
   const cur = all0[id] || { name, p: {}, miss: {} }, now = Date.now();
   const todo = items.filter(it => { const k = norm(it); return !(cur.p || {})[k] && !((cur.miss || {})[k] && now - Date.parse(cur.miss[k]) < 30 * 864e5); }).slice(0, 40);
   if (!todo.length) return res.status(200).json({ rec: cur, searched: 0 });
-  const found = {}, miss = {};
+  const found = {}, miss = {}; let fails = 0, lastErr = "";
   for (let i = 0; i < todo.length; i += 8) {
+    // Stop early when the search service is failing (e.g. out of credits): nothing is marked as a miss, so these items are tried again later.
+    if (fails >= 3 && !Object.keys(found).length) break;
     await Promise.all(todo.slice(i, i + 8).map(async it => {
-      const list = await imgSearch(`${name} ${it}`);
+      let list;
+      try { list = await imgSearch(`${name} ${it}`); } catch (e) { fails++; lastErr = String(e.message || e); return; }
       const pk = pickImg(list, it, name, site);
       if (pk) found[norm(it)] = pk.u, found["~" + norm(it)] = pk.t; else miss[norm(it)] = new Date().toISOString();
     }));
   }
+  if (!Object.keys(found).length && !Object.keys(miss).length) return res.status(200).json({ rec: cur, searched: 0, error: "Image search failed: " + lastErr });
   let rec = null;
   for (let attempt = 0; attempt < 2; attempt++) {
     const { menus: all, sha } = await readMenus(FILE);
@@ -181,7 +193,7 @@ async function searchMode(b, res) {
     all[id] = rec;
     try { await writeMenus(all, sha, `Photos: ${name} (+${Object.keys(found).length / 2})`, FILE); break; } catch (e) { if (e.status === 409 && attempt === 0) continue; throw e; }
   }
-  return res.status(200).json({ rec, searched: todo.length });
+  return res.status(200).json({ rec, searched: todo.length, failed: fails, error: fails ? "Image search failed for " + fails + " item(s): " + lastErr : undefined });
 }
 
 module.exports = async (req, res) => {

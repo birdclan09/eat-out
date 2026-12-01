@@ -377,7 +377,7 @@ html.th-l body.brand .hrow .chv,.hrow .chv,html.th-l body.brand .hrow:has(#inf-t
 #app>h1:first-child+.sub,html.th-l #app>h1:first-child+.sub{font-size:0!important;line-height:0!important;padding-top:0!important;padding-bottom:16px!important}
 #app>h1:first-child .hii{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin:-8px -8px -8px 2px;padding:0;border:0;background:none;color:inherit;opacity:.7;vertical-align:middle;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #app>h1:first-child .hii svg{width:22px;height:22px}
-#hpop{position:fixed;left:14px;right:14px;z-index:60;padding:12px 16px;border-radius:16px;background:var(--card);color:var(--ink);font-size:14.5px;line-height:1.35;box-shadow:0 6px 20px -8px #0004;opacity:0;transform:translateY(-6px);transition:opacity .2s ease,transform .2s ease;pointer-events:none}
+#hpop{position:fixed;right:14px;z-index:60;padding:8px 12px;border-radius:14px;background:var(--card);color:var(--ink);font-size:13px;font-weight:500;line-height:1.3;box-shadow:0 4px 14px -6px #0004;opacity:0;transform:translateX(-6px);transition:opacity .2s ease,transform .2s ease;pointer-events:none}
 #hpop.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){#hpop{transition:none}}
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -2184,7 +2184,7 @@ body:has(#jbar) #btt{display:none!important}`;
   b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg>';
   b.onclick=e=>{e.stopPropagation();let p=document.getElementById("hpop");if(p){close();return}
    p=document.createElement("div");p.id="hpop";p.setAttribute("role","status");p.textContent=sb.textContent.trim();document.body.appendChild(p);
-   const r=sb.getBoundingClientRect();p.style.top=Math.max(8,r.bottom+8)+"px";requestAnimationFrame(()=>p.classList.add("on"))};
+   const r=b.getBoundingClientRect();p.style.left=Math.round(r.right+2)+"px";p.style.top=Math.round(r.top+r.height/2-p.offsetHeight/2)+"px";requestAnimationFrame(()=>p.classList.add("on"))};
   h.appendChild(b)};
  const close=()=>{const p=document.getElementById("hpop");if(!p)return;p.id="";p.classList.remove("on");setTimeout(()=>p.remove(),200)};
  document.addEventListener("click",close,true);addEventListener("scroll",close,{capture:true,passive:true});

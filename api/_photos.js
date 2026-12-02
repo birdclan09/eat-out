@@ -151,7 +151,7 @@ async function imgSearch(q, bdMs) {
 }
 const FILL = /^(menu|nutrition|calorie|calories|review|reviews|recipe|copycat|price|prices|order|online|delivery|new|official|restaurant|com|www|near|me|photo|image|jpg|png)$/;
 const STOCK = /(shutterstock|istockphoto|gettyimages|alamy|dreamstime|123rf|depositphotos|pinterest|facebook|instagram|tiktok|youtube|reddit|yelp|tripadvisor)/i;
-const MERCH = /\b(t-?shirts?|tees?|hoodies?|sweatshirts?|apparel|merch|merchandise|posters?|gift ?cards?|mugs?|plush)\b/i;
+const MERCH = /\b(t-?shirts?|shirts?|tees?|hoodies?|sweatshirts?|apparel|merch|merchandise|posters?|gift ?cards?|mugs?|plush)\b/i;
 // Best picture for one item: words of the item in the title, the restaurant's own site, a real photo size; no stock-photo sites.
 function pickImg(list, item, rest, site) {
   let best = null, bs = -1;

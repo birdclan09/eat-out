@@ -103,10 +103,9 @@ async function crawl(starts, t0) {
   return { cands, pages, host };
 }
 
-// Image search, cheapest first: BRIGHTDATA_KEY (+ BRIGHTDATA_ZONE, Bright Data SERP API, Google Images; 5,000 free a month),
-// then BRAVE_KEY (Brave image search), then SERPER_KEY (Google Images via serper.dev). Returns [{title, img, thumb, host}],
-// null when no key is set, and THROWS when the search service itself fails (out of credits, bad key, outage), so a failure
-// is never saved as "no photo for this item". If Serper fails and a Brave key is also set, Brave is tried.
+// Image search through Bright Data (BRIGHTDATA_KEY + BRIGHTDATA_ZONE, SERP API, Google Images; 5,000 free a month). Returns [{title, img, thumb, host}],
+// null when no key is set, and THROWS when the search service itself fails (out of credits, bad key, outage, timeout), so a failure
+// is never saved as "no photo for this item".
 
 // Bright Data image results: `title` is only the source site's name, `source` is the picture's caption with that name glued on the end, and `link` is a Google redirect.
 function mapBD(arr) {
@@ -120,34 +119,17 @@ function mapBD(arr) {
   }).filter(x => x.img);
 }
 async function imgSearch(q, bdMs) {
-  const one = async (svc) => {
-    const c = new AbortController(), tm = setTimeout(() => c.abort(), svc === "brightdata" ? (bdMs || 30000) : 8000);
-    try {
-      if (svc === "brightdata") {
-        const u = "https://www.google.com/search?q=" + encodeURIComponent(q) + "&tbm=isch&gl=us&hl=en&brd_json=1";
-        const r = await fetch("https://api.brightdata.com/request", { method: "POST", signal: c.signal, headers: { Authorization: "Bearer " + process.env.BRIGHTDATA_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ zone: process.env.BRIGHTDATA_ZONE || "serp_api1", url: u, format: "raw" }) });
-        const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch (e) {}
-        const arr = j && (j.images || j.image_results || j.images_results);
-        if (!r.ok || !Array.isArray(arr)) throw new Error("Bright Data " + r.status + ": " + String((j && (j.message || j.error)) || t || "no image list").slice(0, 120));
-        return mapBD(arr);
-      }
-      if (svc === "serper") {
-        const r = await fetch("https://google.serper.dev/images", { method: "POST", signal: c.signal, headers: { "X-API-KEY": process.env.SERPER_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ q, num: 10, gl: "us" }) });
-        const j = await r.json().catch(() => null);
-        if (!r.ok || !j || !Array.isArray(j.images)) throw new Error("Serper " + r.status + ": " + String((j && (j.message || j.error)) || "no results list").slice(0, 120));
-        return j.images.map(x => ({ title: x.title || "", img: x.imageUrl, thumb: x.thumbnailUrl, host: String(x.domain || x.source || "").replace(/^www\./, ""), w: x.imageWidth, h: x.imageHeight }));
-      }
-      const r = await fetch("https://api.search.brave.com/res/v1/images/search?count=10&country=us&safesearch=strict&q=" + encodeURIComponent(q), { signal: c.signal, headers: { "X-Subscription-Token": process.env.BRAVE_KEY, Accept: "application/json" } });
-      const j = await r.json().catch(() => null);
-      if (!r.ok || !j || !Array.isArray(j.results)) throw new Error("Brave " + r.status + ": " + String((j && j.error && (j.error.detail || j.error.code)) || "no results list").slice(0, 120));
-      return j.results.map(x => { let host = ""; try { host = new URL(x.url).hostname.replace(/^www\./, ""); } catch (e) {} return { title: x.title || "", img: x.properties && x.properties.url, thumb: x.thumbnail && x.thumbnail.src, host }; });
-    } catch (e) { throw e.name === "AbortError" ? new Error(svc + " timed out") : e; } finally { clearTimeout(tm); }
-  };
-  const svcs = [process.env.BRIGHTDATA_KEY && "brightdata", process.env.BRAVE_KEY && "brave", process.env.SERPER_KEY && "serper"].filter(Boolean);
-  if (!svcs.length) return null;
-  const errs = [];
-  for (const s of svcs) { try { return await one(s); } catch (e) { errs.push(s + ": " + String(e.message || e).slice(0, 100)); } }
-  throw new Error(errs.join(" | "));
+  if (!process.env.BRIGHTDATA_KEY) return null;
+  const c = new AbortController(), tm = setTimeout(() => c.abort(), bdMs || 30000);
+  try {
+    const u = "https://www.google.com/search?q=" + encodeURIComponent(q) + "&tbm=isch&gl=us&hl=en&brd_json=1";
+    const r = await fetch("https://api.brightdata.com/request", { method: "POST", signal: c.signal, headers: { Authorization: "Bearer " + process.env.BRIGHTDATA_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ zone: process.env.BRIGHTDATA_ZONE || "serp_api1", url: u, format: "raw" }) });
+    const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch (e) {}
+    const arr = j && (j.images || j.image_results || j.images_results);
+    if (!r.ok || !Array.isArray(arr)) throw new Error("Bright Data " + r.status + ": " + String((j && (j.message || j.error)) || t || "no image list").slice(0, 120));
+    imgSearch.raw = arr.slice(0, 3);
+    return mapBD(arr);
+  } catch (e) { throw e.name === "AbortError" ? new Error("Bright Data timed out") : e; } finally { clearTimeout(tm); }
 }
 const FILL = /^(menu|nutrition|calorie|calories|review|reviews|recipe|copycat|price|prices|order|online|delivery|new|official|restaurant|com|www|near|me|photo|image|jpg|png)$/;
 const STOCK = /(shutterstock|istockphoto|gettyimages|alamy|dreamstime|123rf|depositphotos|pinterest|facebook|instagram|tiktok|youtube|reddit|yelp|tripadvisor)/i;
@@ -159,6 +141,8 @@ function pickImg(list, item, rest, site) {
     if (!x.img || STOCK.test(x.host) || STOCK.test(x.site || "") || /\.svg|logo/i.test(x.img)) continue;
     if (MERCH.test(x.title || "") || MERCH.test(String(x.img).replace(/[_.\/+]/g, " ")) || /shop|merch|store\./i.test(x.host || "")) continue; // shirts, posters and the like are not food
     const rt = new Set(toks(rest)), tt = toks(x.title).filter(t => !rt.has(t) && !FILL.test(t));
+    // The restaurant's name (or its website) has to show up in the result's title, source site or address: a blog's "pastrami sandwich" photo is not this restaurant's.
+    if (rt.size && !(toks(x.title + " " + (x.site || "") + " " + String(x.host || "").replace(/\W/g, " ")).some(t => rt.has(t)) || (norm(rest).length > 3 && norm(x.host || "").includes(norm(rest))))) continue;
     let v = score(item, tt.join(" ")) + (site && x.host.endsWith(site) ? 0.5 : 0) + (toks(x.title + " " + (x.site || "") + " " + x.host.replace(/\W/g, " ")).some(t => rt.has(t)) ? 0.2 : 0);
     if (x.w && x.h && (x.w < 200 || x.h < 200 || x.w / x.h > 2.5 || x.h / x.w > 2.5)) v -= 0.5;
     if (x.w && x.h) { const m = Math.min(x.w, x.h); v += m < 400 ? -0.2 : Math.min(0.15, (m - 400) / 4000); } // prefer sharp, larger pictures
@@ -242,26 +226,29 @@ async function searchMode(b, res) {
     } catch (e) {}
   }
   let left = todo.filter(it => !found[norm(it)]);
-  const hasKey = !!(process.env.BRIGHTDATA_KEY || process.env.BRAVE_KEY || process.env.SERPER_KEY);
+  const hasKey = !!process.env.BRIGHTDATA_KEY;
   if (!hasKey) left.length = 0;
   // 2) A handful of broad image searches, matched against the whole menu. Not finding an item this way is NOT recorded as a miss. Done at most once a month per restaurant.
   let bulk = "";
   if (left.length > 3 && !(cur.bk && now - Date.parse(cur.bk) < 30 * 864e5)) {
     const cands = [], seen = new Set(); let ok = 0;
-    await Promise.all(bulkQueries(left, name).map(async q => {
-      try { const l = await imgSearch(q, 25000); ok++; for (const x of l || []) if (x.img && !seen.has(x.img)) { seen.add(x.img); cands.push(x); } } catch (e) { fails++; lastErr = String(e.message || e); }
-    }));
+    const qs = bulkQueries(left, name);
+    for (let i = 0; i < qs.length; i += 3) { // 3 at a time: many at once make every search slower
+      await Promise.all(qs.slice(i, i + 3).map(async q => {
+        try { const l = await imgSearch(q, 40000); ok++; for (const x of l || []) if (x.img && !seen.has(x.img)) { seen.add(x.img); cands.push(x); } } catch (e) { fails++; lastErr = String(e.message || e); }
+      }));
+    }
     if (ok) { bulk = new Date().toISOString(); Object.assign(found, matchAll(cands, left, name, site)); left = left.filter(it => !found[norm(it)]); }
   }
   // 3) One search per leftover item, a few per open (these are the only ones recorded as misses).
   left = left.slice(0, 8);
-  for (let i = 0; i < left.length; i += 4) {
+  for (let i = 0; i < left.length; i += 3) {
     // Stop early when the search service is failing (e.g. out of credits): nothing is marked as a miss, so these items are tried again later.
     if (fails >= 3 && !Object.keys(found).length) break;
     if (Date.now() - T0 > 40000) break; // the rest are searched on the next open
-    await Promise.all(left.slice(i, i + 4).map(async it => {
+    await Promise.all(left.slice(i, i + 3).map(async it => {
       let list;
-      try { list = await imgSearch(`${name} ${it}`, 20000); } catch (e) { fails++; lastErr = String(e.message || e); return; }
+      try { list = await imgSearch(`${name} ${it}`, 45000); } catch (e) { fails++; lastErr = String(e.message || e); return; }
       const pk = pickImg(list, it, name, site);
       if (pk) { found[norm(it)] = pk.u; found["~" + norm(it)] = pk.t; } else miss[norm(it)] = new Date().toISOString();
     }));
@@ -295,7 +282,7 @@ async function reportMode(b, res) {
     delete p[k]; delete th[k]; delete miss[k];
     if (found === null) {
       found = false;
-      if (process.env.BRIGHTDATA_KEY || process.env.BRAVE_KEY || process.env.SERPER_KEY) {
+      if (process.env.BRIGHTDATA_KEY) {
         try { const list = (await imgSearch(`${name} ${it}`, 20000)).filter(x => !bad[k].includes(x.img)); const pk = pickImg(list, it, name, c.site || ""); if (pk) found = pk; else miss[k] = new Date().toISOString(); } catch (e) { found = null; }
       }
     }
@@ -313,7 +300,7 @@ module.exports = async (req, res) => {
     // Debug: /api/photos?debug=1&n=Arby's&it=Classic Roast Beef&site=arbys.com[&crawl=1][&to=45 = wait up to 45 s for Bright Data]. Runs ONE image search (1 credit) and shows what happened.
     if (req.method === "GET" && (req.query || {}).debug) {
       const q = req.query, n = String(q.n || "").slice(0, 100), it = String(q.it || "").slice(0, 120), site = String(q.site || "").toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/^www\./, "");
-      const out = { keys: { brightdata: !!process.env.BRIGHTDATA_KEY, brave: !!process.env.BRAVE_KEY, serper: !!process.env.SERPER_KEY, zone: process.env.BRIGHTDATA_ZONE || "serp_api1" } };
+      const out = { keys: { brightdata: !!process.env.BRIGHTDATA_KEY, zone: process.env.BRIGHTDATA_ZONE || "serp_api1" } };
       try { const { menus } = await readPhotos(), c = menus[norm(n)]; out.record = c ? { photos: Object.keys(c.p || {}).length, misses: Object.keys(c.miss || {}).length, crawled: c.cr || "", site: c.site || "", saved: c.t } : "none saved"; } catch (e) { out.record = "read failed: " + String(e.message || e).slice(0, 100); }
       if (n && it) {
         const t0 = Date.now();

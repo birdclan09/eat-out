@@ -186,7 +186,7 @@ const siteByName = async (n, la, lo) => {
   } catch (e) {}
   return "";
 };
-// The restaurant's website from a Google web search (Bright Data, then Serper): the first result that isn't a directory,
+// The restaurant's website from a Google web search (Bright Data): the first result that isn't a directory,
 // delivery or social site and whose address or title carries the restaurant's name.
 const DIR = /(yelp|tripadvisor|doordash|ubereats|grubhub|postmates|seamless|facebook|instagram|twitter|x\.com|tiktok|youtube|mapquest|google|apple\.com|yellowpages|zomato|opentable|restaurantguru|menupix|allmenus|menuweb|sirved|foursquare|wanderlog|restaurantji|chamberofcommerce|bbb\.org|nextdoor|linkedin|wikipedia|toasttab|square\.site|order\.online|slicelife|beyondmenu|menufy|clover)/i;
 const siteBySearch1 = async (n, ll) => {
@@ -208,10 +208,6 @@ const siteBySearch1 = async (n, ll) => {
       const h = pick(list); if (h) return h;
       if (!list.length) siteBySearch1.soft = true;
       siteBySearch1.err = "brightdata " + r.status + (j ? ": json keys " + Object.keys(j).slice(0, 8).join(",") : ": not json: " + t.slice(0, 160).replace(/\s+/g, " ")) + "; " + list.length + " links, none matched: " + list.slice(0, 9).map(x => { let h = "?"; try { h = new URL(x.link || x.url).hostname.replace(/^www\./, ""); } catch (e) {} return h + " [" + Object.keys(x).slice(0, 6).join("/") + "] " + String(x.display_link || x.title || "").slice(0, 40) + " " + String(x.link || x.url || "").slice(0, 60); }).join(" || ");
-    }
-    if (process.env.SERPER_KEY) {
-      const r = await timed("https://google.serper.dev/search", 8000, { method: "POST", headers: { "X-API-KEY": process.env.SERPER_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ q, num: 10, gl: "us" }) });
-      const j = await r.json().catch(() => null), h = j && pick(j.organic); if (h) return h;
     }
   } catch (e) { siteBySearch1.err = String(e.message || e).slice(0, 120); siteBySearch1.soft = true; }
   return "";
@@ -292,7 +288,7 @@ const wdByName = async n => {
 };
 // Never let one slow source eat the whole time limit: give each a cap and resolve to null when it runs out.
 const cap = (p, ms) => Promise.race([Promise.resolve(p).catch(() => null), new Promise(r => setTimeout(() => r(null), ms))]);
-// Website for the live logo lookup: Geoapify first, then the web-search step (Bright Data free tier, then Serper), saved in the shared cache so each name is searched once.
+// Website for the live logo lookup: Geoapify first, then the web-search step (Bright Data free tier), saved in the shared cache so each name is searched once.
 // A miss is only remembered for 2 days, because an empty answer can also mean the search quota ran out.
 const siteOrSearch = async (n, la, lo) => {
   const st = await siteByName(n, la, lo);

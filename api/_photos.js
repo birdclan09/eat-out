@@ -155,15 +155,17 @@ function pickImg(list, item, rest, site) {
   return best && bs >= 0.35 ? { u: best.img, t: best.thumb || "" } : null;
 }
 
+const CHEAP = process.env.CHEAP_MODEL || "claude-haiku-5-5", SMART = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5"; // photo matching runs on Haiku; falls back to Sonnet if Haiku errors
 async function aiMatch(names, cands) {
   if (!process.env.ANTHROPIC_API_KEY || !names.length || !cands.length) return {};
   const list = cands.slice(0, 400).map((c, i) => i + "|" + c.label).join("\n");
-  const r = await fetch("https://api.anthropic.com/v1/messages", {
+  const call = mdl => fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({ model: process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5", max_tokens: 4000, messages: [{ role: "user", content:
+    body: JSON.stringify({ model: mdl, max_tokens: 4000, messages: [{ role: "user", content:
       `Match restaurant menu items to photo captions taken from the same restaurant's website. Only match when the caption clearly shows the same dish or drink (a size difference is fine; a different flavor or protein is not). Leave an item out if unsure.\nReturn ONLY JSON on one line: {"m":[[itemIndex,captionIndex]]}\n\nITEMS:\n${names.map((n, i) => i + "|" + n).join("\n")}\n\nCAPTIONS:\n${list}` }] }),
   });
+  let r = await call(CHEAP); if (!r.ok && CHEAP !== SMART) r = await call(SMART);
   const j = await r.json().catch(() => null);
   const t = j && (j.content || []).filter(b => b.type === "text").map(b => b.text).join("");
   try { const o = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)); const res = {}; (o.m || []).forEach(([i, c]) => { if (names[i] && cands[c]) res[names[i]] = cands[c].url; }); return res; } catch (e) { return {}; }

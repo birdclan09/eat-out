@@ -413,23 +413,25 @@ const canCheck = () => !!process.env.ANTHROPIC_API_KEY;
 // One-time retry of every "no logo found" answer saved before the search fixes (Dec 1, 2026 evening). After that a "none" is kept for the usual year.
 const noneOld = r => r.src === "none" && !(Date.parse(r.c) >= Date.parse("2026-12-02T04:00:00Z"));
 const stale = r => canCheck() && r.ai !== LOGO_RULE && !(r.ai >= 4 && r.src !== "none" && r.src !== "live"); // checked logos are kept; missing or unstored ones are looked up again
+const CHEAP = process.env.CHEAP_MODEL || "claude-haiku-5-5", SMART = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5"; // logo check runs on Haiku; falls back to Sonnet if Haiku errors
 async function looksRight(n, site, img, own) {
   if (!canCheck() || !img || !img.b) return { v: null, why: "no key" };
   const ct = String(img.ct || "").split(";")[0];
   if (!/^image\/(png|jpeg|gif|webp)$/.test(ct) || img.b.length > 4e6) return { v: null, why: "format " + ct };
   const c = new AbortController(), tm = setTimeout(() => c.abort(), 15000);
   try {
-    const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", signal: c.signal, headers: { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-      body: JSON.stringify({ model: process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5", max_tokens: 150, messages: [{ role: "user", content: [
+    const call = mdl => fetch("https://api.anthropic.com/v1/messages", { method: "POST", signal: c.signal, headers: { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+      body: JSON.stringify({ model: mdl, max_tokens: 150, messages: [{ role: "user", content: [
         { type: "image", source: { type: "base64", media_type: ct, data: img.b.toString("base64") } },
         { type: "text", text: `This picture was found as the logo for the restaurant "${String(n).slice(0, 80)}"${site ? " (website " + site + ")" : ""}. It will be shown as a small square app icon next to the restaurant's name.
 ${own ? `It came from the restaurant's own website, so a simple emblem, silhouette or mark the restaurant uses as its icon counts as its logo.
 Answer false ONLY if it is a food, dish or store photo, an ad or promotion, a placeholder or question mark, blank or unreadable, another company's logo (delivery app, payment, social network, website builder), or a website builder's default icon.` : `Is it this restaurant's own logo that a typical customer would recognize as that restaurant (its logo, wordmark, or well-known emblem)?
 Answer false if it is an ad or promotion, a food or store photo, a placeholder or question mark, a generic icon, a different business, blank or unreadable, or an abstract shape most customers would not recognize on its own.`}
 Reply with ONLY compact JSON: {"logo":true,"reason":"short"}` }] }] }) });
+    let mdl = CHEAP, r = await call(mdl); if (!r.ok && mdl !== SMART) { mdl = SMART; r = await call(mdl); }
     const j = await r.json().catch(() => null), t = j && (j.content || []).filter(x => x.type === "text").map(x => x.text).join("");
     const m = r.ok && t && t.match(/\{[\s\S]*\}/); if (!m) return { v: null, why: "api " + r.status + " " + String(j && j.error && j.error.message || t || "").slice(0, 80) };
-    const o = JSON.parse(m[0]); return { v: o.logo === true ? true : o.logo === false ? false : null, why: String(o.reason || "").slice(0, 80) };
+    const o = JSON.parse(m[0]); return { v: o.logo === true ? true : o.logo === false ? false : null, why: String(o.reason || "").slice(0, 70) + " [" + (mdl === CHEAP ? "haiku" : "sonnet") + "]" };
   } catch (e) { return { v: null, why: "error " + String(e.message || e).slice(0, 60) }; } finally { clearTimeout(tm); }
 }
 // The app's own finder, in order of quality; each step has an id so a wrong one can be skipped next time.

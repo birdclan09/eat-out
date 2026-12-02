@@ -4391,5 +4391,25 @@
   "src": "search",
   "cr": "2026-12-02T05:01:18.817Z",
   "bk": "2026-12-02T05:01:43.821Z"
+ },
+ "caferio": {
+  "name": "Cafe Rio",
+  "site": "caferio.com",
+  "t": "2026-12-02T05:08:53.559Z",
+  "n": 5,
+  "p": {
+   "queso": "https://abountifulkitchen.com/wp-content/uploads/2022/02/Cafe-Rio-Copycat-Queso-1-667x1000.jpg",
+   "creamytomatillodressing": "https://donuts2crumpets.com/wp-content/uploads/2022/05/IMG_7428.jpg",
+   "cilantrolimedressing": "https://thecozyfork.com/wp-content/uploads/2024/02/Cafe-Rio-Dressing-Ingredients.jpg",
+   "shreddedchickenbreast": "https://therecipecritic.com/wp-content/uploads/2014/04/caferioshreddedchicken.jpg",
+   "firegrilledchicken": "https://dinnersdishesanddesserts.com/wp-content/uploads/2020/05/Cafe-Rio-Chicken-2.jpg"
+  },
+  "th": {
+   "creamytomatillodressing": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCFdXBybmXH3NXigQfpe-YdDTCNpszP8VxMnCJhWPa3g&s=10"
+  },
+  "miss": {},
+  "src": "search",
+  "cr": "2026-12-02T05:08:08.291Z",
+  "bk": "2026-12-02T05:08:33.296Z"
  }
 }

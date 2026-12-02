@@ -107,9 +107,21 @@ async function crawl(starts, t0) {
 // then BRAVE_KEY (Brave image search), then SERPER_KEY (Google Images via serper.dev). Returns [{title, img, thumb, host}],
 // null when no key is set, and THROWS when the search service itself fails (out of credits, bad key, outage), so a failure
 // is never saved as "no photo for this item". If Serper fails and a Brave key is also set, Brave is tried.
+
+// Bright Data image results: `title` is only the source site's name, `source` is the picture's caption with that name glued on the end, and `link` is a Google redirect.
+function mapBD(arr) {
+  const http = v => typeof v === "string" && /^https?:\/\//.test(v) ? v : "";
+  return arr.map(x => {
+    const site = String(x.title || "").trim(); let cap = String(x.source || "").trim();
+    if (site && cap.toLowerCase().endsWith(site.toLowerCase())) cap = cap.slice(0, cap.length - site.length).trim();
+    const dom = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(site) ? site.toLowerCase().replace(/^www\./, "") : "";
+    let host = dom || site.toLowerCase().replace(/\s+/g, ""); if (!host) { try { const h = new URL(x.link || "").hostname.replace(/^www\./, ""); if (!/(^|\.)google\./.test(h)) host = h; } catch (e) {} }
+    return { title: cap || x.image_alt || site, site, img: http(x.original_image) || http(x.image_url) || http(x.original) || http(x.image), thumb: http(x.image) || http(x.thumbnail), host, w: x.original_width || x.image_width, h: x.original_height || x.image_height };
+  }).filter(x => x.img);
+}
 async function imgSearch(q, bdMs) {
   const one = async (svc) => {
-    const c = new AbortController(), tm = setTimeout(() => c.abort(), svc === "brightdata" ? (bdMs || 15000) : 8000);
+    const c = new AbortController(), tm = setTimeout(() => c.abort(), svc === "brightdata" ? (bdMs || 30000) : 8000);
     try {
       if (svc === "brightdata") {
         const u = "https://www.google.com/search?q=" + encodeURIComponent(q) + "&tbm=isch&gl=us&hl=en&brd_json=1";
@@ -117,10 +129,7 @@ async function imgSearch(q, bdMs) {
         const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch (e) {}
         const arr = j && (j.images || j.image_results || j.images_results);
         if (!r.ok || !Array.isArray(arr)) throw new Error("Bright Data " + r.status + ": " + String((j && (j.message || j.error)) || t || "no image list").slice(0, 120));
-        const http = v => typeof v === "string" && /^https?:\/\//.test(v) ? v : "";
-        imgSearch.raw = arr.slice(0, 3);
-        return arr.map(x => { const link = x.link || x.source_link || x.url || ""; let host = String(x.source || x.domain || ""); try { if (link) host = new URL(link).hostname; } catch (e) {}
-          return { title: x.title || x.image_alt || "", img: http(x.original_image) || http(x.image_url) || http(x.original) || http(x.image), thumb: http(x.image) || http(x.thumbnail), host: host.replace(/^www\./, ""), w: x.original_width || x.image_width, h: x.original_height || x.image_height }; }).filter(x => x.img);
+        return mapBD(arr);
       }
       if (svc === "serper") {
         const r = await fetch("https://google.serper.dev/images", { method: "POST", signal: c.signal, headers: { "X-API-KEY": process.env.SERPER_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ q, num: 10, gl: "us" }) });
@@ -146,9 +155,9 @@ const STOCK = /(shutterstock|istockphoto|gettyimages|alamy|dreamstime|123rf|depo
 function pickImg(list, item, rest, site) {
   let best = null, bs = -1;
   for (const x of list || []) {
-    if (!x.img || STOCK.test(x.host) || /\.svg|logo/i.test(x.img)) continue;
+    if (!x.img || STOCK.test(x.host) || STOCK.test(x.site || "") || /\.svg|logo/i.test(x.img)) continue;
     const rt = new Set(toks(rest)), tt = toks(x.title).filter(t => !rt.has(t) && !FILL.test(t));
-    let v = score(item, tt.join(" ")) + (site && x.host.endsWith(site) ? 0.5 : 0) + (toks(x.title + " " + x.host.replace(/\W/g, " ")).some(t => rt.has(t)) ? 0.2 : 0);
+    let v = score(item, tt.join(" ")) + (site && x.host.endsWith(site) ? 0.5 : 0) + (toks(x.title + " " + (x.site || "") + " " + x.host.replace(/\W/g, " ")).some(t => rt.has(t)) ? 0.2 : 0);
     if (x.w && x.h && (x.w < 200 || x.h < 200 || x.w / x.h > 2.5 || x.h / x.w > 2.5)) v -= 0.5;
     if (x.w && x.h) { const m = Math.min(x.w, x.h); v += m < 400 ? -0.2 : Math.min(0.15, (m - 400) / 4000); } // prefer sharp, larger pictures
     if (v > bs) { bs = v; best = x; }
@@ -214,11 +223,11 @@ async function searchMode(b, res) {
   const left = todo.filter(it => !found[norm(it)]);
   // 2) Image search for what the website didn't have.
   if (!process.env.BRIGHTDATA_KEY && !process.env.BRAVE_KEY && !process.env.SERPER_KEY) left.length = 0;
-  for (let i = 0; i < left.length; i += 8) {
+  for (let i = 0; i < left.length; i += 4) {
     // Stop early when the search service is failing (e.g. out of credits): nothing is marked as a miss, so these items are tried again later.
     if (fails >= 3 && !Object.keys(found).length) break;
     if (Date.now() - T0 > 42000) break; // stay inside the 60 s function limit; the rest are searched on the next open
-    await Promise.all(left.slice(i, i + 8).map(async it => {
+    await Promise.all(left.slice(i, i + 4).map(async it => {
       let list;
       try { list = await imgSearch(`${name} ${it}`); } catch (e) { fails++; lastErr = String(e.message || e); return; }
       const pk = pickImg(list, it, name, site);
@@ -251,7 +260,7 @@ module.exports = async (req, res) => {
       try { const { menus } = await readMenus(FILE), c = menus[norm(n)]; out.record = c ? { photos: Object.keys(c.p || {}).length, misses: Object.keys(c.miss || {}).length, crawled: c.cr || "", site: c.site || "", saved: c.t } : "none saved"; } catch (e) { out.record = "read failed: " + String(e.message || e).slice(0, 100); }
       if (n && it) {
         const t0 = Date.now();
-        try { const list = await imgSearch(`${n} ${it}`, Math.min(55000, Math.max(5000, (+q.to || 15) * 1000))); out.raw = (imgSearch.raw || []).map(x => JSON.stringify(x).slice(0, 700)); out.mapped = (list || []).slice(0, 3).map(x => ({ title: x.title, host: x.host, img: String(x.img || "").slice(0, 100), w: x.w, h: x.h })); out.search = { ms: Date.now() - t0, results: list ? list.length : null, first: (list || []).slice(0, 5).map(x => (x.host || "?") + " | " + String(x.title || "").slice(0, 50)) }; const pk = list && pickImg(list, it, n, site); out.pick = pk ? { host: pk.h || "", url: String(pk.u || "").slice(0, 120) } : "no result passed the match check"; }
+        try { const list = await imgSearch(`${n} ${it}`, Math.min(55000, Math.max(5000, (+q.to || 15) * 1000))); out.rawKeys = Object.keys((imgSearch.raw || [])[0] || {}); out.raw = (imgSearch.raw || []).map(x => JSON.stringify(x).slice(0, 700)); out.mapped = (list || []).slice(0, 3).map(x => ({ title: x.title, host: x.host, img: String(x.img || "").slice(0, 100), w: x.w, h: x.h })); out.search = { ms: Date.now() - t0, results: list ? list.length : null, first: (list || []).slice(0, 5).map(x => (x.host || "?") + " | " + String(x.title || "").slice(0, 50)) }; const pk = list && pickImg(list, it, n, site); out.pick = pk ? { host: pk.h || "", url: String(pk.u || "").slice(0, 120) } : "no result passed the match check"; }
         catch (e) { out.search = { ms: Date.now() - t0, error: String(e.message || e).slice(0, 400) }; }
       }
       if (site && q.crawl) { const t1 = Date.now(); try { const { cands, pages } = await crawl(["https://www." + site, "https://" + site], Date.now() - 20000); out.crawl = { ms: Date.now() - t1, pages: pages.length, photos: cands.length, sample: cands.slice(0, 5).map(c => c.label) }; } catch (e) { out.crawl = { error: String(e.message || e).slice(0, 200) }; } }
@@ -302,4 +311,4 @@ module.exports = async (req, res) => {
     return res.status(502).json({ error: String(e.message || e).slice(0, 200) });
   }
 };
-module.exports.imgSearch = imgSearch; module.exports.extract = extract; module.exports.score = score; module.exports.pickImg = pickImg;
+module.exports.mapBD = mapBD; module.exports.imgSearch = imgSearch; module.exports.extract = extract; module.exports.score = score; module.exports.pickImg = pickImg;

@@ -157,7 +157,7 @@ function pickImg(list, item, rest, site) {
   let best = null, bs = -1;
   for (const x of list || []) {
     if (!x.img || STOCK.test(x.host) || STOCK.test(x.site || "") || /\.svg|logo/i.test(x.img)) continue;
-    if (MERCH.test(x.title || "") || MERCH.test(x.img)) continue; // shirts, posters and the like are not food
+    if (MERCH.test(x.title || "") || MERCH.test(String(x.img).replace(/[_.\/+]/g, " ")) || /shop|merch|store\./i.test(x.host || "")) continue; // shirts, posters and the like are not food
     const rt = new Set(toks(rest)), tt = toks(x.title).filter(t => !rt.has(t) && !FILL.test(t));
     let v = score(item, tt.join(" ")) + (site && x.host.endsWith(site) ? 0.5 : 0) + (toks(x.title + " " + (x.site || "") + " " + x.host.replace(/\W/g, " ")).some(t => rt.has(t)) ? 0.2 : 0);
     if (x.w && x.h && (x.w < 200 || x.h < 200 || x.w / x.h > 2.5 || x.h / x.w > 2.5)) v -= 0.5;

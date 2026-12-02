@@ -3,7 +3,7 @@
 // Only photo addresses already saved in data/photos.json are served, so this can't be used to fetch anything else.
 // Permanent shared copy: when a Vercel Blob store is connected (BLOB_READ_WRITE_TOKEN), each photo is saved there once
 // and read from there afterwards. Order for a phone: its own copy (sw.js) -> Vercel cache -> Blob -> the original website.
-const { readMenus } = require("./_gh");
+const { readPhotos } = require("./_gh");
 const crypto = require("crypto");
 let B = null; try { B = require("@vercel/blob"); } catch (e) {}
 const useBlob = () => !!(B && process.env.BLOB_READ_WRITE_TOKEN);
@@ -31,7 +31,7 @@ const MAXB = 4 * 1024 * 1024; // Vercel functions can return at most 4.5 MB
 let OK = null, okT = 0;
 async function allowed(u) {
   if (!OK || Date.now() - okT > 300000 || !OK.has(u)) {
-    const { menus } = await readMenus("data/photos.json");
+    const { menus } = await readPhotos();
     const s = new Set();
     for (const r of Object.values(menus || {})) for (const m of [r.p, r.th]) for (const v of Object.values(m || {})) if (v) s.add(v);
     OK = s; okT = Date.now();

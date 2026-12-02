@@ -3,7 +3,7 @@
 // POST {name, web?, items:[item names], force?} (needs x-edit-key if EDIT_KEY is set)
 //   -> reads the restaurant's site (home page, then menu pages), collects pictures with their names,
 //      matches them to the menu items, saves and returns { rec, pages, cand }.
-const { readMenus, writeMenus } = require("./_gh");
+const { readPhotos, writePhotos } = require("./_gh");
 const db = require("./_db");
 const MISS_MS = 182 * 864e5; // "no photo found" is remembered for 6 months before that item is searched again
 const FILE = "data/photos.json";
@@ -223,7 +223,7 @@ async function searchMode(b, res) {
   const items = [...new Set((Array.isArray(b.items) ? b.items : []).map(x => String(x || "").trim().slice(0, 120)).filter(Boolean))].slice(0, 400);
   if (!id || !items.length) return res.status(400).json({ error: "Missing restaurant name or items." });
     const site = String(b.web || "").toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/^www\./, "");
-  const { menus: all0 } = await readMenus(FILE);
+  const { menus: all0 } = await readPhotos();
   const cur = all0[id] || { name, p: {}, miss: {} }, now = Date.now();
   const todo = items.filter(it => { const k = norm(it); return !(cur.p || {})[k] && !((cur.miss || {})[k] && now - Date.parse(cur.miss[k]) < MISS_MS); });
   if (!todo.length) return res.status(200).json({ rec: cur, searched: 0 });
@@ -269,14 +269,14 @@ async function searchMode(b, res) {
   if (!Object.keys(found).length && !Object.keys(miss).length && !crawled && !bulk) return res.status(200).json({ rec: cur, searched: 0, error: lastErr ? "Image search failed: " + lastErr : "No image search key is set." });
   let rec = null;
   for (let attempt = 0; attempt < 2; attempt++) {
-    const { menus: all, sha } = await readMenus(FILE);
+    const { menus: all, sha } = await readPhotos();
     const c = all[id] || { name, p: {}, miss: {} };
     const p = Object.assign({}, c.p || {}), th = Object.assign({}, c.th || {});
     const bad = c.bad || {}; for (const k in found) if (k[0] !== "~" && (bad[k] || []).includes(found[k])) { delete found[k]; delete found["~" + k]; }
     for (const k in found) if (k[0] === "~") { if (found[k]) th[k.slice(1)] = found[k]; } else p[k] = found[k];
     rec = { name: c.name || name, site: site || c.site || "", t: new Date().toISOString(), n: Object.keys(p).length, p, th, miss: Object.assign({}, c.miss || {}, miss), src: "search", cr: crawled || c.cr || "", bk: bulk || c.bk || "" , bad: c.bad };
     all[id] = rec;
-    try { await writeMenus(all, sha, `Photos: ${name} (+${Object.keys(found).filter(k => k[0] !== "~").length})`, FILE); break; } catch (e) { if (e.status === 409 && attempt === 0) continue; throw e; }
+    try { await writePhotos(all, sha, `Photos: ${name} (+${Object.keys(found).filter(k => k[0] !== "~").length})`); break; } catch (e) { if (e.status === 409 && attempt === 0) continue; throw e; }
   }
   return res.status(200).json({ rec, searched: todo.length, failed: fails, error: fails ? "Image search failed for " + fails + " item(s): " + lastErr : undefined });
   }
@@ -288,7 +288,7 @@ async function reportMode(b, res) {
   if (!id || !k || !url) return res.status(400).json({ error: "Missing restaurant, item or photo." });
   let found = null;
   for (let attempt = 0; attempt < 2; attempt++) {
-    const { menus: all, sha } = await readMenus(FILE);
+    const { menus: all, sha } = await readPhotos();
     const c = all[id]; if (!c || !c.p || c.p[k] !== url) return res.status(200).json({ rec: c || null, note: "That photo was already changed." });
     const bad = Object.assign({}, c.bad || {}); bad[k] = [...(bad[k] || []), url].slice(-6);
     const p = Object.assign({}, c.p), th = Object.assign({}, c.th || {}), miss = Object.assign({}, c.miss || {});
@@ -302,7 +302,7 @@ async function reportMode(b, res) {
     if (found) { p[k] = found.u; if (found.t) th[k] = found.t; }
     const rec = Object.assign({}, c, { t: new Date().toISOString(), n: Object.keys(p).length, p, th, miss, bad });
     all[id] = rec;
-    try { await writeMenus(all, sha, `Photos: ${name} wrong photo reported (${it})`, FILE); return res.status(200).json({ rec, replaced: !!found }); } catch (e) { if (e.status === 409 && attempt === 0) continue; throw e; }
+    try { await writePhotos(all, sha, `Photos: ${name} wrong photo reported (${it})`); return res.status(200).json({ rec, replaced: !!found }); } catch (e) { if (e.status === 409 && attempt === 0) continue; throw e; }
   }
 }
 
@@ -314,7 +314,7 @@ module.exports = async (req, res) => {
     if (req.method === "GET" && (req.query || {}).debug) {
       const q = req.query, n = String(q.n || "").slice(0, 100), it = String(q.it || "").slice(0, 120), site = String(q.site || "").toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/^www\./, "");
       const out = { keys: { brightdata: !!process.env.BRIGHTDATA_KEY, brave: !!process.env.BRAVE_KEY, serper: !!process.env.SERPER_KEY, zone: process.env.BRIGHTDATA_ZONE || "serp_api1" } };
-      try { const { menus } = await readMenus(FILE), c = menus[norm(n)]; out.record = c ? { photos: Object.keys(c.p || {}).length, misses: Object.keys(c.miss || {}).length, crawled: c.cr || "", site: c.site || "", saved: c.t } : "none saved"; } catch (e) { out.record = "read failed: " + String(e.message || e).slice(0, 100); }
+      try { const { menus } = await readPhotos(), c = menus[norm(n)]; out.record = c ? { photos: Object.keys(c.p || {}).length, misses: Object.keys(c.miss || {}).length, crawled: c.cr || "", site: c.site || "", saved: c.t } : "none saved"; } catch (e) { out.record = "read failed: " + String(e.message || e).slice(0, 100); }
       if (n && it) {
         const t0 = Date.now();
         try { const list = await imgSearch(`${n} ${it}`, Math.min(55000, Math.max(5000, (+q.to || 15) * 1000))); out.rawKeys = Object.keys((imgSearch.raw || [])[0] || {}); out.raw = (imgSearch.raw || []).map(x => JSON.stringify(x).slice(0, 700)); out.mapped = (list || []).slice(0, 3).map(x => ({ title: x.title, host: x.host, img: String(x.img || "").slice(0, 100), w: x.w, h: x.h })); out.search = { ms: Date.now() - t0, results: list ? list.length : null, first: (list || []).slice(0, 5).map(x => (x.host || "?") + " | " + String(x.title || "").slice(0, 50)) }; const pk = list && pickImg(list, it, n, site); out.pick = pk ? { host: pk.h || "", url: String(pk.u || "").slice(0, 120) } : "no result passed the match check"; }
@@ -330,7 +330,7 @@ module.exports = async (req, res) => {
       res.setHeader("Cache-Control", cands.length ? "public, s-maxage=2592000, stale-while-revalidate=604800" : "public, s-maxage=86400");
       return res.status(200).json({ site, pages: pages.length, cands: cands.slice(0, 800).map(c => [c.label, c.url]) });
     }
-    if (req.method === "GET") { const { menus } = await readMenus(FILE); res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=86400"); return res.status(200).json({ photos: menus }); }
+    if (req.method === "GET") { const { menus } = await readPhotos(); res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=86400"); return res.status(200).json({ photos: menus }); }
     if (req.method !== "POST") return res.status(405).json({ error: "Use GET or POST." });
     const b0 = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
     if (b0.mode === "search") return searchMode(b0, res);
@@ -358,11 +358,11 @@ module.exports = async (req, res) => {
     }
     const rec = { name, site: host, t: new Date().toISOString(), n: Object.keys(p).length, p };
     for (let attempt = 0; attempt < 2; attempt++) {
-      const { menus: all, sha } = await readMenus(FILE);
+      const { menus: all, sha } = await readPhotos();
       const cur = all[id];
       if (cur && cur.p && !b.force) rec.p = Object.assign({}, cur.p, rec.p), rec.n = Object.keys(rec.p).length;
       all[id] = rec;
-      try { await writeMenus(all, sha, `Photos: ${name} (${rec.n})`, FILE); break; } catch (e) { if (e.status === 409 && attempt === 0) continue; throw e; }
+      try { await writePhotos(all, sha, `Photos: ${name} (${rec.n})`); break; } catch (e) { if (e.status === 409 && attempt === 0) continue; throw e; }
     }
     return res.status(200).json({ rec, pages: pages.length, cand: cands.length });
   } catch (e) {

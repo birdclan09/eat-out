@@ -109,7 +109,7 @@ async function crawl(starts, t0) {
 // is never saved as "no photo for this item". If Serper fails and a Brave key is also set, Brave is tried.
 async function imgSearch(q) {
   const one = async (svc) => {
-    const c = new AbortController(), tm = setTimeout(() => c.abort(), 8000);
+    const c = new AbortController(), tm = setTimeout(() => c.abort(), svc === "brightdata" ? 15000 : 8000);
     try {
       if (svc === "brightdata") {
         const u = "https://www.google.com/search?q=" + encodeURIComponent(q) + "&tbm=isch&gl=us&hl=en&brd_json=1";
@@ -135,9 +135,9 @@ async function imgSearch(q) {
   };
   const svcs = [process.env.BRIGHTDATA_KEY && "brightdata", process.env.BRAVE_KEY && "brave", process.env.SERPER_KEY && "serper"].filter(Boolean);
   if (!svcs.length) return null;
-  let err = null;
-  for (const s of svcs) { try { return await one(s); } catch (e) { err = e; } }
-  throw err;
+  const errs = [];
+  for (const s of svcs) { try { return await one(s); } catch (e) { errs.push(s + ": " + String(e.message || e).slice(0, 100)); } }
+  throw new Error(errs.join(" | "));
 }
 const FILL = /^(menu|nutrition|calorie|calories|review|reviews|recipe|copycat|price|prices|order|online|delivery|new|official|restaurant|com|www|near|me|photo|image|jpg|png)$/;
 const STOCK = /(shutterstock|istockphoto|gettyimages|alamy|dreamstime|123rf|depositphotos|pinterest|facebook|instagram|tiktok|youtube|reddit|yelp|tripadvisor)/i;

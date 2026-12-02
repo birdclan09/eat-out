@@ -197,14 +197,15 @@ const siteBySearch = async (n, ll) => {
   try {
     if (process.env.BRIGHTDATA_KEY) {
       const u = "https://www.google.com/search?q=" + encodeURIComponent(q) + "&gl=us&hl=en&brd_json=1";
-      const r = await timed("https://api.brightdata.com/request", 8000, { method: "POST", headers: { Authorization: "Bearer " + process.env.BRIGHTDATA_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ zone: process.env.BRIGHTDATA_ZONE || "serp_api1", url: u, format: "raw" }) });
+      const r = await timed("https://api.brightdata.com/request", 14000, { method: "POST", headers: { Authorization: "Bearer " + process.env.BRIGHTDATA_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ zone: process.env.BRIGHTDATA_ZONE || "serp_api1", url: u, format: "raw" }) });
       const j = await r.json().catch(() => null), h = j && pick(j.organic); if (h) return h;
+      siteBySearch.err = "brightdata " + r.status + (j && Array.isArray(j.organic) ? ": " + j.organic.length + " results, none matched" : ": no organic list");
     }
     if (process.env.SERPER_KEY) {
       const r = await timed("https://google.serper.dev/search", 8000, { method: "POST", headers: { "X-API-KEY": process.env.SERPER_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ q, num: 10, gl: "us" }) });
       const j = await r.json().catch(() => null), h = j && pick(j.organic); if (h) return h;
     }
-  } catch (e) {}
+  } catch (e) { siteBySearch.err = String(e.message || e).slice(0, 120); }
   return "";
 };
 const STOCK = /(shutterstock|istockphoto|gettyimages|alamy|dreamstime|123rf|depositphotos|vecteezy|freepik|pinterest|etsy|amazon|ebay|redbubble|teepublic)/i;
@@ -295,7 +296,7 @@ const live = async (req, res) => {
     // Diagnostic: report what each logo source returns for this name, as JSON.
     const out = { name: n, words: words(n) }, t0 = Date.now(), sz = x => x ? { bytes: x.b.length, type: x.ct, w: widthOf(x.b) } : null;
     out.hasKey = !!process.env.GEOAPIFY_KEY;
-    const st = req.query.site || await siteByName(n, ll[0], ll[1]); out.site = st; out.siteSearch = await cap(siteBySearch(n, ll), 10000);
+    const st = req.query.site || await siteByName(n, ll[0], ll[1]); out.site = st; out.siteSearch = await cap(siteBySearch(n, ll), 16000); out.siteSearchErr = siteBySearch.err || null;
     if (st) {
       const pages = [];
       for (const base of [`https://${st}/`, `https://www.${st}/`]) {
@@ -315,7 +316,7 @@ const live = async (req, res) => {
   }
   if (n.length >= 2 && !req.query.d && !req.query.wd) {
     // All sources start at once (website icon, Wikidata logo, image search); the best one that answers in time wins.
-    const siteP = cap(siteOrSearch(n, ll[0], ll[1]), 12000);
+    const siteP = cap(siteOrSearch(n, ll[0], ll[1]), 17000);
     const siP = siteP.then(st => st ? cap(fromSite(st, 256), 9000) : null);
     const favP = siteP.then(st => st ? cap(getImg(`https://www.google.com/s2/favicons?domain=${st}&sz=256`, 1200), 6000) : null);
     const wdP = cap(Promise.resolve(siteP).then(() => wdByName(n)).then(q => q ? fromWikidata(q) : null), 10000);
@@ -437,7 +438,7 @@ async function resolve(q, old) {
   let d = String(q.d || "").toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0];
   if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)) d = "";
   const wd = /^Q\d+$/.test(String(q.wd || "")) ? q.wd : "";
-  const st = d || (old && old.d) || await cap(siteByName(n, ll[0], ll[1]), 6000) || (canCheck() && await cap(siteBySearch(n, ll), 10000)) || "";
+  const st = d || (old && old.d) || await cap(siteByName(n, ll[0], ll[1]), 6000) || (canCheck() && await cap(siteBySearch(n, ll), 16000)) || "";
   const rej = [], chk = [], ai = canCheck() ? LOGO_RULE : 0, T0 = Date.now();
   const rec = { n, d: st, c: new Date().toISOString(), skip, rp: old && old.rp || "", v: Date.now(), ai, rej, chk };
   // Each candidate must pass the AI check. Brandfetch pictures that can't be checked are not used (its icon can be a promo or a

@@ -4211,10 +4211,13 @@
  "arbys": {
   "name": "Arby's",
   "site": "arbys.com",
-  "t": "2026-12-02T04:03:56.045Z",
-  "n": 1,
+  "t": "2026-12-02T04:05:02.322Z",
+  "n": 4,
   "p": {
-   "classicroastbeefnobun": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/2ac5cb4c-db62-43ca-0785-eb67fb042700/download"
+   "classicroastbeefnobun": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/2ac5cb4c-db62-43ca-0785-eb67fb042700/download",
+   "halfpoundroastbeef": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/2ba57547-d998-430b-f23d-f34b4e3dcf00/download",
+   "chickentenders2": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/arbys-menu/f057ab2e-bb8b-4867-140d-5933fb5eb000/download",
+   "hamswissmelt": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/8728af2f-c40c-441d-8444-36dabf28b700/download"
   },
   "th": {},
   "miss": {},

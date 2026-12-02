@@ -2191,7 +2191,7 @@ body:has(#jbar) .toast{bottom:calc(136px + env(safe-area-inset-bottom))}body.has
 #jbar .jbp{position:fixed;top:0;height:env(safe-area-inset-top);width:0;visibility:hidden;box-shadow:none}
 #jbar button{flex:0 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;padding:11px 10px;border-radius:999px;border:1px solid #ffffff60;background:var(--accent);color:#fff;font-family:inherit;letter-spacing:.2px;/* size, weight and line height left to the browser default, exactly like Back To Top */white-space:nowrap;cursor:pointer;box-shadow:0 8px 24px #0006;transition:transform .2s,box-shadow .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
 body.brand #jbar button{background:color-mix(in srgb,var(--brand,#2f5f9e) 68%,#1a1a18)}
-#jbar{justify-content:center}#jbar .jb-bk{padding:11px}#jbar svg{width:18px;height:18px;flex:none}
+#jbar{justify-content:center}#jbar button{min-width:60px}#jbar .jb-bk{padding:11px}#jbar svg{width:18px;height:18px;flex:none}
 #jbar button.on{transform:scale(1.05);border:1.5px solid #fff;box-shadow:0 10px 28px #0008}
 #jbar button.pop{animation:jbp .32s ease-out}@keyframes jbp{45%{transform:scale(1.14)}}
 #jbar button[hidden]{display:none}
@@ -2209,7 +2209,7 @@ body:has(#jbar) #btt{display:none!important}`;
   ensure=()=>{if(typeof st==="undefined"||st.tab!=="rest"||!(st.view||st.web))return;const hr=document.querySelector("#app .hrow");if(!hr)return;
    let j=bar();if(j&&j.isConnected&&j.parentElement===hr.parentElement)return;if(j)j.remove();const p=hr.parentElement;
    j=document.createElement("div");j.id="jbar";
-   j.innerHTML='<button type="button" class="jb-bk" data-j="bk" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-j="tp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>Back To Top</button><button type="button" data-j="sr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>Search</button><i class="jbp"></i>';
+   j.innerHTML='<button type="button" class="jb-bk" data-j="bk" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-j="tp" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button><button type="button" data-j="sr" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button><i class="jbp"></i>';
    p.appendChild(j);
    j.querySelector('[data-j="sr"]').hidden=!tgt("sr");cur="";spy()};
  document.addEventListener("click",e=>{const b=e.target.closest("#jbar [data-j]");if(!b)return;e.preventDefault();const k=b.dataset.j;

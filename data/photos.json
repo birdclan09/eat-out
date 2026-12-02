@@ -4211,8 +4211,8 @@
  "arbys": {
   "name": "Arby's",
   "site": "arbys.com",
-  "t": "2026-12-02T04:20:46.225Z",
-  "n": 37,
+  "t": "2026-12-02T04:28:39.081Z",
+  "n": 36,
   "p": {
    "classicroastbeefnobun": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/2ac5cb4c-db62-43ca-0785-eb67fb042700/download",
    "halfpoundroastbeef": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/2ba57547-d998-430b-f23d-f34b4e3dcf00/download",
@@ -4224,7 +4224,6 @@
    "classicroastbeef": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/8ccc66c6-3a34-4112-6dc4-00c44e543900/download",
    "roastbeefslider": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/8ccc66c6-3a34-4112-6dc4-00c44e543900/download",
    "chickentenders5": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/arbys-menu/e61e805c-a2d5-4e70-09ee-653f7e59a900/download",
-   "doublebeefncheddar": "https://arbysshop.com/cdn/shop/files/arbys_double_beef_shirt_back.jpg?v=1784125540",
    "chickentenders3": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/arbys-menu/e61e805c-a2d5-4e70-09ee-653f7e59a900/download",
    "chickenbaconswiss": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/6c69e8e6-37fb-4197-9539-b1ae2d7dd200/download",
    "chickencordonbleu": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/753daa60-955e-4186-ee94-9482f9875600/download",
@@ -4253,7 +4252,6 @@
    "whitecheddarmacncheese": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/f4565195-930a-4301-e7e8-a50ec3dbc200/download"
   },
   "th": {
-   "doublebeefncheddar": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1SEcnOtXptX3_kNXZx558kaHAXAooHKq56gxWHNE0CA&s",
    "classicbeefncheddar": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_8iKWkp_kVTm4_dqZ56eZc8QQNuDDxSqA8ViQy-GnoQ&s",
    "curlyfriesmedium": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTj8MQg_XeVPSFTzarwBXHEXDW6EftAAxNns6b7k4kkPg&s=10",
    "curlyfriessmall": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTj8MQg_XeVPSFTzarwBXHEXDW6EftAAxNns6b7k4kkPg&s=10",
@@ -4262,7 +4260,12 @@
   "miss": {},
   "src": "search",
   "cr": "2026-12-02T03:49:56.514Z",
-  "bk": "2026-12-02T04:07:51.919Z"
+  "bk": "2026-12-02T04:07:51.919Z",
+  "bad": {
+   "doublebeefncheddar": [
+    "https://arbysshop.com/cdn/shop/files/arbys_double_beef_shirt_back.jpg?v=1784125540"
+   ]
+  }
  },
  "thehabitburgergrill": {
   "name": "The Habit Burger Grill",

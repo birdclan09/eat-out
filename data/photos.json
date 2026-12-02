@@ -3612,8 +3612,8 @@
  "jerseymikessubs": {
   "name": "Jersey Mike's Subs",
   "site": "jerseymikes.com",
-  "t": "2026-12-01T03:01:39.329Z",
-  "n": 48,
+  "t": "2026-12-02T05:03:46.508Z",
+  "n": 47,
   "p": {
    "6roastbeefandprovolonemini": "https://subs.jerseymikes.com/media/static/bedrock/lg/6-roast-beef-reg.png?1587378641",
    "16mikeschickenphillywrap": "https://subs.jerseymikes.com/media/static/bedrock/lg/16-chicken-cheesesteak-reg.png?1587378641",
@@ -3626,7 +3626,6 @@
    "17mikesfamousphillygiant": "https://subs.jerseymikes.com/media/static/bedrock/lg/17-philly-cheesesteak-reg.png?1587378641",
    "6roastbeefandprovolonewrap": "https://subs.jerseymikes.com/media/static/bedrock/lg/6-roast-beef-reg.png?1587378641",
    "9clubsuprememini": "https://subs.jerseymikes.com/media/static/bedrock/lg/9-club-supreme-reg.png?1602122811",
-   "7turkeyandprovolonebowl": "https://cigar-coop.com/wp-content/uploads/2024/07/Jersey_Mikes_No_7_Turkey_and_Provolone.jpg",
    "kidssubham": "https://jerseymikesmenu.net/images/menu/jersey-mikes-kids-sub-ham.webp",
    "mikeshotitalianregular": "https://www.provisioneronline.com/ext/resources/2026/01/22/Mikes-Hot-Italian.webp?t=1769096461",
    "californiaclubsubregular": "http://jerseymikesmenus.com/wp-content/uploads/2025/03/Jersey-Mikes-Club-Sub.png",
@@ -3676,7 +3675,6 @@
    "17mikesfamousphillygiant": "https://imgs.search.brave.com/L-vjZyVKtFZKpIvUJePEa6Muo-6nbeHS691YvscHfrM/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zdWJz/LmplcnNleW1pa2Vz/LmNvbS9tZWRpYS9z/dGF0aWMvYmVkcm9j/ay9sZy8xNy1waGls/bHktY2hlZXNlc3Rl/YWstcmVnLnBuZz8x/NTg3Mzc4NjQx",
    "6roastbeefandprovolonewrap": "https://imgs.search.brave.com/sy6oUX8wHvRspWoqXwgeDDDpuozgUWvwwx9oxEMzfLw/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zdWJz/LmplcnNleW1pa2Vz/LmNvbS9tZWRpYS9z/dGF0aWMvYmVkcm9j/ay9sZy82LXJvYXN0/LWJlZWYtcmVnLnBu/Zz8xNTg3Mzc4NjQx",
    "9clubsuprememini": "https://imgs.search.brave.com/ezIKhtyLuSCHyBi8h3LswZ6SxAIx8DSAVdF-LIgMcrs/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zdWJz/LmplcnNleW1pa2Vz/LmNvbS9tZWRpYS9z/dGF0aWMvYmVkcm9j/ay9sZy85LWNsdWIt/c3VwcmVtZS1yZWcu/cG5nPzE2MDIxMjI4/MTE",
-   "7turkeyandprovolonebowl": "https://imgs.search.brave.com/LrXwVAIDnQRztvPiwqgsRPtrabJPSGk4mDVYrA9GzUg/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9jaWdh/ci1jb29wLmNvbS93/cC1jb250ZW50L3Vw/bG9hZHMvMjAyNC8w/Ny9KZXJzZXlfTWlr/ZXNfTm9fN19UdXJr/ZXlfYW5kX1Byb3Zv/bG9uZS5qcGc",
    "kidssubham": "https://imgs.search.brave.com/KmVO5CgmRBCIPkM_f-wjiGgXHTiH053x9EVOMekvaf8/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9qZXJz/ZXltaWtlc21lbnUu/bmV0L2ltYWdlcy9t/ZW51L2plcnNleS1t/aWtlcy1raWRzLXN1/Yi1oYW0ud2VicA",
    "mikeshotitalianregular": "https://imgs.search.brave.com/jsj8mA6VWIvVVng9jPOcv_xQZ8lJarbxfXOF8gCpRys/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/cHJvdmlzaW9uZXJv/bmxpbmUuY29tL2V4/dC9yZXNvdXJjZXMv/MjAyNi8wMS8yMi9N/aWtlcy1Ib3QtSXRh/bGlhbi53ZWJwP3Q9/MTc2OTA5NjQ2MQ",
    "californiaclubsubregular": "https://imgs.search.brave.com/D7vdOTGYDusyuBsImUjib8aD8li1zws8b8P8_CM5CxM/rs:fit:500:0:1:0/g:ce/aHR0cDovL2plcnNl/eW1pa2VzbWVudXMu/Y29tL3dwLWNvbnRl/bnQvdXBsb2Fkcy8y/MDI1LzAzL0plcnNl/eS1NaWtlcy1DbHVi/LVN1Yi5wbmc",
@@ -3719,7 +3717,12 @@
    "pepperonicheesegiant": "2026-12-01T03:01:30.558Z"
   },
   "src": "search",
-  "cr": "2026-12-01T03:00:36.015Z"
+  "cr": "2026-12-01T03:00:36.015Z",
+  "bad": {
+   "7turkeyandprovolonebowl": [
+    "https://cigar-coop.com/wp-content/uploads/2024/07/Jersey_Mikes_No_7_Turkey_and_Provolone.jpg"
+   ]
+  }
  },
  "texasroadhouse": {
   "name": "Texas Roadhouse",

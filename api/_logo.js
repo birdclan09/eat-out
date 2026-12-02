@@ -410,8 +410,8 @@ const bfGet = async (dom, type) => {
 const OWN = /^(site-logo|site-icon|favicon)$/;
 const LOGO_RULE = 10; // records made under an older rule are looked up again
 const canCheck = () => !!process.env.ANTHROPIC_API_KEY;
-// "No logo found" answers are retried: everything saved before the search fixes (Dec 1, 2026 evening), and anything older than 3 days.
-const noneOld = r => r.src === "none" && (!(Date.parse(r.c) >= Date.parse("2026-12-02T04:00:00Z")) || Date.now() - Date.parse(r.c) > 3 * 864e5);
+// One-time retry of every "no logo found" answer saved before the search fixes (Dec 1, 2026 evening). After that a "none" is kept for the usual year.
+const noneOld = r => r.src === "none" && !(Date.parse(r.c) >= Date.parse("2026-12-02T04:00:00Z"));
 const stale = r => canCheck() && r.ai !== LOGO_RULE && !(r.ai >= 4 && r.src !== "none" && r.src !== "live"); // checked logos are kept; missing or unstored ones are looked up again
 async function looksRight(n, site, img, own) {
   if (!canCheck() || !img || !img.b) return { v: null, why: "no key" };

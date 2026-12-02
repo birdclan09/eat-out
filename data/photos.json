@@ -3234,8 +3234,8 @@
  "subway": {
   "name": "Subway",
   "site": "subway.com",
-  "t": "2026-12-01T00:20:44.221Z",
-  "n": 46,
+  "t": "2026-12-02T05:09:20.984Z",
+  "n": 47,
   "p": {
    "grilledchicken": "https://fastfoodnutrition.org/item-photos/full/176047891763942.png",
    "sweetonionteriyakichickenchicken": "https://tb-static.uber.com/prod/image-proc/processed_images/46baf9b84b45c59a55e93fed5545954a/c67fc65e9b4e16a553eb7574fba090f1.jpeg",
@@ -3282,7 +3282,8 @@
    "doublechocolatecookie": "https://subwayisfresh.com.sg/wp-content/uploads/2022/02/Sides-Double-Chocolate-Cookie.jpg",
    "bajachipotlesandwich": "https://newsroom.subway.com/download/Subway+W1_Baja+Chipotle+Chicken_009.jpg",
    "naturallyflavoredraspberrycheesecakecookie": "https://subwayisfresh.com.sg/wp-content/uploads/2025/09/Raspberry-Cheesecake-Cookie.png",
-   "mayonnaisesandwich": "https://mortadellahead.com/wp-content/uploads/2022/11/subway-tuna-sandwich-recipe-jpg.webp"
+   "mayonnaisesandwich": "https://mortadellahead.com/wp-content/uploads/2022/11/subway-tuna-sandwich-recipe-jpg.webp",
+   "allamericanclubclubs": "https://fastfoodnutrition.org/item-photos/full/167078600747017.png"
   },
   "th": {
    "grilledchicken": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRM_bhk6RhLDaf4WLgbF_-RHGE80nD4mq2t58uVPYVMtw&s=10",
@@ -3335,7 +3336,9 @@
   "miss": {
    "tomatoes3wheels": "2026-11-29T21:11:13.501Z"
   },
-  "src": "search"
+  "src": "search",
+  "cr": "2026-12-02T05:09:01.034Z",
+  "bk": ""
  },
  "roxberryjuiceco": {
   "name": "Roxberry Juice Co.",

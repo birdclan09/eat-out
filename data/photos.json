@@ -3612,7 +3612,7 @@
  "jerseymikessubs": {
   "name": "Jersey Mike's Subs",
   "site": "jerseymikes.com",
-  "t": "2026-12-02T05:03:46.508Z",
+  "t": "2026-12-02T05:03:53.799Z",
   "n": 47,
   "p": {
    "6roastbeefandprovolonemini": "https://subs.jerseymikes.com/media/static/bedrock/lg/6-roast-beef-reg.png?1587378641",
@@ -3624,7 +3624,6 @@
    "16mikeschickenphillybowl": "https://subs.jerseymikes.com/media/static/bedrock/lg/16-chicken-cheesesteak-reg.png?1587378641",
    "teriyakichickensubbowl": "https://www.mamaknowsglutenfree.com/wp-content/uploads/2024/06/JTH_JerseyMikes-Chicken-Bowl-2.jpg",
    "17mikesfamousphillygiant": "https://subs.jerseymikes.com/media/static/bedrock/lg/17-philly-cheesesteak-reg.png?1587378641",
-   "6roastbeefandprovolonewrap": "https://subs.jerseymikes.com/media/static/bedrock/lg/6-roast-beef-reg.png?1587378641",
    "9clubsuprememini": "https://subs.jerseymikes.com/media/static/bedrock/lg/9-club-supreme-reg.png?1602122811",
    "kidssubham": "https://jerseymikesmenu.net/images/menu/jersey-mikes-kids-sub-ham.webp",
    "mikeshotitalianregular": "https://www.provisioneronline.com/ext/resources/2026/01/22/Mikes-Hot-Italian.webp?t=1769096461",
@@ -3661,7 +3660,8 @@
    "pepperonicheeseregular": "https://www.wikihow.com/images/thumb/b/b8/Jersey-Mike's-Secret-Menu-Step-8.jpg/v4-460px-Jersey-Mike's-Secret-Menu-Step-8.jpg",
    "chipotleturkeysubbowl": "https://fastfoodnutrition.org/item-photos/400x267/161358705352559.jpg",
    "chickensaladsubbowl": "https://subs.jerseymikes.com/media/static/bedrock/lg/chicken-salad-reg.png?1744392430",
-   "brownie": "https://www.jerseymikes.com/media/static/bedrock/lg/brownie.png"
+   "brownie": "https://www.jerseymikes.com/media/static/bedrock/lg/brownie.png",
+   "6roastbeefandprovolonewrap": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj97pgRYFosHfFuZGnCP_zy0KAwj5dKzMZiLyU22z9NtjZeqU180jwPD4QK2ueiFgfcCE7Ad0gq5IO3qgMAXMODZPLfKKd60f62ATAtaXwf0fd2ILhYAsMv4ye_GOHhoZCcj7pgY6lbZGBK/s1600/jersey_mikes_roast_beef_sandwich_02.JPG"
   },
   "th": {
    "6roastbeefandprovolonemini": "https://imgs.search.brave.com/sy6oUX8wHvRspWoqXwgeDDDpuozgUWvwwx9oxEMzfLw/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zdWJz/LmplcnNleW1pa2Vz/LmNvbS9tZWRpYS9z/dGF0aWMvYmVkcm9j/ay9sZy82LXJvYXN0/LWJlZWYtcmVnLnBu/Zz8xNTg3Mzc4NjQx",
@@ -3673,7 +3673,6 @@
    "16mikeschickenphillybowl": "https://imgs.search.brave.com/69Je3UZe-wu9P8Ekp4V5G592KMc1QRst5EOtPW2-C3g/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zdWJz/LmplcnNleW1pa2Vz/LmNvbS9tZWRpYS9z/dGF0aWMvYmVkcm9j/ay9sZy8xNi1jaGlj/a2VuLWNoZWVzZXN0/ZWFrLXJlZy5wbmc_/MTU4NzM3ODY0MQ",
    "teriyakichickensubbowl": "https://imgs.search.brave.com/MKAcl-X71txsP4GgKmGcjQkw6kMf6goomwUDpgk9C0c/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/bWFtYWtub3dzZ2x1/dGVuZnJlZS5jb20v/d3AtY29udGVudC91/cGxvYWRzLzIwMjQv/MDYvSlRIX0plcnNl/eU1pa2VzLUNoaWNr/ZW4tQm93bC0yLmpw/Zw",
    "17mikesfamousphillygiant": "https://imgs.search.brave.com/L-vjZyVKtFZKpIvUJePEa6Muo-6nbeHS691YvscHfrM/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zdWJz/LmplcnNleW1pa2Vz/LmNvbS9tZWRpYS9z/dGF0aWMvYmVkcm9j/ay9sZy8xNy1waGls/bHktY2hlZXNlc3Rl/YWstcmVnLnBuZz8x/NTg3Mzc4NjQx",
-   "6roastbeefandprovolonewrap": "https://imgs.search.brave.com/sy6oUX8wHvRspWoqXwgeDDDpuozgUWvwwx9oxEMzfLw/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zdWJz/LmplcnNleW1pa2Vz/LmNvbS9tZWRpYS9z/dGF0aWMvYmVkcm9j/ay9sZy82LXJvYXN0/LWJlZWYtcmVnLnBu/Zz8xNTg3Mzc4NjQx",
    "9clubsuprememini": "https://imgs.search.brave.com/ezIKhtyLuSCHyBi8h3LswZ6SxAIx8DSAVdF-LIgMcrs/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zdWJz/LmplcnNleW1pa2Vz/LmNvbS9tZWRpYS9z/dGF0aWMvYmVkcm9j/ay9sZy85LWNsdWIt/c3VwcmVtZS1yZWcu/cG5nPzE2MDIxMjI4/MTE",
    "kidssubham": "https://imgs.search.brave.com/KmVO5CgmRBCIPkM_f-wjiGgXHTiH053x9EVOMekvaf8/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9qZXJz/ZXltaWtlc21lbnUu/bmV0L2ltYWdlcy9t/ZW51L2plcnNleS1t/aWtlcy1raWRzLXN1/Yi1oYW0ud2VicA",
    "mikeshotitalianregular": "https://imgs.search.brave.com/jsj8mA6VWIvVVng9jPOcv_xQZ8lJarbxfXOF8gCpRys/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/cHJvdmlzaW9uZXJv/bmxpbmUuY29tL2V4/dC9yZXNvdXJjZXMv/MjAyNi8wMS8yMi9N/aWtlcy1Ib3QtSXRh/bGlhbi53ZWJwP3Q9/MTc2OTA5NjQ2MQ",
@@ -3721,6 +3720,9 @@
   "bad": {
    "7turkeyandprovolonebowl": [
     "https://cigar-coop.com/wp-content/uploads/2024/07/Jersey_Mikes_No_7_Turkey_and_Provolone.jpg"
+   ],
+   "6roastbeefandprovolonewrap": [
+    "https://subs.jerseymikes.com/media/static/bedrock/lg/6-roast-beef-reg.png?1587378641"
    ]
   }
  },

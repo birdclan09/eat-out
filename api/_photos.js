@@ -196,6 +196,25 @@ async function findSite(name, near) {
 }
 
 // Public: find photos for a restaurant's menu items by image search. Each item is searched once; results (and misses) are saved for every device.
+
+// A few broad image searches per restaurant ("Arby's menu", "Arby's chicken", ...) return dozens of captioned pictures each; every menu item is matched against all of them at once.
+// That is about 6 searches for a whole menu instead of one slow search per item.
+function bulkQueries(items, name) {
+  const rt = new Set(toks(name)), cnt = {};
+  for (const it of items) for (const t of new Set(toks(it).filter(t => t.length > 2 && !FILL.test(t) && !rt.has(t)))) cnt[t] = (cnt[t] || 0) + 1;
+  const top = Object.entries(cnt).filter(([, c]) => c >= 2).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([t]) => t);
+  return [`${name} menu`, ...top.map(t => `${name} ${t}`)];
+}
+// Broad results are only trusted when the caption has (nearly) every distinctive word of the item, so "Chicken Bacon Swiss" never gets a "Chicken Tenders" picture.
+function matchAll(cands, items, name, site) {
+  const out = {}, rt = new Set(toks(name));
+  for (const it of items) {
+    const A = [...new Set(toks(it).filter(t => !rt.has(t) && !FILL.test(t)))]; if (!A.length) continue;
+    const ok = cands.filter(c => { const B = new Set(toks(c.title)); return A.filter(t => !B.has(t)).length <= Math.floor(A.length / 4); });
+    const pk = ok.length && pickImg(ok, it, name, site); if (pk) { out[norm(it)] = pk.u; out["~" + norm(it)] = pk.t; }
+  }
+  return out;
+}
 async function searchMode(b, res) {
   const T0 = Date.now();
   const name = String(b.name || "").trim().slice(0, 100), id = norm(name);
@@ -204,7 +223,7 @@ async function searchMode(b, res) {
     const site = String(b.web || "").toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/^www\./, "");
   const { menus: all0 } = await readMenus(FILE);
   const cur = all0[id] || { name, p: {}, miss: {} }, now = Date.now();
-  const todo = items.filter(it => { const k = norm(it); return !(cur.p || {})[k] && !((cur.miss || {})[k] && now - Date.parse(cur.miss[k]) < MISS_MS); }).slice(0, 40);
+  const todo = items.filter(it => { const k = norm(it); return !(cur.p || {})[k] && !((cur.miss || {})[k] && now - Date.parse(cur.miss[k]) < MISS_MS); });
   if (!todo.length) return res.status(200).json({ rec: cur, searched: 0 });
   // One search per restaurant at a time: a second phone opening the same restaurant waits for the first one's results instead of searching again.
   const LK = "phlock:" + id; let locked = false;
@@ -220,28 +239,39 @@ async function searchMode(b, res) {
       for (const it of todo) { let best = null, bs = 0; for (const c of cands) { const v = siteScore(it, c.label); if (v > bs) { bs = v; best = c; } } if (best && bs >= 0.62) found[norm(it)] = best.url; }
     } catch (e) {}
   }
-  const left = todo.filter(it => !found[norm(it)]);
-  // 2) Image search for what the website didn't have.
-  if (!process.env.BRIGHTDATA_KEY && !process.env.BRAVE_KEY && !process.env.SERPER_KEY) left.length = 0;
+  let left = todo.filter(it => !found[norm(it)]);
+  const hasKey = !!(process.env.BRIGHTDATA_KEY || process.env.BRAVE_KEY || process.env.SERPER_KEY);
+  if (!hasKey) left.length = 0;
+  // 2) A handful of broad image searches, matched against the whole menu. Not finding an item this way is NOT recorded as a miss. Done at most once a month per restaurant.
+  let bulk = "";
+  if (left.length > 3 && !(cur.bk && now - Date.parse(cur.bk) < 30 * 864e5)) {
+    const cands = [], seen = new Set(); let ok = 0;
+    await Promise.all(bulkQueries(left, name).map(async q => {
+      try { const l = await imgSearch(q, 25000); ok++; for (const x of l || []) if (x.img && !seen.has(x.img)) { seen.add(x.img); cands.push(x); } } catch (e) { fails++; lastErr = String(e.message || e); }
+    }));
+    if (ok) { bulk = new Date().toISOString(); Object.assign(found, matchAll(cands, left, name, site)); left = left.filter(it => !found[norm(it)]); }
+  }
+  // 3) One search per leftover item, a few per open (these are the only ones recorded as misses).
+  left = left.slice(0, 8);
   for (let i = 0; i < left.length; i += 4) {
     // Stop early when the search service is failing (e.g. out of credits): nothing is marked as a miss, so these items are tried again later.
     if (fails >= 3 && !Object.keys(found).length) break;
-    if (Date.now() - T0 > 42000) break; // stay inside the 60 s function limit; the rest are searched on the next open
+    if (Date.now() - T0 > 40000) break; // the rest are searched on the next open
     await Promise.all(left.slice(i, i + 4).map(async it => {
       let list;
-      try { list = await imgSearch(`${name} ${it}`); } catch (e) { fails++; lastErr = String(e.message || e); return; }
+      try { list = await imgSearch(`${name} ${it}`, 20000); } catch (e) { fails++; lastErr = String(e.message || e); return; }
       const pk = pickImg(list, it, name, site);
-      if (pk) found[norm(it)] = pk.u, found["~" + norm(it)] = pk.t; else miss[norm(it)] = new Date().toISOString();
+      if (pk) { found[norm(it)] = pk.u; found["~" + norm(it)] = pk.t; } else miss[norm(it)] = new Date().toISOString();
     }));
   }
-  if (!Object.keys(found).length && !Object.keys(miss).length && !crawled) return res.status(200).json({ rec: cur, searched: 0, error: lastErr ? "Image search failed: " + lastErr : "No image search key is set." });
+  if (!Object.keys(found).length && !Object.keys(miss).length && !crawled && !bulk) return res.status(200).json({ rec: cur, searched: 0, error: lastErr ? "Image search failed: " + lastErr : "No image search key is set." });
   let rec = null;
   for (let attempt = 0; attempt < 2; attempt++) {
     const { menus: all, sha } = await readMenus(FILE);
     const c = all[id] || { name, p: {}, miss: {} };
     const p = Object.assign({}, c.p || {}), th = Object.assign({}, c.th || {});
     for (const k in found) if (k[0] === "~") { if (found[k]) th[k.slice(1)] = found[k]; } else p[k] = found[k];
-    rec = { name: c.name || name, site: site || c.site || "", t: new Date().toISOString(), n: Object.keys(p).length, p, th, miss: Object.assign({}, c.miss || {}, miss), src: "search", cr: crawled || c.cr || "" };
+    rec = { name: c.name || name, site: site || c.site || "", t: new Date().toISOString(), n: Object.keys(p).length, p, th, miss: Object.assign({}, c.miss || {}, miss), src: "search", cr: crawled || c.cr || "", bk: bulk || c.bk || "" };
     all[id] = rec;
     try { await writeMenus(all, sha, `Photos: ${name} (+${Object.keys(found).filter(k => k[0] !== "~").length})`, FILE); break; } catch (e) { if (e.status === 409 && attempt === 0) continue; throw e; }
   }
@@ -311,4 +341,4 @@ module.exports = async (req, res) => {
     return res.status(502).json({ error: String(e.message || e).slice(0, 200) });
   }
 };
-module.exports.mapBD = mapBD; module.exports.imgSearch = imgSearch; module.exports.extract = extract; module.exports.score = score; module.exports.pickImg = pickImg;
+module.exports.mapBD = mapBD; module.exports.bulkQueries = bulkQueries; module.exports.matchAll = matchAll; module.exports.imgSearch = imgSearch; module.exports.extract = extract; module.exports.score = score; module.exports.pickImg = pickImg;

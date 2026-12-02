@@ -3502,8 +3502,8 @@
  "cucina": {
   "name": "Cucina",
   "site": "cucinadeli.com",
-  "t": "2026-12-02T17:29:43.635Z",
-  "n": 18,
+  "t": "2026-12-02T19:18:00.648Z",
+  "n": 23,
   "p": {
    "spinachandricottaravioli": "https://www.gfifoods.com/media/catalog/product/s/p/spinmain_20240909-142420_6ry9zkagmbdc72um.jpg?optimize=high&bg-color=255,255,255&fit=bounds&height=700&width=700&canvas=700:700",
    "butternutsquashravioli": "https://www.gfifoods.com/media/catalog/product/1/2/122141_main20copy_20211023-161649_ubrw5kywvyrk7rzs.jpg",
@@ -3522,7 +3522,12 @@
    "puttanescasauce": "https://www.cucinaandamore.com/cdn/shop/products/4_2d82ff6b-526d-4830-8ce3-7e688274051b.jpg?v=1626463237&width=1920",
    "tomatovodkasauce": "https://www.kroger.com/product/images/large/front/0088433700002",
    "tuscanypumpkinpastasauce": "https://www.gosupps.com/media/catalog/product/cache/25/image/9df78eab33525d08d6e5fb8d27136e95/7/1/71s9R5C4N7L.jpg",
-   "quesocheesedipwithjalapenos": "https://images.eatthismuch.com/thmb/generated_food_34748_warm_tortilla_chips_with_spicy_cheese_dip_6e69ab535bcd.jpg"
+   "quesocheesedipwithjalapenos": "https://images.eatthismuch.com/thmb/generated_food_34748_warm_tortilla_chips_with_spicy_cheese_dip_6e69ab535bcd.jpg",
+   "trufflealfredo": "https://drryor7280ntb.cloudfront.net/media/catalog/product/6/7/677294991088_12_rnixbionrjf27itx.jpg",
+   "gnocchi": "https://images.openfoodfacts.org/images/products/406/145/801/4915/front_de.36.full.jpg",
+   "quesocheesedip": "https://media.fooducate.com/products/images/180x180/52017660-733F-3AC9-4C1C-818E69CC0135-9564.jpeg?fromdev",
+   "polenta": "https://divinacucina.com/wp-content/uploads/2017/11/rsz_img_20171116_175839.jpg",
+   "marinarawithmerlot": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=550,height=550,format=auto,quality=50/https://doordash-static.s3.amazonaws.com/media/photosV2/fbd4de45-07f7-4972-a50c-b7618bf70e45-retina-large-variant-1.jpg"
   },
   "th": {
    "tomatobasilcookingsauce": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGmakCNlgBXZbuP0mKOmUeuUsYRxYQ_Obv8znp0OXHZUL8jFvsqwbwpFw&s=10",

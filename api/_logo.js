@@ -277,6 +277,18 @@ const wdByName = async n => {
 };
 // Never let one slow source eat the whole time limit: give each a cap and resolve to null when it runs out.
 const cap = (p, ms) => Promise.race([Promise.resolve(p).catch(() => null), new Promise(r => setTimeout(() => r(null), ms))]);
+// Website for the live logo lookup: Geoapify first, then the web-search step (Bright Data free tier, then Serper), saved in the shared cache so each name is searched once.
+// A miss is only remembered for 2 days, because an empty answer can also mean the search quota ran out.
+const siteOrSearch = async (n, la, lo) => {
+  const st = await siteByName(n, la, lo);
+  if (st) return st;
+  const cache = require("./_cache"), ck = "sitesr:" + words(n).map(stem).join(" ");
+  const hit = ck.length > 7 ? await cache.get(ck) : null;
+  if (hit && typeof hit.h === "string") return hit.h;
+  const h = await siteBySearch(n, [la, lo]);
+  if (ck.length > 7) await cache.set(ck, { h }, (h ? 90 : 2) * cache.DAY);
+  return h;
+};
 const live = async (req, res) => {
   const n = String(req.query.n || "").trim().slice(0, 60), ll = String(req.query.ll || "").split(",").map(Number);
   if (req.query.debug && n.length >= 2) {
@@ -303,7 +315,7 @@ const live = async (req, res) => {
   }
   if (n.length >= 2 && !req.query.d && !req.query.wd) {
     // All sources start at once (website icon, Wikidata logo, image search); the best one that answers in time wins.
-    const siteP = cap(siteByName(n, ll[0], ll[1]), 6000);
+    const siteP = cap(siteOrSearch(n, ll[0], ll[1]), 12000);
     const siP = siteP.then(st => st ? cap(fromSite(st, 256), 9000) : null);
     const favP = siteP.then(st => st ? cap(getImg(`https://www.google.com/s2/favicons?domain=${st}&sz=256`, 1200), 6000) : null);
     const wdP = cap(Promise.resolve(siteP).then(() => wdByName(n)).then(q => q ? fromWikidata(q) : null), 10000);

@@ -1475,7 +1475,7 @@
  "costavida": {
   "name": "Costa Vida",
   "site": "costavida.com",
-  "t": "2026-11-28T06:37:44.892Z",
+  "t": "2026-12-02T03:54:45.557Z",
   "n": 34,
   "p": {
    "barbacoabeefsingle": "https://d1w7312wesee68.cloudfront.net/p-HfyOs4OVgYVKVIMN6RDhWmFz3PRhiqGVcKIvFquyc/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/0bc600d9-639f-4593-825b-0ff48fbdf146/MenuItem/e24d32a9-6be9-4000-85e8-201b7df48c8f.png",
@@ -1557,7 +1557,8 @@
    "honeybuttershrimp": "2026-11-28T06:37:40.174Z",
    "honeybuttershrimp44oz": "2026-11-28T06:37:42.308Z"
   },
-  "src": "search"
+  "src": "search",
+  "cr": "2026-12-02T03:54:30.349Z"
  },
  "cafezupas": {
   "name": "Café Zupas",

@@ -4296,15 +4296,21 @@
  "thehabitburgergrill": {
   "name": "The Habit Burger Grill",
   "site": "habitburger.com",
-  "t": "2026-12-02T03:55:19.550Z",
-  "n": 1,
+  "t": "2026-12-02T05:09:39.959Z",
+  "n": 4,
   "p": {
-   "santabarbaracobbsalad": "https://www.habitburger.com/dbcwp/wp-content/uploads/2026/02/salad-cobb.jpg"
+   "santabarbaracobbsalad": "https://www.habitburger.com/dbcwp/wp-content/uploads/2026/02/salad-cobb.jpg",
+   "grilledchickencaesarsalad": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgFW1IrTtIRM60-sFSs_OWAeeEIWhzgM_WuFHz4lWg7x6j5hasmtm-JedOgrk9Neqmm0bhv5vyOZ1HdgmxJCcVGEGe_Cyi-CThbzR6E3-dFfujY5Ww2h_wY27DAWMUryVYVyjHrEc7VDeQ/s640/habit-balsamic-grilled-chicken-and-asparagus-salad.jpg",
+   "chickensandwichonciabatta": "https://www.qsrmagazine.com/wp-content/uploads/2019/03/habit-burger-grill-honored-usa-today-1555935298.jpg",
+   "crispychickenbitewith24ozoffries": "https://www.qsrmagazine.com/wp-content/uploads/2023/07/Crispy-Chicken-Sand-Kiosk-Hero-Image-1080x913-1.jpg"
   },
-  "th": {},
+  "th": {
+   "grilledchickencaesarsalad": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToW741XFbOnoMJOgV2-dKMB8CiBl_QqSpDUk9n--e02g&s=10"
+  },
   "miss": {},
   "src": "search",
-  "cr": "2026-12-02T03:54:34.357Z"
+  "cr": "2026-12-02T03:54:34.357Z",
+  "bk": "2026-12-02T05:09:19.648Z"
  },
  "burgerking": {
   "name": "Burger King",

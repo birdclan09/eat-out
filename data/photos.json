@@ -4211,8 +4211,8 @@
  "arbys": {
   "name": "Arby's",
   "site": "arbys.com",
-  "t": "2026-12-02T04:06:13.764Z",
-  "n": 9,
+  "t": "2026-12-02T04:08:12.253Z",
+  "n": 25,
   "p": {
    "classicroastbeefnobun": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/2ac5cb4c-db62-43ca-0785-eb67fb042700/download",
    "halfpoundroastbeef": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/2ba57547-d998-430b-f23d-f34b4e3dcf00/download",
@@ -4222,12 +4222,35 @@
    "doubleroastbeef": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/8ccc66c6-3a34-4112-6dc4-00c44e543900/download",
    "halfpoundbeefncheddar": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/2d498591-8a67-4fd0-aaa6-c50511c4b300/download",
    "classicroastbeef": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/8ccc66c6-3a34-4112-6dc4-00c44e543900/download",
-   "roastbeefslider": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/8ccc66c6-3a34-4112-6dc4-00c44e543900/download"
+   "roastbeefslider": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/8ccc66c6-3a34-4112-6dc4-00c44e543900/download",
+   "chickentenders5": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/arbys-menu/e61e805c-a2d5-4e70-09ee-653f7e59a900/download",
+   "doublebeefncheddar": "https://arbysshop.com/cdn/shop/files/arbys_double_beef_shirt_back.jpg?v=1784125540",
+   "chickentenders3": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/arbys-menu/e61e805c-a2d5-4e70-09ee-653f7e59a900/download",
+   "chickenbaconswiss": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/6c69e8e6-37fb-4197-9539-b1ae2d7dd200/download",
+   "chickencordonbleu": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/753daa60-955e-4186-ee94-9482f9875600/download",
+   "classicbeefncheddar": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/476a6b53-36cd-4348-9c33-484ddf202800/download",
+   "chickenslider": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/784f4596-e3ae-404c-fa55-c499d0d15f00/download",
+   "crispychicken": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/da12871b-0ab7-45da-494b-184d49192c00/download",
+   "buffalochicken": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/c36b3954-cb1e-4517-97fc-11843a807700/download",
+   "ranchchickenwrap": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/de4dec17-af4e-4e83-a311-28607a7e2b00/download",
+   "buffalochickenslider": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/5b8ccb28-b3c5-45c7-bea4-5a66872d6600/download",
+   "pecanchickensaladsandwich": "https://copykat.com/wp-content/uploads/2023/12/Arbys-Pecan-Chicken-Salad-Sandwich-Pin-5.jpg",
+   "cheddarcheesesauce": "https://forktospoon.com/wp-content/uploads/2025/08/Arbys-Cheddar-Cheese-Sauce-Recipe.png",
+   "curlyfriesmedium": "https://www.lifesatomato.com/wp-content/uploads/2022/08/Copycat-Arbys-Beef-n-Cheddar-with-Curly-Fries.jpg",
+   "curlyfriessmall": "https://www.lifesatomato.com/wp-content/uploads/2022/08/Copycat-Arbys-Beef-n-Cheddar-with-Curly-Fries.jpg",
+   "curlyfrieslarge": "https://www.lifesatomato.com/wp-content/uploads/2022/08/Copycat-Arbys-Beef-n-Cheddar-with-Curly-Fries.jpg"
   },
-  "th": {},
+  "th": {
+   "doublebeefncheddar": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1SEcnOtXptX3_kNXZx558kaHAXAooHKq56gxWHNE0CA&s",
+   "classicbeefncheddar": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_8iKWkp_kVTm4_dqZ56eZc8QQNuDDxSqA8ViQy-GnoQ&s",
+   "curlyfriesmedium": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTj8MQg_XeVPSFTzarwBXHEXDW6EftAAxNns6b7k4kkPg&s=10",
+   "curlyfriessmall": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTj8MQg_XeVPSFTzarwBXHEXDW6EftAAxNns6b7k4kkPg&s=10",
+   "curlyfrieslarge": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTj8MQg_XeVPSFTzarwBXHEXDW6EftAAxNns6b7k4kkPg&s=10"
+  },
   "miss": {},
   "src": "search",
-  "cr": "2026-12-02T03:49:56.514Z"
+  "cr": "2026-12-02T03:49:56.514Z",
+  "bk": "2026-12-02T04:07:51.919Z"
  },
  "thehabitburgergrill": {
   "name": "The Habit Burger Grill",

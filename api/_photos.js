@@ -118,6 +118,7 @@ async function imgSearch(q, bdMs) {
         const arr = j && (j.images || j.image_results || j.images_results);
         if (!r.ok || !Array.isArray(arr)) throw new Error("Bright Data " + r.status + ": " + String((j && (j.message || j.error)) || t || "no image list").slice(0, 120));
         const http = v => typeof v === "string" && /^https?:\/\//.test(v) ? v : "";
+        imgSearch.raw = arr.slice(0, 3);
         return arr.map(x => { const link = x.link || x.source_link || x.url || ""; let host = String(x.source || x.domain || ""); try { if (link) host = new URL(link).hostname; } catch (e) {}
           return { title: x.title || x.image_alt || "", img: http(x.original_image) || http(x.image_url) || http(x.original) || http(x.image), thumb: http(x.image) || http(x.thumbnail), host: host.replace(/^www\./, ""), w: x.original_width || x.image_width, h: x.original_height || x.image_height }; }).filter(x => x.img);
       }
@@ -250,7 +251,7 @@ module.exports = async (req, res) => {
       try { const { menus } = await readMenus(FILE), c = menus[norm(n)]; out.record = c ? { photos: Object.keys(c.p || {}).length, misses: Object.keys(c.miss || {}).length, crawled: c.cr || "", site: c.site || "", saved: c.t } : "none saved"; } catch (e) { out.record = "read failed: " + String(e.message || e).slice(0, 100); }
       if (n && it) {
         const t0 = Date.now();
-        try { const list = await imgSearch(`${n} ${it}`, Math.min(55000, Math.max(5000, (+q.to || 15) * 1000))); out.search = { ms: Date.now() - t0, results: list ? list.length : null, first: (list || []).slice(0, 5).map(x => (x.host || "?") + " | " + String(x.title || "").slice(0, 50)) }; const pk = list && pickImg(list, it, n, site); out.pick = pk ? { host: pk.h || "", url: String(pk.u || "").slice(0, 120) } : "no result passed the match check"; }
+        try { const list = await imgSearch(`${n} ${it}`, Math.min(55000, Math.max(5000, (+q.to || 15) * 1000))); out.raw = (imgSearch.raw || []).map(x => JSON.stringify(x).slice(0, 700)); out.mapped = (list || []).slice(0, 3).map(x => ({ title: x.title, host: x.host, img: String(x.img || "").slice(0, 100), w: x.w, h: x.h })); out.search = { ms: Date.now() - t0, results: list ? list.length : null, first: (list || []).slice(0, 5).map(x => (x.host || "?") + " | " + String(x.title || "").slice(0, 50)) }; const pk = list && pickImg(list, it, n, site); out.pick = pk ? { host: pk.h || "", url: String(pk.u || "").slice(0, 120) } : "no result passed the match check"; }
         catch (e) { out.search = { ms: Date.now() - t0, error: String(e.message || e).slice(0, 400) }; }
       }
       if (site && q.crawl) { const t1 = Date.now(); try { const { cands, pages } = await crawl(["https://www." + site, "https://" + site], Date.now() - 20000); out.crawl = { ms: Date.now() - t1, pages: pages.length, photos: cands.length, sample: cands.slice(0, 5).map(c => c.label) }; } catch (e) { out.crawl = { error: String(e.message || e).slice(0, 200) }; } }

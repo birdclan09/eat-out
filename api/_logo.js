@@ -198,8 +198,14 @@ const siteBySearch = async (n, ll) => {
     if (process.env.BRIGHTDATA_KEY) {
       const u = "https://www.google.com/search?q=" + encodeURIComponent(q) + "&gl=us&hl=en&brd_json=1";
       const r = await timed("https://api.brightdata.com/request", 14000, { method: "POST", headers: { Authorization: "Bearer " + process.env.BRIGHTDATA_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ zone: process.env.BRIGHTDATA_ZONE || "serp_api1", url: u, format: "raw" }) });
-      const j = await r.json().catch(() => null), h = j && pick(j.organic); if (h) return h;
-      siteBySearch.err = "brightdata " + r.status + (j && Array.isArray(j.organic) ? ": " + j.organic.length + " results, none matched" : ": no organic list");
+      // Bright Data can answer 200 in a few shapes: parsed JSON (organic list under a few possible names) or plain page HTML. Read all of them.
+      const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch (e) {}
+      let list = j && (j.organic || j.organic_results || j.results || j.web_results || (j.body && j.body.organic));
+      if (!Array.isArray(list)) {
+        list = [...t.matchAll(/href="(https?:\/\/[^"#]+)"/g)].map(m => ({ link: m[1].replace(/&amp;/g, "&") })).filter(x => { try { return !/(^|\.)google\./i.test(new URL(x.link).hostname); } catch (e) { return false; } });
+      }
+      const h = pick(list); if (h) return h;
+      siteBySearch.err = "brightdata " + r.status + (j ? ": json keys " + Object.keys(j).slice(0, 8).join(",") : ": not json, " + t.length + " chars") + "; " + list.length + " links, none matched";
     }
     if (process.env.SERPER_KEY) {
       const r = await timed("https://google.serper.dev/search", 8000, { method: "POST", headers: { "X-API-KEY": process.env.SERPER_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ q, num: 10, gl: "us" }) });

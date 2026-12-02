@@ -4588,11 +4588,13 @@
  "littlecaesars": {
   "name": "Little Caesars",
   "site": "littlecaesars.com",
-  "t": "2026-12-02T14:29:55.185Z",
-  "n": 2,
+  "t": "2026-12-02T14:30:43.861Z",
+  "n": 4,
   "p": {
    "stuffedcrustpepperonipizza": "https://hips.hearstapps.com/hmg-prod/images/img-9463-jpg-691f5c84cb27a.jpg?crop=0.509xw:0.678xh;0.0340xw,0.227xh&resize=640:*",
-   "crazycombo": "https://www.mashed.com/img/gallery/heres-how-to-get-crazy-crust-year-round-at-little-caesars/l-intro-1795036383.jpg"
+   "crazycombo": "https://www.mashed.com/img/gallery/heres-how-to-get-crazy-crust-year-round-at-little-caesars/l-intro-1795036383.jpg",
+   "buffalocaesarwings": "https://littlecaesarsksa.com/wp-content/uploads/2018/07/Sides_Buffalo-Wings_1.png",
+   "extracheesecustomroundpizzatopping": "https://mobilestatic.littlecaesars.com/new-menu/web/en-us/EMB-Cheese.png"
   },
   "th": {
    "crazycombo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTR7JD7kzN3YFvF68thrbwlfwkf-i5lTnzLXsfxNY-Bvw&s=10"

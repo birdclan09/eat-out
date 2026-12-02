@@ -4603,5 +4603,24 @@
   "src": "search",
   "cr": "2026-12-02T14:28:34.858Z",
   "bk": "2026-12-02T14:29:54.863Z"
+ },
+ "dees": {
+  "name": "Dee's",
+  "site": "",
+  "t": "2026-12-02T14:49:44.094Z",
+  "n": 6,
+  "p": {
+   "cheddarcheesesmashedpotatoes": "https://www.instacart.com/image-server/600x/www.instacart.com/assets/domains/product-image/file/large_e60f41eb-aa26-48bb-8bf8-e0e1c6d17e3f.png",
+   "chocolatesnackcake": "https://www.gosupps.com/media/catalog/product/7/1/712C7BVjtsL.jpg",
+   "potatoesobrien": "https://d2lnr5mha7bycj.cloudfront.net/product-image/file/large_982ab262-29b2-424d-998e-398288f9ea7b.png",
+   "shreddedhashbrownpotatoes": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/ba30e969-a6c7-4210-825a-72daf7383b64-retina-large.jpg",
+   "hashbrownpotatopatties": "https://www.instacart.com/assets/domains/product-image/file/large_8ea2fd48-2920-41e9-907e-f2b857cfe4fd.png",
+   "pancakes": "https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_400,q_60,w_640/v1/crm/virginia/LDees_1b0147e4-5056-a36a-07d7b85ece5f3230.jpg"
+  },
+  "th": {},
+  "miss": {},
+  "src": "search",
+  "cr": "",
+  "bk": "2026-12-02T14:48:58.808Z"
  }
 }

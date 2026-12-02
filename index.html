@@ -2193,7 +2193,6 @@ body:has(#jbar) .toast{bottom:calc(136px + env(safe-area-inset-bottom))}body.has
 #jbar button{flex:0 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;padding:11px 10px;border-radius:999px;border:1px solid #ffffff60;background:var(--accent);color:#fff;font-family:inherit;letter-spacing:.2px;/* size, weight and line height left to the browser default, exactly like Back To Top */white-space:nowrap;cursor:pointer;box-shadow:0 8px 24px #0006;transition:transform .2s,box-shadow .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
 body.brand #jbar button{background:color-mix(in srgb,var(--brand,#2f5f9e) 68%,#1a1a18)}
 #jbar{justify-content:center}#jbar button{min-width:60px}#jbar .jb-bk{padding:11px}#jbar svg{width:18px;height:18px;flex:none}
-#jbar button.on{transform:scale(1.05);border:1.5px solid #fff;box-shadow:0 10px 28px #0008}
 #jbar button.pop{animation:jbp .32s ease-out}@keyframes jbp{45%{transform:scale(1.14)}}
 #jbar button[hidden]{display:none}
 body:has(#jbar) #btt{display:none!important}`;
@@ -2203,7 +2202,7 @@ body:has(#jbar) #btt{display:none!important}`;
  const SE=()=>{const b=document.body;return b.scrollHeight>b.clientHeight+5&&getComputedStyle(b).overflowY!=="visible"&&getComputedStyle(b).overflowY!=="hidden"?b:document.scrollingElement||document.documentElement},Y=()=>SE().scrollTop,go=(y,bh)=>SE().scrollTo({top:Math.max(0,y),behavior:bh});
  const bar=()=>document.getElementById("jbar"),
   tgt=k=>k==="sr"?document.querySelector("#app .sr"):k==="mn"?document.querySelector("#app #items .row[data-sid]")||document.querySelector("#app #items"):document.querySelector(".hrow"),
-  set=k=>{cur=k;document.querySelectorAll("#jbar [data-j]").forEach(b=>b.classList.toggle("on",b.dataset.j===k))},
+  set=k=>{cur=k},
   top=()=>{const p=document.querySelector("#jbar .jbp");return p?p.offsetHeight:0},
   spy=()=>{const j=bar();if(!j||Date.now()<lock)return;const line=top()+innerHeight*0.3,s=tgt("sr");let k="";
    if(s&&s.getBoundingClientRect().top<=line)k="sr";if(k!==cur)set(k)},

@@ -151,11 +151,13 @@ async function imgSearch(q, bdMs) {
 }
 const FILL = /^(menu|nutrition|calorie|calories|review|reviews|recipe|copycat|price|prices|order|online|delivery|new|official|restaurant|com|www|near|me|photo|image|jpg|png)$/;
 const STOCK = /(shutterstock|istockphoto|gettyimages|alamy|dreamstime|123rf|depositphotos|pinterest|facebook|instagram|tiktok|youtube|reddit|yelp|tripadvisor)/i;
+const MERCH = /\b(t-?shirts?|tees?|hoodies?|sweatshirts?|apparel|merch|merchandise|posters?|gift ?cards?|mugs?|plush)\b/i;
 // Best picture for one item: words of the item in the title, the restaurant's own site, a real photo size; no stock-photo sites.
 function pickImg(list, item, rest, site) {
   let best = null, bs = -1;
   for (const x of list || []) {
     if (!x.img || STOCK.test(x.host) || STOCK.test(x.site || "") || /\.svg|logo/i.test(x.img)) continue;
+    if (MERCH.test(x.title || "") || MERCH.test(x.img)) continue; // shirts, posters and the like are not food
     const rt = new Set(toks(rest)), tt = toks(x.title).filter(t => !rt.has(t) && !FILL.test(t));
     let v = score(item, tt.join(" ")) + (site && x.host.endsWith(site) ? 0.5 : 0) + (toks(x.title + " " + (x.site || "") + " " + x.host.replace(/\W/g, " ")).some(t => rt.has(t)) ? 0.2 : 0);
     if (x.w && x.h && (x.w < 200 || x.h < 200 || x.w / x.h > 2.5 || x.h / x.w > 2.5)) v -= 0.5;
@@ -270,12 +272,37 @@ async function searchMode(b, res) {
     const { menus: all, sha } = await readMenus(FILE);
     const c = all[id] || { name, p: {}, miss: {} };
     const p = Object.assign({}, c.p || {}), th = Object.assign({}, c.th || {});
+    const bad = c.bad || {}; for (const k in found) if (k[0] !== "~" && (bad[k] || []).includes(found[k])) { delete found[k]; delete found["~" + k]; }
     for (const k in found) if (k[0] === "~") { if (found[k]) th[k.slice(1)] = found[k]; } else p[k] = found[k];
-    rec = { name: c.name || name, site: site || c.site || "", t: new Date().toISOString(), n: Object.keys(p).length, p, th, miss: Object.assign({}, c.miss || {}, miss), src: "search", cr: crawled || c.cr || "", bk: bulk || c.bk || "" };
+    rec = { name: c.name || name, site: site || c.site || "", t: new Date().toISOString(), n: Object.keys(p).length, p, th, miss: Object.assign({}, c.miss || {}, miss), src: "search", cr: crawled || c.cr || "", bk: bulk || c.bk || "" , bad: c.bad };
     all[id] = rec;
     try { await writeMenus(all, sha, `Photos: ${name} (+${Object.keys(found).filter(k => k[0] !== "~").length})`, FILE); break; } catch (e) { if (e.status === 409 && attempt === 0) continue; throw e; }
   }
   return res.status(200).json({ rec, searched: todo.length, failed: fails, error: fails ? "Image search failed for " + fails + " item(s): " + lastErr : undefined });
+  }
+}
+
+// "Report wrong photo": the shown picture is removed for everyone and never used again for that item; one new search looks for another.
+async function reportMode(b, res) {
+  const name = String(b.name || "").trim().slice(0, 100), id = norm(name), it = String(b.item || "").trim().slice(0, 120), k = norm(it), url = String(b.url || "");
+  if (!id || !k || !url) return res.status(400).json({ error: "Missing restaurant, item or photo." });
+  let found = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const { menus: all, sha } = await readMenus(FILE);
+    const c = all[id]; if (!c || !c.p || c.p[k] !== url) return res.status(200).json({ rec: c || null, note: "That photo was already changed." });
+    const bad = Object.assign({}, c.bad || {}); bad[k] = [...(bad[k] || []), url].slice(-6);
+    const p = Object.assign({}, c.p), th = Object.assign({}, c.th || {}), miss = Object.assign({}, c.miss || {});
+    delete p[k]; delete th[k]; delete miss[k];
+    if (found === null) {
+      found = false;
+      if (process.env.BRIGHTDATA_KEY || process.env.BRAVE_KEY || process.env.SERPER_KEY) {
+        try { const list = (await imgSearch(`${name} ${it}`, 20000)).filter(x => !bad[k].includes(x.img)); const pk = pickImg(list, it, name, c.site || ""); if (pk) found = pk; else miss[k] = new Date().toISOString(); } catch (e) { found = null; }
+      }
+    }
+    if (found) { p[k] = found.u; if (found.t) th[k] = found.t; }
+    const rec = Object.assign({}, c, { t: new Date().toISOString(), n: Object.keys(p).length, p, th, miss, bad });
+    all[id] = rec;
+    try { await writeMenus(all, sha, `Photos: ${name} wrong photo reported (${it})`, FILE); return res.status(200).json({ rec, replaced: !!found }); } catch (e) { if (e.status === 409 && attempt === 0) continue; throw e; }
   }
 }
 
@@ -307,6 +334,7 @@ module.exports = async (req, res) => {
     if (req.method !== "POST") return res.status(405).json({ error: "Use GET or POST." });
     const b0 = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
     if (b0.mode === "search") return searchMode(b0, res);
+    if (b0.mode === "report") return reportMode(b0, res);
     const _u = await require("./_auth").need(req, res); if (!_u) return;
     const b = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
     const name = String(b.name || "").trim().slice(0, 100), id = norm(name);

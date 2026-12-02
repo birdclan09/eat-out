@@ -3502,8 +3502,8 @@
  "cucina": {
   "name": "Cucina",
   "site": "cucinadeli.com",
-  "t": "2026-12-02T19:18:00.648Z",
-  "n": 23,
+  "t": "2026-12-02T23:51:34.690Z",
+  "n": 28,
   "p": {
    "spinachandricottaravioli": "https://www.gfifoods.com/media/catalog/product/s/p/spinmain_20240909-142420_6ry9zkagmbdc72um.jpg?optimize=high&bg-color=255,255,255&fit=bounds&height=700&width=700&canvas=700:700",
    "butternutsquashravioli": "https://www.gfifoods.com/media/catalog/product/1/2/122141_main20copy_20211023-161649_ubrw5kywvyrk7rzs.jpg",
@@ -3527,7 +3527,12 @@
    "gnocchi": "https://images.openfoodfacts.org/images/products/406/145/801/4915/front_de.36.full.jpg",
    "quesocheesedip": "https://media.fooducate.com/products/images/180x180/52017660-733F-3AC9-4C1C-818E69CC0135-9564.jpeg?fromdev",
    "polenta": "https://divinacucina.com/wp-content/uploads/2017/11/rsz_img_20171116_175839.jpg",
-   "marinarawithmerlot": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=550,height=550,format=auto,quality=50/https://doordash-static.s3.amazonaws.com/media/photosV2/fbd4de45-07f7-4972-a50c-b7618bf70e45-retina-large-variant-1.jpg"
+   "marinarawithmerlot": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=550,height=550,format=auto,quality=50/https://doordash-static.s3.amazonaws.com/media/photosV2/fbd4de45-07f7-4972-a50c-b7618bf70e45-retina-large-variant-1.jpg",
+   "gnocchiwithtomato": "https://www.ladanigourmet.com/wp-content/uploads/2017/01/gnocchi_8102-1170x777.jpg",
+   "bruschettaeggplantredpepper": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/589a10b5-3fe8-4e89-b0f4-da7d45fc4bb7-retina-large.png",
+   "bruschettasundriedtomatoes": "https://m.media-amazon.com/images/I/61kXBqaPu5L._AC_UL450_SY450_QL70_.jpg",
+   "bruschettaolivemedley": "http://www.cucinaandamore.com/cdn/shop/files/17-041-6_C_A_Bruschetta_-_Olive_7.9oz.png?v=1782324168",
+   "lowfatitaliandressing": "https://www.cucinabyelena.com/wp-content/uploads/2025/03/Italian-Potato-Salad-Recipe-12-scaled.jpg"
   },
   "th": {
    "tomatobasilcookingsauce": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGmakCNlgBXZbuP0mKOmUeuUsYRxYQ_Obv8znp0OXHZUL8jFvsqwbwpFw&s=10",

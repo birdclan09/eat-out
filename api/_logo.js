@@ -189,8 +189,8 @@ const siteByName = async (n, la, lo) => {
 // The restaurant's website from a Google web search (Bright Data, then Serper): the first result that isn't a directory,
 // delivery or social site and whose address or title carries the restaurant's name.
 const DIR = /(yelp|tripadvisor|doordash|ubereats|grubhub|postmates|seamless|facebook|instagram|twitter|x\.com|tiktok|youtube|mapquest|google|apple\.com|yellowpages|zomato|opentable|restaurantguru|menupix|allmenus|menuweb|sirved|foursquare|wanderlog|restaurantji|chamberofcommerce|bbb\.org|nextdoor|linkedin|wikipedia|toasttab|square\.site|order\.online|slicelife|beyondmenu|menufy|clover)/i;
-const siteBySearch = async (n, ll) => {
-  siteBySearch.err = ""; siteBySearch.soft = false; // soft = the search itself failed (error, timeout, rate limit), so an empty answer says nothing about the restaurant
+const siteBySearch1 = async (n, ll) => {
+  siteBySearch1.err = ""; siteBySearch1.soft = false; // soft = the search itself failed (error, timeout, rate limit), so an empty answer says nothing about the restaurant
   const q = n + " restaurant" + (Number.isFinite(ll[0]) && ll[0] > 36.9 && ll[0] < 42.1 && ll[1] > -114.1 && ll[1] < -109 ? " Utah" : "");
   const pick = list => { for (const x of list || []) { let h = ""; try { h = new URL(x.link || x.url).hostname.replace(/^www\./, "").toLowerCase(); } catch (e) { continue; }
     if (DIR.test(h)) continue; const hj = h.replace(/\W/g, " ");
@@ -206,15 +206,21 @@ const siteBySearch = async (n, ll) => {
         list = [...t.matchAll(/href="(https?:\/\/[^"#]+)"/g)].map(m => ({ link: m[1].replace(/&amp;/g, "&") })).filter(x => { try { return !/(^|\.)google\./i.test(new URL(x.link).hostname); } catch (e) { return false; } });
       }
       const h = pick(list); if (h) return h;
-      if (!list.length) siteBySearch.soft = true;
-      siteBySearch.err = "brightdata " + r.status + (j ? ": json keys " + Object.keys(j).slice(0, 8).join(",") : ": not json: " + t.slice(0, 160).replace(/\s+/g, " ")) + "; " + list.length + " links, none matched: " + list.slice(0, 9).map(x => { let h = "?"; try { h = new URL(x.link || x.url).hostname.replace(/^www\./, ""); } catch (e) {} return h + " [" + Object.keys(x).slice(0, 6).join("/") + "] " + String(x.display_link || x.title || "").slice(0, 40) + " " + String(x.link || x.url || "").slice(0, 60); }).join(" || ");
+      if (!list.length) siteBySearch1.soft = true;
+      siteBySearch1.err = "brightdata " + r.status + (j ? ": json keys " + Object.keys(j).slice(0, 8).join(",") : ": not json: " + t.slice(0, 160).replace(/\s+/g, " ")) + "; " + list.length + " links, none matched: " + list.slice(0, 9).map(x => { let h = "?"; try { h = new URL(x.link || x.url).hostname.replace(/^www\./, ""); } catch (e) {} return h + " [" + Object.keys(x).slice(0, 6).join("/") + "] " + String(x.display_link || x.title || "").slice(0, 40) + " " + String(x.link || x.url || "").slice(0, 60); }).join(" || ");
     }
     if (process.env.SERPER_KEY) {
       const r = await timed("https://google.serper.dev/search", 8000, { method: "POST", headers: { "X-API-KEY": process.env.SERPER_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ q, num: 10, gl: "us" }) });
       const j = await r.json().catch(() => null), h = j && pick(j.organic); if (h) return h;
     }
-  } catch (e) { siteBySearch.err = String(e.message || e).slice(0, 120); siteBySearch.soft = true; }
+  } catch (e) { siteBySearch1.err = String(e.message || e).slice(0, 120); siteBySearch1.soft = true; }
   return "";
+};
+// Bright Data refuses a repeat of a query that just failed ("try again after 15 seconds") and sometimes times out: one retry after a pause.
+const siteBySearch = async (n, ll) => {
+  let h = await siteBySearch1(n, ll);
+  if (!h && siteBySearch1.soft) { await new Promise(r => setTimeout(r, 16000)); h = await siteBySearch1(n, ll); }
+  siteBySearch.err = siteBySearch1.err; siteBySearch.soft = siteBySearch1.soft; return h;
 };
 const STOCK = /(shutterstock|istockphoto|gettyimages|alamy|dreamstime|123rf|depositphotos|vecteezy|freepik|pinterest|etsy|amazon|ebay|redbubble|teepublic)/i;
 // With the AI check (pick): a real web image search for the logo. Every result that names the restaurant is a candidate and the
@@ -304,7 +310,7 @@ const live = async (req, res) => {
     // Diagnostic: report what each logo source returns for this name, as JSON.
     const out = { name: n, words: words(n) }, t0 = Date.now(), sz = x => x ? { bytes: x.b.length, type: x.ct, w: widthOf(x.b) } : null;
     out.hasKey = !!process.env.GEOAPIFY_KEY;
-    const st = req.query.site || await siteByName(n, ll[0], ll[1]); out.site = st; out.siteSearch = await cap(siteBySearch(n, ll), 16000); out.siteSearchErr = siteBySearch.err || null;
+    const st = req.query.site || await siteByName(n, ll[0], ll[1]); out.site = st; out.siteSearch = await cap(siteBySearch(n, ll), 40000); out.siteSearchErr = siteBySearch.err || null;
     if (st) {
       const pages = [];
       for (const base of [`https://${st}/`, `https://www.${st}/`]) {
@@ -324,11 +330,11 @@ const live = async (req, res) => {
   }
   if (n.length >= 2 && !req.query.d && !req.query.wd) {
     // All sources start at once (website icon, Wikidata logo, image search); the best one that answers in time wins.
-    const siteP = cap(siteOrSearch(n, ll[0], ll[1]), 17000);
+    const siteP = cap(siteOrSearch(n, ll[0], ll[1]), 45000);
     const siP = siteP.then(st => st ? cap(fromSite(st, 256), 9000) : null);
     const favP = siteP.then(st => st ? cap(getImg(`https://www.google.com/s2/favicons?domain=${st}&sz=256`, 1200), 6000) : null);
     const wdP = cap(Promise.resolve(siteP).then(() => wdByName(n)).then(q => q ? fromWikidata(q) : null), 10000);
-    const isP = cap(byImageSearch(n), 16000);
+    const isP = siteP.then(st => st ? null : cap(byImageSearch(n), 16000)); // after the website step, so the two searches never hit Bright Data at once
     // A website was found: send the browser to Brandfetch for the brand's symbol (not its square "icon", which is the social avatar and can be a promo graphic) (it must load from their CDN).
     // If Brandfetch has no logo the app asks again with nobf=1 and gets the best one found here instead.
     // Brandfetch only for known brands (a Wikidata entry with a logo): for small local places it just stores the site's tiny icon.
@@ -344,7 +350,7 @@ const live = async (req, res) => {
     const si = img ? null : await siP;
     if (!img && si && si.w >= 256) img = si;
     if (!img) img = await wdP;
-    if (!img) img = await isP;
+    if (!img) img = await isP || (st0 ? await cap(byImageSearch(n), 16000) : null);
     if (!img) img = si || await favP;
     if (!img) { res.setHeader("Cache-Control", "s-maxage=3600"); return res.status(404).end(); }
     res.setHeader("Content-Type", img.ct);
@@ -446,7 +452,7 @@ async function resolve(q, old) {
   let d = String(q.d || "").toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0];
   if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)) d = "";
   const wd = /^Q\d+$/.test(String(q.wd || "")) ? q.wd : "";
-  const st = d || (old && old.d) || await cap(siteByName(n, ll[0], ll[1]), 6000) || (canCheck() && await cap(siteBySearch(n, ll), 16000)) || "";
+  const st = d || (old && old.d) || await cap(siteByName(n, ll[0], ll[1]), 6000) || (canCheck() && await cap(siteBySearch(n, ll), 40000)) || "";
   const rej = [], chk = [], ai = canCheck() ? LOGO_RULE : 0, T0 = Date.now();
   const rec = { n, d: st, c: new Date().toISOString(), skip, rp: old && old.rp || "", v: Date.now(), ai, rej, chk };
   // Each candidate must pass the AI check. Brandfetch pictures that can't be checked are not used (its icon can be a promo or a

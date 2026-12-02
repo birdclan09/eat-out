@@ -4276,8 +4276,8 @@
  "burgerking": {
   "name": "Burger King",
   "site": "bk.com",
-  "t": "2026-12-02T04:15:28.496Z",
-  "n": 19,
+  "t": "2026-12-02T04:16:06.459Z",
+  "n": 25,
   "p": {
    "chickenfries4pieces": "https://www.thecookierookie.com/wp-content/uploads/2026/07/BK-Chicken-Fries-21.jpg",
    "chickenfries8pieces": "https://www.thecookierookie.com/wp-content/uploads/2026/07/BK-Chicken-Fries-21.jpg",
@@ -4297,7 +4297,13 @@
    "onionringsmedium": "https://people.com/thmb/X73r9g7_dfEybB668KbhZgeW0og=/4000x0/filters:no_upscale():max_bytes(150000):strip_icc():focal(749x0:751x2)/burger-kind-fries-onion-rings-100523-2-fb9eccbbc3c14b35b9b4c9c7c0fd8fd5.jpg",
    "frenchfriessmall": "https://burgerking.com.my/upload/image/Product/18/French%20Fries.png",
    "whopperpatty": "https://burgerking.com.my/upload/image/Product/8/Whopper%20Ala%20Carte.png",
-   "doublewhopper": "https://www.burgerking.ee/images/optimized/products/dbl-whopper-desktop-9a3769cafad2eb0eb9c40e583b5a6642.png"
+   "doublewhopper": "https://www.burgerking.ee/images/optimized/products/dbl-whopper-desktop-9a3769cafad2eb0eb9c40e583b5a6642.png",
+   "texasdoublewhopper": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/texas_double_whopper.jpg",
+   "doublecheeseburger": "https://www.burgerking.com.my/upload/image/Product/56/Cheeseburger%20%28Double%29%20Ala%20Carte.png",
+   "honeymustardroyalcrispywrap": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiwNiobzmiyU0D8VtY3CuYID4V-ByUh7lr-G67sK7liW26fjUrH0gb0lw2f_F7-RIZxdNiIMtfb3GrfTtDxprZgedXtvgBOhfkYr77gyWHydtXPcTlQRREgZXCFEs_yVh_LDi4ZykAyyBDxNq-RtpUJJIU_P1feJ4OAAA6FZJE_mZZB8tDd2LVgqMIWZbA/s640/Burger-King%20-%20Honey-Mustard-BK-Royal%20Crispy-Wrap-03.jpg",
+   "royalcrispychicken": "https://copykat.com/wp-content/uploads/2023/11/BK-Royal-Crispy-Chicken-Sandwich-Pin-2-1200x675.jpg",
+   "baconcheeseburger": "https://bk-latam-prod.s3.amazonaws.com/sites/burgerking.bs/files/New_%20BaconCheeseburger_detail.png",
+   "hamburger": "https://www.burgerking.ee/images/optimized/products/hamburger-desktop-2053f3ee9fda18af0360a734afe6f1ee.png"
   },
   "th": {},
   "miss": {},

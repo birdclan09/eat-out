@@ -190,6 +190,7 @@ const siteByName = async (n, la, lo) => {
 // delivery or social site and whose address or title carries the restaurant's name.
 const DIR = /(yelp|tripadvisor|doordash|ubereats|grubhub|postmates|seamless|facebook|instagram|twitter|x\.com|tiktok|youtube|mapquest|google|apple\.com|yellowpages|zomato|opentable|restaurantguru|menupix|allmenus|menuweb|sirved|foursquare|wanderlog|restaurantji|chamberofcommerce|bbb\.org|nextdoor|linkedin|wikipedia|toasttab|square\.site|order\.online|slicelife|beyondmenu|menufy|clover)/i;
 const siteBySearch = async (n, ll) => {
+  siteBySearch.err = ""; siteBySearch.soft = false; // soft = the search itself failed (error, timeout, rate limit), so an empty answer says nothing about the restaurant
   const q = n + " restaurant" + (Number.isFinite(ll[0]) && ll[0] > 36.9 && ll[0] < 42.1 && ll[1] > -114.1 && ll[1] < -109 ? " Utah" : "");
   const pick = list => { for (const x of list || []) { let h = ""; try { h = new URL(x.link || x.url).hostname.replace(/^www\./, "").toLowerCase(); } catch (e) { continue; }
     if (DIR.test(h)) continue; const hj = h.replace(/\W/g, " ");
@@ -205,13 +206,14 @@ const siteBySearch = async (n, ll) => {
         list = [...t.matchAll(/href="(https?:\/\/[^"#]+)"/g)].map(m => ({ link: m[1].replace(/&amp;/g, "&") })).filter(x => { try { return !/(^|\.)google\./i.test(new URL(x.link).hostname); } catch (e) { return false; } });
       }
       const h = pick(list); if (h) return h;
+      if (!list.length) siteBySearch.soft = true;
       siteBySearch.err = "brightdata " + r.status + (j ? ": json keys " + Object.keys(j).slice(0, 8).join(",") : ": not json: " + t.slice(0, 160).replace(/\s+/g, " ")) + "; " + list.length + " links, none matched: " + list.slice(0, 9).map(x => { let h = "?"; try { h = new URL(x.link || x.url).hostname.replace(/^www\./, ""); } catch (e) {} return h + " [" + Object.keys(x).slice(0, 6).join("/") + "] " + String(x.display_link || x.title || "").slice(0, 40) + " " + String(x.link || x.url || "").slice(0, 60); }).join(" || ");
     }
     if (process.env.SERPER_KEY) {
       const r = await timed("https://google.serper.dev/search", 8000, { method: "POST", headers: { "X-API-KEY": process.env.SERPER_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ q, num: 10, gl: "us" }) });
       const j = await r.json().catch(() => null), h = j && pick(j.organic); if (h) return h;
     }
-  } catch (e) { siteBySearch.err = String(e.message || e).slice(0, 120); }
+  } catch (e) { siteBySearch.err = String(e.message || e).slice(0, 120); siteBySearch.soft = true; }
   return "";
 };
 const STOCK = /(shutterstock|istockphoto|gettyimages|alamy|dreamstime|123rf|depositphotos|vecteezy|freepik|pinterest|etsy|amazon|ebay|redbubble|teepublic)/i;
@@ -289,11 +291,11 @@ const cap = (p, ms) => Promise.race([Promise.resolve(p).catch(() => null), new P
 const siteOrSearch = async (n, la, lo) => {
   const st = await siteByName(n, la, lo);
   if (st) return st;
-  const cache = require("./_cache"), ck = "sitesr:" + words(n).map(stem).join(" ");
+  const cache = require("./_cache"), ck = "sitesr2:" + words(n).map(stem).join(" ");
   const hit = ck.length > 7 ? await cache.get(ck) : null;
   if (hit && typeof hit.h === "string") return hit.h;
   const h = await siteBySearch(n, [la, lo]);
-  if (ck.length > 7) await cache.set(ck, { h }, (h ? 90 : 2) * cache.DAY);
+  if (ck.length > 7 && (h || !siteBySearch.soft)) await cache.set(ck, { h }, (h ? 90 : 2) * cache.DAY); // a failed search is never remembered
   return h;
 };
 const live = async (req, res) => {

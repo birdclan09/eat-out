@@ -4322,5 +4322,29 @@
   "src": "search",
   "cr": "2026-12-02T04:14:43.126Z",
   "bk": "2026-12-02T04:15:08.130Z"
+ },
+ "popeyes": {
+  "name": "Popeyes",
+  "site": "popeyes.com",
+  "t": "2026-12-02T05:00:25.429Z",
+  "n": 9,
+  "p": {
+   "classicboneinwings6pieces": "https://cdn.prod.website-files.com/6662fcdb8ba7ca663730c530/68951fe9644ee5e3c3b8992e_boneIn-sns-6pc.png",
+   "chickensandwichspicy": "https://www.popeyes.com/images/czqk28jt/prod_plk_us/309d9c48e0cb08ab154e19297cb735eed433afa0-2000x1333.png?q=80&auto=format",
+   "chickensandwichclassic": "https://www.popeyes.com/images/czqk28jt/prod_plk_us/0f48f47b3d6111eced4e00bf7a89da2da1fe6029-700x496.png?q=70&auto=format",
+   "spicychickentenderwrap": "https://i0.wp.com/spicyfoodreviews.com/wp-content/uploads/2025/08/popeyes-spicy-chicken-wrap-review.jpg?fit=893%2C652&ssl=1",
+   "butterflyshrimp": "https://www.popeyes.com/images/czqk28jt/prod_plk_us/858327e6a0f26054990b817a2b674f54d0966046-870x570.png?q=70&auto=format",
+   "chickenbiscuit": "https://cdn.sanity.io/images/czqk28jt/prod_plk_us/e93ebd033ccc80bb6b3223a3078ee6542c4c76e6-870x570.png?q=80&auto=format",
+   "biscuits": "https://cdn.sanity.io/images/czqk28jt/prod_plk_us/e93ebd033ccc80bb6b3223a3078ee6542c4c76e6-870x570.png?q=80&auto=format",
+   "sweetheatdippingsauce": "https://i5.walmartimages.com/asr/24d12fe4-088d-4556-9b34-173d5ccf90ec.1194bba52db95f8d7b65b1067f4b5caa.jpeg",
+   "kidschickentenderclassic": "https://www.popeyes.com/images/czqk28jt/prod_plk_us/190347b182fa2be794a406377783d8c4cb63247e-1740x1140.png?q=70&auto=format"
+  },
+  "th": {
+   "butterflyshrimp": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQke1XznxG4V2pe48qOoX1XMd-UQZOTYjPHQ4_3GqHvXw&s=10"
+  },
+  "miss": {},
+  "src": "search",
+  "cr": "2026-12-02T04:59:40.093Z",
+  "bk": "2026-12-02T05:00:05.097Z"
  }
 }

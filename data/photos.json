@@ -4211,13 +4211,18 @@
  "arbys": {
   "name": "Arby's",
   "site": "arbys.com",
-  "t": "2026-12-02T04:05:02.322Z",
-  "n": 4,
+  "t": "2026-12-02T04:06:13.764Z",
+  "n": 9,
   "p": {
    "classicroastbeefnobun": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/2ac5cb4c-db62-43ca-0785-eb67fb042700/download",
    "halfpoundroastbeef": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/2ba57547-d998-430b-f23d-f34b4e3dcf00/download",
    "chickentenders2": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/arbys-menu/f057ab2e-bb8b-4867-140d-5933fb5eb000/download",
-   "hamswissmelt": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/8728af2f-c40c-441d-8444-36dabf28b700/download"
+   "hamswissmelt": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/8728af2f-c40c-441d-8444-36dabf28b700/download",
+   "hamslider": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/e95fde7e-414e-4ff5-4625-4835dad18700/download",
+   "doubleroastbeef": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/8ccc66c6-3a34-4112-6dc4-00c44e543900/download",
+   "halfpoundbeefncheddar": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/2d498591-8a67-4fd0-aaa6-c50511c4b300/download",
+   "classicroastbeef": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/8ccc66c6-3a34-4112-6dc4-00c44e543900/download",
+   "roastbeefslider": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/8ccc66c6-3a34-4112-6dc4-00c44e543900/download"
   },
   "th": {},
   "miss": {},

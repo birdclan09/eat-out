@@ -107,9 +107,9 @@ async function crawl(starts, t0) {
 // then BRAVE_KEY (Brave image search), then SERPER_KEY (Google Images via serper.dev). Returns [{title, img, thumb, host}],
 // null when no key is set, and THROWS when the search service itself fails (out of credits, bad key, outage), so a failure
 // is never saved as "no photo for this item". If Serper fails and a Brave key is also set, Brave is tried.
-async function imgSearch(q) {
+async function imgSearch(q, bdMs) {
   const one = async (svc) => {
-    const c = new AbortController(), tm = setTimeout(() => c.abort(), svc === "brightdata" ? 15000 : 8000);
+    const c = new AbortController(), tm = setTimeout(() => c.abort(), svc === "brightdata" ? (bdMs || 15000) : 8000);
     try {
       if (svc === "brightdata") {
         const u = "https://www.google.com/search?q=" + encodeURIComponent(q) + "&tbm=isch&gl=us&hl=en&brd_json=1";
@@ -243,14 +243,14 @@ module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   if (!process.env.GITHUB_TOKEN && !(req.query || {}).site) return req.method === "GET" ? res.status(200).json({ photos: {} }) : res.status(501).json({ error: "GITHUB_TOKEN is not set on the server." });
   try {
-    // Debug: /api/photos?debug=1&n=Arby's&it=Classic Roast Beef&site=arbys.com[&crawl=1]. Runs ONE image search (1 credit) and shows what happened.
+    // Debug: /api/photos?debug=1&n=Arby's&it=Classic Roast Beef&site=arbys.com[&crawl=1][&to=45 = wait up to 45 s for Bright Data]. Runs ONE image search (1 credit) and shows what happened.
     if (req.method === "GET" && (req.query || {}).debug) {
       const q = req.query, n = String(q.n || "").slice(0, 100), it = String(q.it || "").slice(0, 120), site = String(q.site || "").toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/^www\./, "");
       const out = { keys: { brightdata: !!process.env.BRIGHTDATA_KEY, brave: !!process.env.BRAVE_KEY, serper: !!process.env.SERPER_KEY, zone: process.env.BRIGHTDATA_ZONE || "serp_api1" } };
       try { const { menus } = await readMenus(FILE), c = menus[norm(n)]; out.record = c ? { photos: Object.keys(c.p || {}).length, misses: Object.keys(c.miss || {}).length, crawled: c.cr || "", site: c.site || "", saved: c.t } : "none saved"; } catch (e) { out.record = "read failed: " + String(e.message || e).slice(0, 100); }
       if (n && it) {
         const t0 = Date.now();
-        try { const list = await imgSearch(`${n} ${it}`); out.search = { ms: Date.now() - t0, results: list ? list.length : null, first: (list || []).slice(0, 5).map(x => (x.host || "?") + " | " + String(x.title || "").slice(0, 50)) }; const pk = list && pickImg(list, it, n, site); out.pick = pk ? { host: pk.h || "", url: String(pk.u || "").slice(0, 120) } : "no result passed the match check"; }
+        try { const list = await imgSearch(`${n} ${it}`, Math.min(55000, Math.max(5000, (+q.to || 15) * 1000))); out.search = { ms: Date.now() - t0, results: list ? list.length : null, first: (list || []).slice(0, 5).map(x => (x.host || "?") + " | " + String(x.title || "").slice(0, 50)) }; const pk = list && pickImg(list, it, n, site); out.pick = pk ? { host: pk.h || "", url: String(pk.u || "").slice(0, 120) } : "no result passed the match check"; }
         catch (e) { out.search = { ms: Date.now() - t0, error: String(e.message || e).slice(0, 400) }; }
       }
       if (site && q.crawl) { const t1 = Date.now(); try { const { cands, pages } = await crawl(["https://www." + site, "https://" + site], Date.now() - 20000); out.crawl = { ms: Date.now() - t1, pages: pages.length, photos: cands.length, sample: cands.slice(0, 5).map(c => c.label) }; } catch (e) { out.crawl = { error: String(e.message || e).slice(0, 200) }; } }

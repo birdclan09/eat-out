@@ -193,7 +193,7 @@ const siteBySearch = async (n, ll) => {
   const q = n + " restaurant" + (Number.isFinite(ll[0]) && ll[0] > 36.9 && ll[0] < 42.1 && ll[1] > -114.1 && ll[1] < -109 ? " Utah" : "");
   const pick = list => { for (const x of list || []) { let h = ""; try { h = new URL(x.link || x.url).hostname.replace(/^www\./, "").toLowerCase(); } catch (e) { continue; }
     if (DIR.test(h)) continue; const hj = h.replace(/\W/g, " ");
-    if (sameName(n, hj) || sameName(n, x.title || "") && words(n).filter(y => y.length >= 3).some(y => h.replace(/\W/g, "").includes(y))) return h; } return ""; };
+    if (sameName(n, hj) || sameName(n, x.title || "") && (words(n).filter(y => y.length >= 3).some(y => h.replace(/\W/g, "").includes(y)) || (words(n).length >= 2 && h.split(".")[0] === words(n).map(y => y[0]).join("")))) return h; } return ""; };
   try {
     if (process.env.BRIGHTDATA_KEY) {
       const u = "https://www.google.com/search?q=" + encodeURIComponent(q) + "&gl=us&hl=en&brd_json=1";

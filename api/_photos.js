@@ -300,6 +300,17 @@ module.exports = async (req, res) => {
     // Debug: /api/photos?debug=1&n=Arby's&it=Classic Roast Beef&site=arbys.com[&crawl=1][&to=45 = wait up to 45 s for Bright Data]. Runs ONE image search (1 credit) and shows what happened.
     if (req.method === "GET" && (req.query || {}).debug) {
       const q = req.query, n = String(q.n || "").slice(0, 100), it = String(q.it || "").slice(0, 120), site = String(q.site || "").toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/^www\./, "");
+      // Parallel-speed test: ?debug=1&n=Kneaders&par=1,6,12 runs groups of that many different searches at the same time, one group after another (1 credit each).
+      if (q.par) {
+        const W = ["pastrami", "turkey", "ham", "club", "salad", "cookie", "soup", "breakfast", "chicken", "bread", "wrap", "sandwich", "burger", "fries", "cinnamon", "bacon", "egg", "avocado", "roast", "beef"];
+        const res2 = []; let wi = 0;
+        for (const g of String(q.par).split(",").map(x => Math.min(20, Math.max(1, +x || 1))).slice(0, 4)) {
+          const t0 = Date.now(), per = await Promise.all(Array.from({ length: g }, async () => { const w = W[wi++ % W.length], t1 = Date.now(); try { const l = await imgSearch(`${n} ${w}`, 40000); return { ms: Date.now() - t1, n: (l || []).length }; } catch (e) { return { ms: Date.now() - t1, err: String(e.message || e).slice(0, 60) }; } }));
+          const ms = per.map(x => x.ms).sort((a, b) => a - b);
+          res2.push({ at_once: g, total_ms: Date.now() - t0, fastest_ms: ms[0], median_ms: ms[ms.length >> 1], slowest_ms: ms[ms.length - 1], errors: per.filter(x => x.err).length, first_error: (per.find(x => x.err) || {}).err });
+        }
+        return res.status(200).json({ tests: res2 });
+      }
       const out = { keys: { brightdata: !!process.env.BRIGHTDATA_KEY, zone: process.env.BRIGHTDATA_ZONE || "serp_api1" } };
       try { const { menus } = await readPhotos(), c = menus[norm(n)]; out.record = c ? { photos: Object.keys(c.p || {}).length, misses: Object.keys(c.miss || {}).length, crawled: c.cr || "", site: c.site || "", saved: c.t } : "none saved"; } catch (e) { out.record = "read failed: " + String(e.message || e).slice(0, 100); }
       if (n && it) {

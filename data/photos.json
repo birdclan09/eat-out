@@ -3509,8 +3509,8 @@
  "tacotime": {
   "name": "Taco Time",
   "site": "tacotime.com",
-  "t": "2026-12-01T02:52:45.775Z",
-  "n": 40,
+  "t": "2026-12-02T05:08:46.390Z",
+  "n": 44,
   "p": {
    "softtacopork": "https://www.tacotime.com/assets/images/menu/tacos/soft.png",
    "tacosaladchicken": "https://www.tacotime.com/assets/images/menu/salads/taco.png",
@@ -3551,7 +3551,11 @@
    "seasonedrice": "https://myconsciouseating.com/wp-content/uploads/2024/12/taco-bell-seasoned-rice-recipe-feat.jpg",
    "pumpkinempanada": "https://secretcopycatrestaurantrecipes.com/wp-content/uploads/2022/10/P1523-Taco-Time-Pumpkin-Empanadas-1.png",
    "chocolatechipempanada": "https://www.theomnicosm.com/content/images/size/w1600/2026/03/snackology-taco-bell-chocolate-fudge-caramel-empanadas-vertical.jpg",
-   "tortillachips": "https://tacotimemenu.com/images/loaded-tortilla-chips.webp"
+   "tortillachips": "https://tacotimemenu.com/images/loaded-tortilla-chips.webp",
+   "mexifriesregular": "http://www.tacotime.com/assets/images/menu/sides/mexifries-lg.png",
+   "mexifrieslarge": "http://www.tacotime.com/assets/images/menu/sides/mexifries-lg.png",
+   "originalhotsauce": "https://d2lnr5mha7bycj.cloudfront.net/product-image/file/large_d74ee862-147c-4d30-af65-f953792f0dd2.png",
+   "salsafresca": "https://www.recipegirl.com/wp-content/uploads/2008/05/Salsa-Fresca-7.jpg"
   },
   "th": {
    "greenchilienchiladasporkcarnitas": "https://imgs.search.brave.com/VunoNvtGq9dCScC3X7esrh_I72Npp-2KxCCwfBqI3hQ/rs:fit:0:180:1:0/g:ce/aHR0cHM6Ly9pMC53/cC5jb20va2Vsc2ll/YnJvd25ibG9nLmNv/bS93cC1jb250ZW50/L3VwbG9hZHMvMjAy/MS8wNi9JTUdfNDgy/MS5qcGc_cmVzaXpl/PTE1MCwxNTAmc3Ns/PTE",
@@ -3576,7 +3580,8 @@
   },
   "miss": {},
   "src": "search",
-  "cr": "2026-12-01T02:52:19.349Z"
+  "cr": "2026-12-01T02:52:19.349Z",
+  "bk": "2026-12-02T05:08:26.142Z"
  },
  "papamurphys": {
   "name": "Papa Murphy's",

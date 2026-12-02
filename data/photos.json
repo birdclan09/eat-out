@@ -4280,8 +4280,8 @@
  "burgerking": {
   "name": "Burger King",
   "site": "bk.com",
-  "t": "2026-12-02T04:16:06.459Z",
-  "n": 25,
+  "t": "2026-12-02T04:23:05.635Z",
+  "n": 30,
   "p": {
    "chickenfries4pieces": "https://www.thecookierookie.com/wp-content/uploads/2026/07/BK-Chicken-Fries-21.jpg",
    "chickenfries8pieces": "https://www.thecookierookie.com/wp-content/uploads/2026/07/BK-Chicken-Fries-21.jpg",
@@ -4307,7 +4307,12 @@
    "honeymustardroyalcrispywrap": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiwNiobzmiyU0D8VtY3CuYID4V-ByUh7lr-G67sK7liW26fjUrH0gb0lw2f_F7-RIZxdNiIMtfb3GrfTtDxprZgedXtvgBOhfkYr77gyWHydtXPcTlQRREgZXCFEs_yVh_LDi4ZykAyyBDxNq-RtpUJJIU_P1feJ4OAAA6FZJE_mZZB8tDd2LVgqMIWZbA/s640/Burger-King%20-%20Honey-Mustard-BK-Royal%20Crispy-Wrap-03.jpg",
    "royalcrispychicken": "https://copykat.com/wp-content/uploads/2023/11/BK-Royal-Crispy-Chicken-Sandwich-Pin-2-1200x675.jpg",
    "baconcheeseburger": "https://bk-latam-prod.s3.amazonaws.com/sites/burgerking.bs/files/New_%20BaconCheeseburger_detail.png",
-   "hamburger": "https://www.burgerking.ee/images/optimized/products/hamburger-desktop-2053f3ee9fda18af0360a734afe6f1ee.png"
+   "hamburger": "https://www.burgerking.ee/images/optimized/products/hamburger-desktop-2053f3ee9fda18af0360a734afe6f1ee.png",
+   "hameggcheesecroissanwich": "https://bk-latam-prod.s3.amazonaws.com/sites/burgerking.bs/files/HERO_0037_Croissanwich_Ham_Egg_Cheese.png",
+   "doublewhopperwithcheese": "https://www.burgerking.ee/images/optimized/products/dbl-whopper-cheese-desktop-0046a8bbd7923b1a32245608c5aa8731.png",
+   "bacondoublecheeseburger": "https://fastfoodnutrition.org/item-photos/full/1439_s.jpg",
+   "royalcrispywrap": "https://i0.wp.com/www.theimpulsivebuy.com/wordpress/wp-content/uploads/2023/08/bkroyalwrap2.jpeg?resize=600%2C450&ssl=1",
+   "rodeoburger": "https://burgervoice.com/wp-content/uploads/2023/12/Burger-King-Rodeo-Burger.jpg"
   },
   "th": {},
   "miss": {},

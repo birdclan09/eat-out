@@ -4607,12 +4607,11 @@
  "dees": {
   "name": "Dee's",
   "site": "",
-  "t": "2026-12-02T14:59:25.525Z",
-  "n": 4,
+  "t": "2026-12-02T14:59:49.782Z",
+  "n": 3,
   "p": {
    "hashbrownpotatopatties": "https://www.instacart.com/assets/domains/product-image/file/large_8ea2fd48-2920-41e9-907e-f2b857cfe4fd.png",
    "potatoesobrien": "https://www.allrecipes.com/thmb/28C1R8PBgb3aXDLjASO_pWBa6lY=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/393248-593a2360d6c3470b976612903ad731a9.jpg",
-   "chocolatesnackcake": "https://www.gosupps.com/media/catalog/product/cache/25/image/1500x/040ec09b1e35df139433887a97daa66f/8/1/81pjfzTvHwL._SL1500_.jpg",
    "shreddedhashbrownpotatoes": "https://images.albertsons-media.com/is/image/ABS/147150157-U1N1?$ng-ecom-pdp-tn$&defaultImage=Not_Available"
   },
   "th": {
@@ -4630,7 +4629,8 @@
    ],
    "chocolatesnackcake": [
     "https://www.gosupps.com/media/catalog/product/7/1/712C7BVjtsL.jpg",
-    "https://www.gosupps.com/media/catalog/product/cache/25/image/1500x/040ec09b1e35df139433887a97daa66f/8/1/81iaiJUBRbL._SL1500_.jpg"
+    "https://www.gosupps.com/media/catalog/product/cache/25/image/1500x/040ec09b1e35df139433887a97daa66f/8/1/81iaiJUBRbL._SL1500_.jpg",
+    "https://www.gosupps.com/media/catalog/product/cache/25/image/1500x/040ec09b1e35df139433887a97daa66f/8/1/81pjfzTvHwL._SL1500_.jpg"
    ],
    "potatoesobrien": [
     "https://d2lnr5mha7bycj.cloudfront.net/product-image/file/large_982ab262-29b2-424d-998e-398288f9ea7b.png",

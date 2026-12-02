@@ -3502,12 +3502,40 @@
  "cucina": {
   "name": "Cucina",
   "site": "cucinadeli.com",
-  "t": "2026-12-01T00:17:50.968Z",
-  "n": 0,
-  "p": {},
-  "th": {},
+  "t": "2026-12-02T17:29:43.635Z",
+  "n": 18,
+  "p": {
+   "spinachandricottaravioli": "https://www.gfifoods.com/media/catalog/product/s/p/spinmain_20240909-142420_6ry9zkagmbdc72um.jpg?optimize=high&bg-color=255,255,255&fit=bounds&height=700&width=700&canvas=700:700",
+   "butternutsquashravioli": "https://www.gfifoods.com/media/catalog/product/1/2/122141_main20copy_20211023-161649_ubrw5kywvyrk7rzs.jpg",
+   "caramelizedpeargorgonzolaravioli": "https://www.kroger.com/product/images/large/front/0088433700215",
+   "rosaalfredo": "https://drryor7280ntb.cloudfront.net/media/catalog/product/6/7/677294981362_ifez4seralxgsimc.jpg",
+   "tomatobasilcookingsauce": "https://m.media-amazon.com/images/I/71MjTmg8ymL.jpg",
+   "tomatobasilorganicpastasauce": "https://i5.walmartimages.com/asr/104726a8-64b4-46d6-a91d-b9b9cbe2ff7e.e39ceb508a7dd687539130854d22b646.jpeg?odnHeight=328&odnWidth=328&odnBg=FFFFFF",
+   "italianpastasauceformaggio": "https://cucina-antica.com/cdn/shop/files/IMG_7143-2_edit_1400x.jpg?v=1661733866",
+   "lavodkacookingsauce": "https://www.kroger.com/product/images/xlarge/front/0067729499113?banner=harristeeter",
+   "lapizzacookingsauce": "https://www.instacart.com/image-server/600x/www.instacart.com/assets/domains/product-image/file/large_e38ca243-f869-40d9-8e94-52c2e629b7d7.png",
+   "tomatobasil": "https://m.media-amazon.com/images/I/71MjTmg8ymL.jpg",
+   "marinara": "https://cdn.smithbrothersfarms.com/media/0011326_cucina-fresca-marinara-sauce-16-oz.jpeg",
+   "garlicmarinarasauce": "https://images.geniuscentral.com/product/ixone/00677294991149_C1C1.jpg",
+   "arrabbiata": "https://bellacucina.com/cdn/shop/products/sugo-allarrabiata-pasta-sauce-2311346.jpg?v=1753897369&width=3072",
+   "marinarafradiavolo": "https://storage.googleapis.com/images-prs-prd-c7e7986.prs.prd.v8.commerce.mi9cloud.com/product-images/zoom/00852082002010_1",
+   "puttanescasauce": "https://www.cucinaandamore.com/cdn/shop/products/4_2d82ff6b-526d-4830-8ce3-7e688274051b.jpg?v=1626463237&width=1920",
+   "tomatovodkasauce": "https://www.kroger.com/product/images/large/front/0088433700002",
+   "tuscanypumpkinpastasauce": "https://www.gosupps.com/media/catalog/product/cache/25/image/9df78eab33525d08d6e5fb8d27136e95/7/1/71s9R5C4N7L.jpg",
+   "quesocheesedipwithjalapenos": "https://images.eatthismuch.com/thmb/generated_food_34748_warm_tortilla_chips_with_spicy_cheese_dip_6e69ab535bcd.jpg"
+  },
+  "th": {
+   "tomatobasilcookingsauce": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGmakCNlgBXZbuP0mKOmUeuUsYRxYQ_Obv8znp0OXHZUL8jFvsqwbwpFw&s=10",
+   "tomatobasilorganicpastasauce": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoexuzvjzKX89sQHjPBCRZBjR0tYUwAKx1Lbjco6AGJg&s=10",
+   "tomatobasil": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGmakCNlgBXZbuP0mKOmUeuUsYRxYQ_Obv8znp0OXHZUL8jFvsqwbwpFw&s=10",
+   "arrabbiata": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLxOR5WpCskcJyMkbDwnt-YZqHhzbuXcMcyob6nVydow&s",
+   "tuscanypumpkinpastasauce": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6KhlYBuo5UKPk2E2yN3QAKf4LCex9KDFd8fPxj_IO_w&s",
+   "quesocheesedipwithjalapenos": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRyMJ_kj8gfyKqWRr98AXjwJcgljENKQSOndPDfM3Xh4Q&s"
+  },
   "miss": {},
-  "src": "search"
+  "src": "search",
+  "cr": "2026-12-02T17:28:44.537Z",
+  "bk": "2026-12-02T17:28:58.355Z"
  },
  "tacotime": {
   "name": "Taco Time",

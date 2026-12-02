@@ -4272,5 +4272,37 @@
   "miss": {},
   "src": "search",
   "cr": "2026-12-02T03:54:34.357Z"
+ },
+ "burgerking": {
+  "name": "Burger King",
+  "site": "bk.com",
+  "t": "2026-12-02T04:15:28.496Z",
+  "n": 19,
+  "p": {
+   "chickenfries4pieces": "https://www.thecookierookie.com/wp-content/uploads/2026/07/BK-Chicken-Fries-21.jpg",
+   "chickenfries8pieces": "https://www.thecookierookie.com/wp-content/uploads/2026/07/BK-Chicken-Fries-21.jpg",
+   "chickenfries12pieces": "https://www.thecookierookie.com/wp-content/uploads/2026/07/BK-Chicken-Fries-21.jpg",
+   "baconking": "https://www.foodandwine.com/thmb/oEO52-5Eytb5qtxb9xbKcha-Bpk=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/New-Burger-King-Candied-Bacon-Whopper_2-FT-BLOG0124-40215836cb9746a8b231f851582387dc.jpg",
+   "cheeseburger": "https://burgerking.com.my/upload/image/Product/16/Cheeseburger%20%28Single%29%20Ala%20Carte.png",
+   "whopperwithcheese": "https://www.burgerking.ee/images/optimized/products/whopper-cheese-desktop-c64166b62b2ed58ff82e5ff7a969a046.png",
+   "whopper": "https://www.burgerking.ee/images/optimized/products/meals-whopper-desktop-4330f37bfdd964a0698be10591f4ff45.png",
+   "whopperjrwithcheese": "https://www.burgerking.ee/images/optimized/products/meals-whopper-jr-cheese-desktop-eeb5bba8c602fb5fe988ae347c780faf.png",
+   "whopperjr": "https://www.burgerking.ee/images/optimized/products/meals-whopper-jr-cheese-desktop-eeb5bba8c602fb5fe988ae347c780faf.png",
+   "mozzarellafries4pieces": "https://www.dispatch.com/gcdn/presto/2023/02/07/NCOD/c4bb3e69-7934-41cb-ab4d-6e864e499b40-burgerkingfries.jpg?crop=3192,3192,x1513,y0",
+   "originalchickensandwich": "https://burgerbeast.com/wp-content/uploads/2020/10/burger-king-hand-breaded-chicken-miami-test-menu.jpg",
+   "onionringslarge": "https://people.com/thmb/X73r9g7_dfEybB668KbhZgeW0og=/4000x0/filters:no_upscale():max_bytes(150000):strip_icc():focal(749x0:751x2)/burger-kind-fries-onion-rings-100523-2-fb9eccbbc3c14b35b9b4c9c7c0fd8fd5.jpg",
+   "frenchfriesmedium": "https://burgerking.com.my/upload/image/Product/18/French%20Fries.png",
+   "frenchfrieslarge": "https://burgerking.com.my/upload/image/Product/18/French%20Fries.png",
+   "onionringssmall": "https://people.com/thmb/X73r9g7_dfEybB668KbhZgeW0og=/4000x0/filters:no_upscale():max_bytes(150000):strip_icc():focal(749x0:751x2)/burger-kind-fries-onion-rings-100523-2-fb9eccbbc3c14b35b9b4c9c7c0fd8fd5.jpg",
+   "onionringsmedium": "https://people.com/thmb/X73r9g7_dfEybB668KbhZgeW0og=/4000x0/filters:no_upscale():max_bytes(150000):strip_icc():focal(749x0:751x2)/burger-kind-fries-onion-rings-100523-2-fb9eccbbc3c14b35b9b4c9c7c0fd8fd5.jpg",
+   "frenchfriessmall": "https://burgerking.com.my/upload/image/Product/18/French%20Fries.png",
+   "whopperpatty": "https://burgerking.com.my/upload/image/Product/8/Whopper%20Ala%20Carte.png",
+   "doublewhopper": "https://www.burgerking.ee/images/optimized/products/dbl-whopper-desktop-9a3769cafad2eb0eb9c40e583b5a6642.png"
+  },
+  "th": {},
+  "miss": {},
+  "src": "search",
+  "cr": "2026-12-02T04:14:43.126Z",
+  "bk": "2026-12-02T04:15:08.130Z"
  }
 }

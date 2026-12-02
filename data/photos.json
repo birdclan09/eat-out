@@ -4432,8 +4432,8 @@
  "wendys": {
   "name": "Wendy's",
   "site": "wendys.com",
-  "t": "2026-12-02T05:09:56.445Z",
-  "n": 41,
+  "t": "2026-12-02T14:29:20.610Z",
+  "n": 45,
   "p": {
    "parmesancaesarsalad": "https://order.wendys.com/_next/image?url=https%3A%2F%2Fapp.wendys.com%2Funified%2Fassets%2Fmenu%2Fpg-cropped%2F1323_small_US_en.png&w=384&q=75",
    "cobbsalad": "https://order.wendys.com/_next/image?url=https%3A%2F%2Fapp.wendys.com%2Funified%2Fassets%2Fmenu%2Fpg-cropped%2F1770_small_US_en.png&w=384&q=75",
@@ -4475,13 +4475,17 @@
    "sourcreamandchivebakedpotato": "https://order.wendys.com/_next/image?url=https%3A%2F%2Fapp.wendys.com%2Funified%2Fassets%2Fmenu%2Fpg-cropped%2F174_small_US_en.png&w=384&q=75",
    "cheesefries": "https://order.wendys.com/_next/image?url=https%3A%2F%2Fapp.wendys.com%2Funified%2Fassets%2Fmenu%2Fpg-cropped%2F723_small_US_en.png&w=384&q=75",
    "plainbakedpotato": "https://order.wendys.com/_next/image?url=https%3A%2F%2Fapp.wendys.com%2Funified%2Fassets%2Fmenu%2Fpg-cropped%2F176_small_US_en.png&w=384&q=75",
-   "applepecansaladdressing": "https://order.wendys.com/_next/image?url=https%3A%2F%2Fapp.wendys.com%2Funified%2Fassets%2Fmenu%2Fpg-cropped%2F1321_small_US_en.png&w=384&q=75"
+   "applepecansaladdressing": "https://order.wendys.com/_next/image?url=https%3A%2F%2Fapp.wendys.com%2Funified%2Fassets%2Fmenu%2Fpg-cropped%2F1321_small_US_en.png&w=384&q=75",
+   "naturalcutfriessmall": "https://wendyssmenu.us/wp-content/uploads/2026/01/Terracotta-Modern-Resturant-Fast-Food-Presentation-20.webp",
+   "naturalcutfrieslarge": "https://wendyssmenu.us/wp-content/uploads/2026/01/Terracotta-Modern-Resturant-Fast-Food-Presentation-20.webp",
+   "naturalcutfriesmedium": "https://wendyssmenu.us/wp-content/uploads/2026/01/Terracotta-Modern-Resturant-Fast-Food-Presentation-20.webp",
+   "jrnaturalcutfries": "https://wendyssmenu.us/wp-content/uploads/2026/01/Terracotta-Modern-Resturant-Fast-Food-Presentation-20.webp"
   },
   "th": {},
   "miss": {},
   "src": "search",
   "cr": "2026-12-02T05:09:11.182Z",
-  "bk": ""
+  "bk": "2026-12-02T14:29:20.361Z"
  },
  "innoutburger": {
   "name": "In-N-Out Burger",

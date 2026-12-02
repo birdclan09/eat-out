@@ -4607,7 +4607,7 @@
  "dees": {
   "name": "Dee's",
   "site": "",
-  "t": "2026-12-02T14:56:39.129Z",
+  "t": "2026-12-02T14:56:50.603Z",
   "n": 6,
   "p": {
    "cheddarcheesesmashedpotatoes": "https://www.instacart.com/image-server/600x/www.instacart.com/assets/domains/product-image/file/large_e60f41eb-aa26-48bb-8bf8-e0e1c6d17e3f.png",
@@ -4615,7 +4615,7 @@
    "hashbrownpotatopatties": "https://www.instacart.com/assets/domains/product-image/file/large_8ea2fd48-2920-41e9-907e-f2b857cfe4fd.png",
    "pancakes": "https://netrition.com/cdn/shop/products/1067-0008_grande.jpg?v=1762271499",
    "chocolatesnackcake": "https://www.gosupps.com/media/catalog/product/cache/25/image/1500x/040ec09b1e35df139433887a97daa66f/8/1/81iaiJUBRbL._SL1500_.jpg",
-   "potatoesobrien": "https://mr-dees.com/wp-content/uploads/2026/05/potatoes_obrien.jpg"
+   "potatoesobrien": "https://mr-dees.com/wp-content/uploads/2026/05/nutritionals_potatoes_obrien.jpg"
   },
   "th": {},
   "miss": {},
@@ -4630,7 +4630,8 @@
     "https://www.gosupps.com/media/catalog/product/7/1/712C7BVjtsL.jpg"
    ],
    "potatoesobrien": [
-    "https://d2lnr5mha7bycj.cloudfront.net/product-image/file/large_982ab262-29b2-424d-998e-398288f9ea7b.png"
+    "https://d2lnr5mha7bycj.cloudfront.net/product-image/file/large_982ab262-29b2-424d-998e-398288f9ea7b.png",
+    "https://mr-dees.com/wp-content/uploads/2026/05/potatoes_obrien.jpg"
    ]
   }
  }

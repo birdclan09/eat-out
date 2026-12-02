@@ -65,13 +65,20 @@ module.exports = async (req, res) => {
     list.sort((a, b) => a.mi - b.mi);
     const top = list[0];
     if (top.id) {
-      try {
-        const d = await timed(`https://api.geoapify.com/v2/place-details?id=${encodeURIComponent(top.id)}&features=details&apiKey=${key}`, {}, 4000), dj = await d.json().catch(() => null);
-        if (d.ok && dj) for (const f of dj.features || []) {
-          const p = f.properties || {};
-          top.hours = top.hours || p.opening_hours || ""; top.phone = top.phone || (p.contact && p.contact.phone) || ""; top.website = top.website || p.website || "";
-        }
-      } catch (e) { /* details are optional */ }
+      // Place Details are kept in the shared cache by place id for 30 days.
+      const cache = require("./_cache"), dk = "pd:" + top.id;
+      let det = await cache.get(dk);
+      if (!det) {
+        try {
+          const d = await timed(`https://api.geoapify.com/v2/place-details?id=${encodeURIComponent(top.id)}&features=details&apiKey=${key}`, {}, 4000), dj = await d.json().catch(() => null);
+          if (d.ok && dj) {
+            det = { hours: "", phone: "", website: "" };
+            for (const f of dj.features || []) { const q = f.properties || {}; det.hours = det.hours || q.opening_hours || ""; det.phone = det.phone || (q.contact && q.contact.phone) || ""; det.website = det.website || q.website || ""; }
+            await cache.set(dk, det, 30 * cache.DAY);
+          }
+        } catch (e) { /* details are optional */ }
+      }
+      if (det) { top.hours = top.hours || det.hours; top.phone = top.phone || det.phone; top.website = top.website || det.website; }
     }
     list.forEach(p => delete p.id);
     return pack(list, "geoapify");

@@ -164,18 +164,25 @@ const sameName = (want, got) => {
   return hit.length === w.length || (w.length >= 3 && hit.length >= w.length - 1 && hit[0] === w[0]);
 };
 const siteByName = async (n, la, lo) => {
-  const gk = process.env.GOOGLE_PLACES_KEY;
+  // Geoapify Places (OpenStreetMap data, free plan, no card on file): the nearest same-named place that lists a website.
+  // The answer is kept in the shared cache by name (a chain's website is the same everywhere): 90 days when found, 7 days when not.
+  const gk = process.env.GEOAPIFY_KEY, cache = require("./_cache"), ck = "site:" + words(n).map(stem).join(" ");
+  const hit = ck.length > 5 ? await cache.get(ck) : null;
+  if (hit && typeof hit.h === "string") return hit.h;
   if (!gk) return "";
   try {
-    const body = { textQuery: n + " restaurant", maxResultCount: 5 };
-    if (Number.isFinite(la) && Number.isFinite(lo)) body.locationBias = { circle: { center: { latitude: la, longitude: lo }, radius: 50000 } };
-    const r = await timed("https://places.googleapis.com/v1/places:searchText", 6000, { method: "POST", headers: { "Content-Type": "application/json", "X-Goog-Api-Key": gk, "X-Goog-FieldMask": "places.displayName,places.websiteUri" }, body: JSON.stringify(body) });
-    const j = await r.json().catch(() => ({}));
-    for (const g of j.places || []) {
-      if (!g.websiteUri || !sameName(n, g.displayName && g.displayName.text)) continue;
-      const h = new URL(g.websiteUri).hostname.replace(/^www\./, "");
-      if (!SOCIAL.test(h)) return h;
+    let u = `https://api.geoapify.com/v2/places?categories=catering&name=${encodeURIComponent(n)}&limit=10&apiKey=${gk}`;
+    if (Number.isFinite(la) && Number.isFinite(lo)) u += `&filter=circle:${lo},${la},50000&bias=proximity:${lo},${la}`;
+    const r = await timed(u, 6000), j = await r.json().catch(() => ({}));
+    if (!r.ok) return "";
+    for (const f of j.features || []) {
+      const p = f.properties || {}, raw = (p.datasource && p.datasource.raw) || {};
+      const w = p.website || raw.website || raw["contact:website"] || raw["brand:website"] || "";
+      if (!w || !sameName(n, p.name)) continue;
+      let h = ""; try { h = new URL(/^https?:/i.test(w) ? w : "https://" + w).hostname.replace(/^www\./, ""); } catch (e) { continue; }
+      if (!SOCIAL.test(h)) { if (ck.length > 5) await cache.set(ck, { h }, 90 * cache.DAY); return h; }
     }
+    if (ck.length > 5) await cache.set(ck, { h: "" }, 7 * cache.DAY);
   } catch (e) {}
   return "";
 };
@@ -275,14 +282,7 @@ const live = async (req, res) => {
   if (req.query.debug && n.length >= 2) {
     // Diagnostic: report what each logo source returns for this name, as JSON.
     const out = { name: n, words: words(n) }, t0 = Date.now(), sz = x => x ? { bytes: x.b.length, type: x.ct, w: widthOf(x.b) } : null;
-    const gk = process.env.GOOGLE_PLACES_KEY;
-    try {
-      const body = { textQuery: n + " restaurant", maxResultCount: 5 };
-      if (Number.isFinite(ll[0])) body.locationBias = { circle: { center: { latitude: ll[0], longitude: ll[1] }, radius: 50000 } };
-      const r = await timed("https://places.googleapis.com/v1/places:searchText", 6000, { method: "POST", headers: { "Content-Type": "application/json", "X-Goog-Api-Key": gk || "", "X-Goog-FieldMask": "places.displayName,places.websiteUri" }, body: JSON.stringify(body) });
-      const pj = await r.json(); out.placesStatus = r.status; out.hasKey = !!gk; if (pj.error) out.placesError = pj.error.message || pj.error.status;
-      out.places = (pj.places || []).map(g => ({ name: g.displayName && g.displayName.text, web: g.websiteUri || "", match: sameName(n, g.displayName && g.displayName.text) }));
-    } catch (e) { out.places = String(e); }
+    out.hasKey = !!process.env.GEOAPIFY_KEY;
     const st = req.query.site || await siteByName(n, ll[0], ll[1]); out.site = st; out.siteSearch = await cap(siteBySearch(n, ll), 10000);
     if (st) {
       const pages = [];

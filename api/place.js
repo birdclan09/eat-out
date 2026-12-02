@@ -99,7 +99,7 @@ module.exports = async (req, res) => {
   };
 
 
-  // Hours fallbacks, tried in order when OpenStreetMap has none: Google Places (GOOGLE_PLACES_KEY), the place's own website (schema.org data), then a direct OpenStreetMap tag check.
+  // Hours fallbacks, tried in order when OpenStreetMap has none: Serper maps (only if SERPER_KEY is set), the place's own website (schema.org data), then a direct OpenStreetMap tag check.
   const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   const fromLd = html => {
     const out = [];
@@ -117,21 +117,6 @@ module.exports = async (req, res) => {
     };
     for (const m of html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) { try { walk(JSON.parse(m[1])); } catch (e) { /* skip bad block */ } }
     return out.join("; ");
-  };
-  const hoursGoogle = async p => {
-    const gk = process.env.GOOGLE_PLACES_KEY;
-    if (!gk) return null;
-    const r = await timed("https://places.googleapis.com/v1/places:searchText", { method: "POST", headers: { "Content-Type": "application/json", "X-Goog-Api-Key": gk, "X-Goog-FieldMask": "places.displayName,places.location,places.regularOpeningHours.weekdayDescriptions,places.nationalPhoneNumber,places.websiteUri" }, body: JSON.stringify({ textQuery: p.name + " " + (p.addr || ""), locationBias: { circle: { center: { latitude: p.la, longitude: p.lo }, radius: 400 } }, maxResultCount: 3 }) }, 6000);
-    const j = await r.json().catch(() => null);
-    if (!r.ok || !j) return null;
-    const words = sq(name).split(/\s+/).filter(Boolean);
-    for (const g of j.places || []) {
-      const l = g.location || {}, d = Math.sqrt(((l.longitude - p.lo) * t * Math.cos(p.la * t)) ** 2 + ((l.latitude - p.la) * t) ** 2) * 3958.8;
-      if (!(d < 0.25) || !words.every(w => sq(g.displayName && g.displayName.text).includes(w))) continue;
-      const wd = g.regularOpeningHours && g.regularOpeningHours.weekdayDescriptions;
-      return { hours: wd ? wd.join("; ") : "", phone: g.nationalPhoneNumber || "", website: g.websiteUri || "" };
-    }
-    return null;
   };
   // Google Maps hours through serper.dev (SERPER_KEY, the same key the photo search uses). /maps returns openingHours as {Monday:"6 AM–12 AM", ...}.
   const hoursSerper = async p => {
@@ -166,9 +151,9 @@ module.exports = async (req, res) => {
   };
   const fillHours = async p => {
     if (!p || p.hours) return;
-    const tag = f => f === hoursGoogle || f === hoursSerper ? "google" : f === hoursSite ? "website" : "osm";
+    const tag = f => f === hoursSerper ? "google" : f === hoursSite ? "website" : "osm";
     const race = fs => Promise.any(fs.map(async f => { const h = await f(p); if (!h || !h.hours) throw new Error("none"); return [f, h]; }));
-    for (const group of [[hoursGoogle, hoursSerper], [hoursSite, hoursOsm]]) {
+    for (const group of [[hoursSerper], [hoursSite, hoursOsm]]) {
       if (left() < 1500) break;
       try { const [f, h] = await race(group); p.hours = h.hours; p.phone = p.phone || h.phone || ""; p.website = p.website || h.website || ""; p.hoursFrom = tag(f); return; } catch (e) { /* none in this group, try the next */ }
     }

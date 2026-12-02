@@ -4211,9 +4211,11 @@
  "arbys": {
   "name": "Arby's",
   "site": "arbys.com",
-  "t": "2026-12-02T03:50:11.769Z",
-  "n": 0,
-  "p": {},
+  "t": "2026-12-02T04:03:56.045Z",
+  "n": 1,
+  "p": {
+   "classicroastbeefnobun": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/2ac5cb4c-db62-43ca-0785-eb67fb042700/download"
+  },
   "th": {},
   "miss": {},
   "src": "search",

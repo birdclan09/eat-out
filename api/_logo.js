@@ -205,7 +205,7 @@ const siteBySearch = async (n, ll) => {
         list = [...t.matchAll(/href="(https?:\/\/[^"#]+)"/g)].map(m => ({ link: m[1].replace(/&amp;/g, "&") })).filter(x => { try { return !/(^|\.)google\./i.test(new URL(x.link).hostname); } catch (e) { return false; } });
       }
       const h = pick(list); if (h) return h;
-      siteBySearch.err = "brightdata " + r.status + (j ? ": json keys " + Object.keys(j).slice(0, 8).join(",") : ": not json, " + t.length + " chars") + "; " + list.length + " links, none matched";
+      siteBySearch.err = "brightdata " + r.status + (j ? ": json keys " + Object.keys(j).slice(0, 8).join(",") : ": not json, " + t.length + " chars") + "; " + list.length + " links, none matched: " + list.slice(0, 9).map(x => { try { return new URL(x.link || x.url).hostname.replace(/^www\./, ""); } catch (e) { return "?"; } }).join(", ");
     }
     if (process.env.SERPER_KEY) {
       const r = await timed("https://google.serper.dev/search", 8000, { method: "POST", headers: { "X-API-KEY": process.env.SERPER_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ q, num: 10, gl: "us" }) });

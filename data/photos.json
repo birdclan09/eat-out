@@ -1823,14 +1823,13 @@
  "chipotle": {
   "name": "Chipotle",
   "site": "chipotle.com",
-  "t": "2026-12-01T21:23:15.927Z",
+  "t": "2026-12-03T12:23:55.267Z",
   "n": 71,
   "p": {
    "carnitas": "https://www.tasteofhome.com/wp-content/uploads/2024/11/EXPS_TOHD24_147398_AbbeyLittlejohn_06.jpg",
    "blackbeans": "https://veganwithgusto.com/wp-content/uploads/2024/10/chipotle-black-beans-in-blue-pot-rotated.jpg",
    "supergreenssaladmix": "https://mma.prnewswire.com/media/1060375/Chipotles_New_Supergreens_Lifestyle_Bowls.jpg?w=600",
    "organicmilkkids": "https://usafoodjournal.com/Chipotle-Imgs/organic-milk-kids.webp",
-   "chicken4oz": "https://delrealfoods.com/cdn/shop/files/Chipotle_Chicken_71b86414-2341-43c4-816e-322bfd15cc6d.png?v=1726633599",
    "steak4oz": "https://images.fastcompany.com/image/upload/f_webp,c_fit,w_1920,q_auto/wp-cms-2/2025/12/p-1-91462289-chipotle-menu.jpg",
    "carnitaskids": "https://menuticker.com/img/chipotle/carnitas-kids-build-your-own.webp",
    "barbacoa4oz": "https://www.foodiewithfamily.com/wp-content/uploads/2015/04/Slow-Cooker-Copycat-Chipotle-Barbacoa-collage-780x780.jpg",
@@ -1896,14 +1895,14 @@
    "liptonraspberrybriskicedtea22floz": "https://i5.walmartimages.com/asr/c9a29de3-1070-49f4-b823-0b2395d9ef74_1.547e9f64f0ded9f993b7c5ee62be42b6.jpeg?odnHeight=450&odnWidth=450&odnBg=FFFFFF",
    "drpepper32floz": "https://m.ftscrt.com/food/7b12e8dd-4ea0-4fc7-a26e-934ab3326b49.jpg",
    "drpepper22floz": "https://libertycokedelivery.com/cdn/shop/products/81SkiYK6_ZL._SL1500_580x.jpg?v=1737050159",
-   "crushorange22floz": "https://cdn.shoplightspeed.com/shops/609238/files/2936956/crush-orange-20-oz.jpg"
+   "crushorange22floz": "https://cdn.shoplightspeed.com/shops/609238/files/2936956/crush-orange-20-oz.jpg",
+   "chicken4oz": "https://theskinnyishdish.com/wp-content/uploads/2026/04/chipotle-chicken-bowls-square-.jpg"
   },
   "th": {
    "carnitas": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTF1NcOGGtqV-H40vMYgzhEuXX5qF4n8yjVAYoP911LPw&s=10",
    "blackbeans": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5wH0pab74YCAH5d6NTTvV-tVFjZcTVDAUlDkFith1PA&s=10",
    "supergreenssaladmix": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRw3bb9N3OpsV_ufzJStXhrPOTCVlNDwjwrwqvcGBr4Zw&s=10",
    "organicmilkkids": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTw57olseRp8QPloGIc7OI_wlADeVUP6PEt_FCqxl5rqw&s=10",
-   "chicken4oz": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwoGKlVcsBqB4s9DjUlxlrGVOnKrIoghEOp5yzgDSxqw&s=10",
    "steak4oz": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQS1rtXtwWoIhVNPrSdh6FyfJLduzC30jUUQX15zK-81g&s=10",
    "carnitaskids": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToaLfDxaXPJLENCqxAP5DeumDRF5dyc2MpGcUo1M777g&s",
    "barbacoa4oz": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSciJqZ9iDTIMRXCp-yLznq9-nqmuphcXP1DBkK5rQk0w&s=10",
@@ -1996,7 +1995,12 @@
    "freshtomatosalsakids": "2026-12-01T21:23:13.660Z"
   },
   "src": "search",
-  "cr": "2026-12-01T21:01:36.298Z"
+  "cr": "2026-12-01T21:01:36.298Z",
+  "bad": {
+   "chicken4oz": [
+    "https://delrealfoods.com/cdn/shop/files/Chipotle_Chicken_71b86414-2341-43c4-816e-322bfd15cc6d.png?v=1726633599"
+   ]
+  }
  },
  "spitz": {
   "name": "Spitz",

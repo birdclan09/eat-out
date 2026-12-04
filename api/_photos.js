@@ -1,4 +1,4 @@
-// Menu item photos from the restaurant's own website. Stored in data/photos.json in the GitHub repo.
+// Menu item photos from the restaurant's own website. Stored in data/photos.json in the GitHub repo. 
 // GET           -> { photos: { <restaurant id>: { name, site, t, n, p: { <item id>: imageUrl } } } }
 // POST {name, web?, items:[item names], force?} (needs x-edit-key if EDIT_KEY is set)
 //   -> reads the restaurant's site (home page, then menu pages), collects pictures with their names,

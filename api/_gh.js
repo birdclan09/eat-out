@@ -27,3 +27,4 @@ async function writePhotos(menus, sha, message) {
   catch (e) { if (e.status === 422 && !sha) e.status = 409; throw e; } // file was created by someone else a moment ago: re-read and retry
 }
 module.exports = { readMenus, writeMenus, readPhotos, writePhotos };
+// build retry 2026-12-04

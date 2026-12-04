@@ -123,7 +123,11 @@ async function imgSearch(q, bdMs) {
   const c = new AbortController(), tm = setTimeout(() => c.abort(), bdMs || 30000);
   try {
     const u = "https://www.google.com/search?q=" + encodeURIComponent(q) + "&tbm=isch&gl=us&hl=en&brd_json=1";
-    const r = await fetch("https://api.brightdata.com/request", { method: "POST", signal: c.signal, headers: { Authorization: "Bearer " + process.env.BRIGHTDATA_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ zone: process.env.BRIGHTDATA_ZONE || "serp_api1", url: u, format: "raw" }) });
+    let r;
+    for (let tryN = 0; tryN < 2; tryN++) {
+      r = await fetch("https://api.brightdata.com/request", { method: "POST", signal: c.signal, headers: { Authorization: "Bearer " + process.env.BRIGHTDATA_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ zone: process.env.BRIGHTDATA_ZONE || "serp_api1", url: u, format: "raw" }) });
+      if (r.status !== 502 && r.status !== 503) break; // Bright Data sometimes answers 502 under load: one more try
+    }
     const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch (e) {}
     const arr = j && (j.images || j.image_results || j.images_results);
     if (!r.ok || !Array.isArray(arr)) throw new Error("Bright Data " + r.status + ": " + String((j && (j.message || j.error)) || t || "no image list").slice(0, 120));
@@ -233,20 +237,20 @@ async function searchMode(b, res) {
   if (left.length > 3 && !(cur.bk && now - Date.parse(cur.bk) < 30 * 864e5)) {
     const cands = [], seen = new Set(); let ok = 0;
     const qs = bulkQueries(left, name);
-    for (let i = 0; i < qs.length; i += 3) { // 3 at a time: many at once make every search slower
-      await Promise.all(qs.slice(i, i + 3).map(async q => {
+    for (let i = 0; i < qs.length; i += 6) { // 6 at a time (tested: 6 at once is about 3x faster than one by one; 12 at once times out)
+      await Promise.all(qs.slice(i, i + 6).map(async q => {
         try { const l = await imgSearch(q, 40000); ok++; for (const x of l || []) if (x.img && !seen.has(x.img)) { seen.add(x.img); cands.push(x); } } catch (e) { fails++; lastErr = String(e.message || e); }
       }));
     }
     if (ok) { bulk = new Date().toISOString(); Object.assign(found, matchAll(cands, left, name, site)); left = left.filter(it => !found[norm(it)]); }
   }
   // 3) One search per leftover item, a few per open (these are the only ones recorded as misses).
-  left = left.slice(0, 8);
-  for (let i = 0; i < left.length; i += 3) {
+  left = left.slice(0, 12); // two rounds of 6
+  for (let i = 0; i < left.length; i += 6) {
     // Stop early when the search service is failing (e.g. out of credits): nothing is marked as a miss, so these items are tried again later.
     if (fails >= 3 && !Object.keys(found).length) break;
     if (Date.now() - T0 > 40000) break; // the rest are searched on the next open
-    await Promise.all(left.slice(i, i + 3).map(async it => {
+    await Promise.all(left.slice(i, i + 6).map(async it => {
       let list;
       try { list = await imgSearch(`${name} ${it}`, 45000); } catch (e) { fails++; lastErr = String(e.message || e); return; }
       const pk = pickImg(list, it, name, site);

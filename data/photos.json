@@ -4566,8 +4566,8 @@
  "kneaders": {
   "name": "Kneaders",
   "site": "",
-  "t": "2026-12-02T05:56:30.336Z",
-  "n": 15,
+  "t": "2026-12-04T12:16:46.449Z",
+  "n": 18,
   "p": {
    "turkeysandwich": "https://i0.wp.com/plumstreetcollective.com/wp-content/uploads/2024/03/Turkey-Bacon-Avocado-Club-Sandwich-3-1-scaled.jpg?ssl=1",
    "hamsandwich": "https://d1w7312wesee68.cloudfront.net/IG_fSf6ittsFHWrPmOLZ6pKdet-L_x8NAi9-f6JZnGI/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/ad8a81c5-040e-4df7-b8d1-453cf115963f/MenuItem/365a842e-5561-4f98-bb45-39cb91711314.png",
@@ -4583,7 +4583,10 @@
    "greekomelet": "https://images.eatthismuch.com/thmb/generated_food_52410_omelet_with_feta_and_bacon_253d2a653d82.jpg",
    "turkeyhambacononfrenchcountryclubsandwich": "https://plumstreetcollective.com/wp-content/uploads/2024/03/Turkey-Bacon-Avocado-Club-Sandwich-3-scaled-e1711495031518.jpg",
    "chickencheesehamonciabattasandwich": "https://www.sixsistersstuff.com/wp-content/uploads/2017/10/chickenbaconavocado3.jpg",
-   "homemadechickennoodlesoup": "https://images.eatthismuch.com/thmb/5183259_tabitharwheeler_a610bf81-3011-438f-9a22-34148d170615.webp"
+   "homemadechickennoodlesoup": "https://images.eatthismuch.com/thmb/5183259_tabitharwheeler_a610bf81-3011-438f-9a22-34148d170615.webp",
+   "baconcheesebreakfastsandwich": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdEQPFlS_hZ-acpjFDIi-pBEM8lHpZe6dvAkE2K55hrQ&s=10",
+   "veggieavocadosandwich": "https://www.sixsistersstuff.com/wp-content/uploads/2017/10/chickenbaconavocado3.jpg",
+   "rosemaryfocacciabread": "https://bigoven-res.cloudinary.com/image/upload/f_auto,q_auto/t_recipe-1280/recipe-no-image.jpg"
   },
   "th": {
    "turkeysandwich": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUne1eDm9mHlf7B41zJG6gaiWfuwZawUo3DQQc8da7ag&s=10",
@@ -4593,14 +4596,24 @@
    "hamcheesebreakfastsandwich": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMO8ha4-z6SA1CPmUhY1Ppstkwk_GuaR5iTy4QJPkAeA&s",
    "hamcheeseonwhitesandwich": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMO8ha4-z6SA1CPmUhY1Ppstkwk_GuaR5iTy4QJPkAeA&s",
    "hamcheeseonwheatsandwich": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMO8ha4-z6SA1CPmUhY1Ppstkwk_GuaR5iTy4QJPkAeA&s",
-   "chunkycinnamonfrenchtoast": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-_1ZJykKZtJ8IZokD3pTo7dmzpgUQkoa7GShFCyfBNQ&s=10"
+   "chunkycinnamonfrenchtoast": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-_1ZJykKZtJ8IZokD3pTo7dmzpgUQkoa7GShFCyfBNQ&s=10",
+   "baconcheesebreakfastsandwich": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdEQPFlS_hZ-acpjFDIi-pBEM8lHpZe6dvAkE2K55hrQ&s=10"
   },
   "miss": {
    "davesbltsandwich": "2026-12-02T05:53:48.714Z",
    "frenchdiponbaguettesandwich": "2026-12-02T05:54:07.997Z",
    "chickenpestoonfrenchcountrysandwich": "2026-12-02T05:54:43.366Z",
    "jalapenocheddarbread": "2026-12-02T05:55:27.531Z",
-   "grilledcheeseonwheatsandwich": "2026-12-02T05:55:45.145Z"
+   "grilledcheeseonwheatsandwich": "2026-12-02T05:55:45.145Z",
+   "chickenwildricesoup": "2026-12-04T12:15:53.490Z",
+   "chickenpoblanopeppersoup": "2026-12-04T12:15:56.601Z",
+   "turkeycranberrycroissantsandwich": "2026-12-04T12:15:56.667Z",
+   "asiagocheesebread": "2026-12-04T12:16:01.060Z",
+   "peanutbutterjamonwheatsandwich": "2026-12-04T12:16:04.622Z",
+   "raisinwalnutbread": "2026-12-04T12:16:05.009Z",
+   "cornchowdersoup": "2026-12-04T12:16:05.806Z",
+   "paisanobread": "2026-12-04T12:16:10.218Z",
+   "peanutbutterjamonwhitesandwich": "2026-12-04T12:16:46.187Z"
   },
   "src": "search",
   "cr": "",

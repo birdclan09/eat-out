@@ -4824,5 +4824,31 @@
   "src": "search",
   "cr": "2026-12-05T14:59:55.564Z",
   "bk": "2026-12-05T15:00:10.341Z"
+ },
+ "wingstop": {
+  "name": "Wingstop",
+  "site": "wingstop.com",
+  "t": "2026-12-05T15:00:42.362Z",
+  "n": 6,
+  "p": {
+   "lemonpepperclassicwings": "https://forthewing.com/wp-content/uploads/2024/03/Copycat-Wingstop-Lemon-Pepper-Wings.jpg",
+   "originalhotchickensandwich": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgabHN9t7Q5E4ujg0K5se2iWg7vJDIJxIlnsvDg_X6u1Bgd74cw4Xa7Loi5RT1L10p0cXt-35cfRyW3GfiCN4qpX5_Tzo7Meww-PjuT-1UUEsuuz9pK5ielLXAWUg4SkeXxWno4w3dLoO50KdKLwzLeu5Al1iZ7TOZ9FNT4zSe-aAfWb6XDvCtjwRnI/s640/wingstop-original-hot-chicken-sandwich-01.jpg",
+   "originalhotbonelesswings": "https://eato.health/food-images/feast/act/wingstop-original-hot-boneless-wings-17668867-1.webp",
+   "hothoneyrubchickentenders": "https://forktospoon.com/wp-content/uploads/2025/08/Wingstop-Copycat-Hot-Honey-Chicken-Tenders-2.png",
+   "lemonpepperbonelesswings": "https://forthewing.com/wp-content/uploads/2024/03/Copycat-Wingstop-Lemon-Pepper-Wings.jpg",
+   "hothoneyrubchickensandwich": "https://forktospoon.com/wp-content/uploads/2025/08/Wingstop-Copycat-Hot-Honey-Chicken-Tenders-2.png"
+  },
+  "th": {
+   "lemonpepperclassicwings": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHBV7DARBSJVBDfsT5y1-yJXCCbwP_Vr4qp1BwIR3lAQ&s=10",
+   "originalhotchickensandwich": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWtqfGlMdcujpRgJ-Boigru_PQOphAkSR9o7_yJmW-aw&s=10",
+   "originalhotbonelesswings": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS10KnnG9uW0N3WWCq2FwE-6TUrWqRZxBuNwqYVqmh3xA&s=10",
+   "hothoneyrubchickentenders": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlnczVWC3UoYq_m6Q8RMjXWn4KsEokNYke6FGUsE1uvA&s=10",
+   "lemonpepperbonelesswings": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHBV7DARBSJVBDfsT5y1-yJXCCbwP_Vr4qp1BwIR3lAQ&s=10",
+   "hothoneyrubchickensandwich": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlnczVWC3UoYq_m6Q8RMjXWn4KsEokNYke6FGUsE1uvA&s=10"
+  },
+  "miss": {},
+  "src": "search",
+  "cr": "2026-12-05T15:00:31.080Z",
+  "bk": "2026-12-05T15:00:41.979Z"
  }
 }

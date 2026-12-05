@@ -226,14 +226,35 @@ async function spoonTest(name, pages) {
   out.ms = Date.now() - t0;
   out.chains_seen = [...new Set(out.items.map(m => m.chain))].slice(0, 15);
   out.this_chain = { items: mine.length, with_image: mine.filter(m => m.image).length };
-  // Check that a few images actually load, and their size.
-  out.image_check = await Promise.all(mine.filter(m => m.image).slice(0, 3).map(async m => {
-    try { const r = await fetch(m.image, { method: "HEAD", signal: AbortSignal.timeout(8000) }); return { title: m.title, status: r.status, type: r.headers.get("content-type"), bytes: r.headers.get("content-length"), url: m.image }; }
-    catch (e) { return { title: m.title, error: String(e.message || e).slice(0, 80), url: m.image }; }
-  }));
+  // Check every picture: real item photos (img.spoonacular.com/menu-items/) vs generic stand-ins (spoonacular.com/menuItemImages/).
+  // A real photo that fails is retried with the documented size suffix (-312x231, .jpg then .png). Checking pictures costs no points.
+  const head = async u => { try { const r = await fetch(u, { method: "HEAD", signal: AbortSignal.timeout(6000) }); return r.ok && /^image\//.test(r.headers.get("content-type") || "") ? +(r.headers.get("content-length") || 0) || -1 : 0; } catch (e) { return 0; } };
+  const withImg = mine.filter(m => m.image), res = [];
+  for (let i = 0; i < withImg.length; i += 12) {
+    res.push(...await Promise.all(withImg.slice(i, i + 12).map(async m => {
+      const generic = /\/menuItemImages\//.test(m.image);
+      let b = await head(m.image), used = m.image;
+      if (!b && !generic) { const base = "https://img.spoonacular.com/menu-items/" + m.id; for (const v of [base + "-312x231.jpg", base + "-312x231.png"]) { b = await head(v); if (b) { used = v; break; } } }
+      return { title: m.title, generic, ok: !!b, bytes: b > 0 ? b : null, url: used, fixed: used !== m.image };
+    })));
+  }
+  const real = res.filter(x => !x.generic), kb = a => { const v = a.filter(x => x.bytes).map(x => x.bytes).sort((p, q) => p - q); return v.length ? Math.round(v[v.length >> 1] / 1024) + " KB" : "unknown"; };
+  out.pictures = {
+    checked: res.length,
+    real_photos_loading: real.filter(x => x.ok && !x.fixed).length,
+    real_photos_loading_only_with_size: real.filter(x => x.ok && x.fixed).length,
+    real_photos_broken: real.filter(x => !x.ok).length,
+    generic_stand_ins: res.filter(x => x.generic).length,
+    generic_broken: res.filter(x => x.generic && !x.ok).length,
+    typical_real_size: kb(real.filter(x => x.ok)),
+    typical_generic_size: kb(res.filter(x => x.generic && x.ok)),
+  };
+  out.check_ms = Date.now() - t0 - (out.ms || 0);
+  out.working_examples = real.filter(x => x.ok).slice(0, 6).map(x => x.title + "  |  " + x.url);
+  out.broken_examples = real.filter(x => !x.ok).slice(0, 6).map(x => x.title + "  |  " + x.url);
+  out.generic_examples = res.filter(x => x.generic).slice(0, 4).map(x => x.title + "  |  " + x.url);
   // Compare with the menu saved in the app, if there is one.
   try { const { menus } = await readMenus(), rec = menus[id]; if (rec && Array.isArray(rec.items)) { const have = new Set(mine.map(m => norm(m.title))); const names = rec.items.map(x => x.n); out.saved_menu = { items: names.length, exact_name_matches: names.filter(n => have.has(norm(n))).length }; } else out.saved_menu = "none saved for this name"; } catch (e) { out.saved_menu = "read failed"; }
-  out.sample = mine.slice(0, 15).map(m => m.title + "  |  " + (m.image || "no image"));
   delete out.items;
   return out;
 }

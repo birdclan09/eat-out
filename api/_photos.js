@@ -384,11 +384,14 @@ module.exports = async (req, res) => {
       if (q.spoon) return res.status(200).json(await spoonTest(String(q.spoon).slice(0, 100), Math.min(5, Math.max(1, +q.pages || 3))));
       if (q.bulk) {
         const nm = String(q.bulk).slice(0, 100); let items = [];
+        let from = "saved menu";
         try { const { menus } = await readMenus(), rec = menus[norm(nm)]; items = (rec && rec.items || []).map(x => x.n); } catch (e) {}
+        // No saved menu: use the restaurant's items from the app's own FatSecret search, like the app does when it shows that menu.
+        if (!items.length) { from = "FatSecret"; try { const r = await fetch("https://" + req.headers.host + "/api/search?q=" + encodeURIComponent(nm)), j = await r.json(); items = [...new Set((j.items || []).filter(x => norm(x.brand) && (norm(x.brand).includes(norm(nm)) || norm(nm).includes(norm(x.brand)))).map(x => x.name))]; } catch (e) { from = "none (FatSecret failed)"; } }
         const qs = bulkQueries(items, nm), t0 = Date.now(), cands = [], seen = new Set(), errs = [];
         const per = await Promise.all(qs.map(async qq => { const t1 = Date.now(); try { const l = await photoSearch(qq, 20000) || []; for (const x of l) if (!seen.has(x.img)) { seen.add(x.img); cands.push(x); } return { q: qq, ms: Date.now() - t1, images: l.length }; } catch (e) { errs.push(String(e.message || e)); return { q: qq, ms: Date.now() - t1, error: String(e.message || e).slice(0, 120) }; } }));
         const m = items.length ? matchAll(cands, items, nm, "") : {};
-        return res.status(200).json({ service: process.env.SERPAPI_KEY ? "SerpApi" : "Bright Data", saved_menu_items: items.length, total_ms: Date.now() - t0, searches: per, unique_images: cands.length, matched: Object.keys(m).filter(k => k[0] !== "~").length, sample: Object.entries(m).filter(([k]) => k[0] !== "~").slice(0, 8).map(([k, u]) => k + "  |  " + u), first_images: cands.slice(0, 6).map(x => (x.host || "?") + " | " + x.title.slice(0, 60)) });
+        return res.status(200).json({ service: process.env.SERPAPI_KEY ? "SerpApi" : "Bright Data", items_from: from, menu_items: items.length, total_ms: Date.now() - t0, searches: per, unique_images: cands.length, matched: Object.keys(m).filter(k => k[0] !== "~").length, sample: Object.entries(m).filter(([k]) => k[0] !== "~").slice(0, 8).map(([k, u]) => k + "  |  " + u), first_images: cands.slice(0, 6).map(x => (x.host || "?") + " | " + x.title.slice(0, 60)) });
       }
       if (q.par) {
         const W = ["pastrami", "turkey", "ham", "club", "salad", "cookie", "soup", "breakfast", "chicken", "bread", "wrap", "sandwich", "burger", "fries", "cinnamon", "bacon", "egg", "avocado", "roast", "beef"];

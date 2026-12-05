@@ -3,7 +3,7 @@
 // POST {name, web?, items:[item names], force?} (needs x-edit-key if EDIT_KEY is set)
 //   -> reads the restaurant's site (home page, then menu pages), collects pictures with their names,
 //      matches them to the menu items, saves and returns { rec, pages, cand }.
-const { readPhotos, writePhotos } = require("./_gh");
+const { readPhotos, writePhotos, readMenus } = require("./_gh");
 const db = require("./_db");
 const MISS_MS = 182 * 864e5; // "no photo found" is remembered for 6 months before that item is searched again
 const FILE = "data/photos.json";
@@ -205,6 +205,38 @@ function matchAll(cands, items, name, site) {
   }
   return out;
 }
+// Spoonacular menu-item test (debug only, saves nothing): how many of a chain's items Spoonacular has, with images, and what it cost.
+async function spoonTest(name, pages) {
+  const key = process.env.SPOONACULAR_KEY; if (!key) return { error: "SPOONACULAR_KEY is not set in Vercel." };
+  const id = norm(name), out = { chain: name, pages: [], items: [] }, t0 = Date.now();
+  for (let p = 0; p < pages; p++) {
+    const u = "https://api.spoonacular.com/food/menuItems/search?" + new URLSearchParams({ query: name, number: "100", offset: String(p * 100), apiKey: key });
+    const t1 = Date.now(); let r, j = null;
+    try { r = await fetch(u, { signal: AbortSignal.timeout(15000) }); j = await r.json().catch(() => null); }
+    catch (e) { out.pages.push({ page: p + 1, error: String(e.message || e).slice(0, 150) }); break; }
+    const quota = { request: r.headers.get("x-api-quota-request"), used_today: r.headers.get("x-api-quota-used"), left_today: r.headers.get("x-api-quota-left") };
+    if (!r.ok || !j) { out.pages.push({ page: p + 1, status: r.status, error: String((j && (j.message || j.status)) || "no JSON").slice(0, 200), quota }); break; }
+    const list = j.menuItems || [];
+    out.total_matches = j.totalMenuItems;
+    out.pages.push({ page: p + 1, ms: Date.now() - t1, returned: list.length, quota });
+    for (const m of list) out.items.push({ id: m.id, title: m.title, chain: m.restaurantChain, image: m.image });
+    if (list.length < 100 || (p + 1) * 100 >= (j.totalMenuItems || 0)) break;
+  }
+  const mine = out.items.filter(m => { const c = norm(m.chain); return c && (c === id || c.includes(id) || id.includes(c)); });
+  out.ms = Date.now() - t0;
+  out.chains_seen = [...new Set(out.items.map(m => m.chain))].slice(0, 15);
+  out.this_chain = { items: mine.length, with_image: mine.filter(m => m.image).length };
+  // Check that a few images actually load, and their size.
+  out.image_check = await Promise.all(mine.filter(m => m.image).slice(0, 3).map(async m => {
+    try { const r = await fetch(m.image, { method: "HEAD", signal: AbortSignal.timeout(8000) }); return { title: m.title, status: r.status, type: r.headers.get("content-type"), bytes: r.headers.get("content-length"), url: m.image }; }
+    catch (e) { return { title: m.title, error: String(e.message || e).slice(0, 80), url: m.image }; }
+  }));
+  // Compare with the menu saved in the app, if there is one.
+  try { const { menus } = await readMenus(), rec = menus[id]; if (rec && Array.isArray(rec.items)) { const have = new Set(mine.map(m => norm(m.title))); const names = rec.items.map(x => x.n); out.saved_menu = { items: names.length, exact_name_matches: names.filter(n => have.has(norm(n))).length }; } else out.saved_menu = "none saved for this name"; } catch (e) { out.saved_menu = "read failed"; }
+  out.sample = mine.slice(0, 15).map(m => m.title + "  |  " + (m.image || "no image"));
+  delete out.items;
+  return out;
+}
 async function searchMode(b, res) {
   const T0 = Date.now();
   const name = String(b.name || "").trim().slice(0, 100), id = norm(name);
@@ -305,6 +337,8 @@ module.exports = async (req, res) => {
     if (req.method === "GET" && (req.query || {}).debug) {
       const q = req.query, n = String(q.n || "").slice(0, 100), it = String(q.it || "").slice(0, 120), site = String(q.site || "").toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/^www\./, "");
       // Parallel-speed test: ?debug=1&n=Kneaders&par=1,6,12 runs groups of that many different searches at the same time, one group after another (1 credit each).
+      // Spoonacular test: ?debug=1&spoon=Arby's[&pages=3] searches Spoonacular's menu items for that chain (about 2 points per page of 100).
+      if (q.spoon) return res.status(200).json(await spoonTest(String(q.spoon).slice(0, 100), Math.min(5, Math.max(1, +q.pages || 3))));
       if (q.par) {
         const W = ["pastrami", "turkey", "ham", "club", "salad", "cookie", "soup", "breakfast", "chicken", "bread", "wrap", "sandwich", "burger", "fries", "cinnamon", "bacon", "egg", "avocado", "roast", "beef"];
         const res2 = []; let wi = 0;

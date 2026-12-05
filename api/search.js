@@ -78,3 +78,4 @@ module.exports = async (req, res) => {
     return res.status(502).json({ error: String(e.message || e).slice(0, 120), detail: e.detail || String(e.cause && e.cause.code || "").slice(0, 80) });
   }
 };
+module.exports.fatsecret = fatsecret; // used by the photo test link (server-side, no sign-in needed)

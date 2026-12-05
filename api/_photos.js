@@ -387,7 +387,7 @@ module.exports = async (req, res) => {
         let from = "saved menu";
         try { const { menus } = await readMenus(), rec = menus[norm(nm)]; items = (rec && rec.items || []).map(x => x.n); } catch (e) {}
         // No saved menu: use the restaurant's items from the app's own FatSecret search, like the app does when it shows that menu.
-        if (!items.length) { from = "FatSecret"; try { const r = await fetch("https://" + req.headers.host + "/api/search?q=" + encodeURIComponent(nm)), j = await r.json(); items = [...new Set((j.items || []).filter(x => norm(x.brand) && (norm(x.brand).includes(norm(nm)) || norm(nm).includes(norm(x.brand)))).map(x => x.name))]; } catch (e) { from = "none (FatSecret failed)"; } }
+        if (!items.length) { from = "FatSecret"; try { const j = await require("./search").fatsecret(nm); if (j.fail) throw new Error(j.fail.error); items = [...new Set((j.items || []).filter(x => norm(x.brand) && (norm(x.brand).includes(norm(nm)) || norm(nm).includes(norm(x.brand)))).map(x => x.name))]; } catch (e) { from = "none (FatSecret failed: " + String(e.message || e).slice(0, 80) + ")"; } }
         const qs = bulkQueries(items, nm), t0 = Date.now(), cands = [], seen = new Set(), errs = [];
         const per = await Promise.all(qs.map(async qq => { const t1 = Date.now(); try { const l = await photoSearch(qq, 20000) || []; for (const x of l) if (!seen.has(x.img)) { seen.add(x.img); cands.push(x); } return { q: qq, ms: Date.now() - t1, images: l.length }; } catch (e) { errs.push(String(e.message || e)); return { q: qq, ms: Date.now() - t1, error: String(e.message || e).slice(0, 120) }; } }));
         const m = items.length ? matchAll(cands, items, nm, "") : {};

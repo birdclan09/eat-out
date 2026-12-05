@@ -118,6 +118,28 @@ function mapBD(arr) {
     return { title: cap || x.image_alt || site, site, img: http(x.original_image) || http(x.image_url) || http(x.original) || http(x.image), thumb: http(x.image) || http(x.thumbnail), host, w: x.original_width || x.image_width, h: x.original_height || x.image_height };
   }).filter(x => x.img);
 }
+// Image search through SerpApi (SERPAPI_KEY, Google Images; 250 free searches a month, 50 an hour). One search returns a full page
+// of images, so the menu flow runs a few broad searches per restaurant and matches them against the whole menu.
+function mapSerp(arr) {
+  const http = v => typeof v === "string" && /^https?:\/\//.test(v) ? v : "";
+  return arr.map(x => {
+    let host = ""; try { host = new URL(x.link || "").hostname.replace(/^www\./, "").toLowerCase(); } catch (e) {}
+    return { title: String(x.title || "").trim(), site: String(x.source || "").trim(), img: http(x.original), thumb: http(x.thumbnail), host, w: x.original_width, h: x.original_height };
+  }).filter(x => x.img);
+}
+async function serpSearch(q, ms) {
+  const key = process.env.SERPAPI_KEY; if (!key) return null;
+  const u = "https://serpapi.com/search.json?" + new URLSearchParams({ engine: "google_images", q, gl: "us", hl: "en", api_key: key });
+  let r, j = null;
+  try { r = await fetch(u, { signal: AbortSignal.timeout(ms || 15000) }); j = await r.json().catch(() => null); }
+  catch (e) { throw new Error(e.name === "TimeoutError" || e.name === "AbortError" ? "SerpApi timed out" : "SerpApi: " + String(e.message || e).slice(0, 100)); }
+  if (!r.ok || !j || j.error) throw new Error("SerpApi " + r.status + ": " + String((j && j.error) || "no image list").slice(0, 120));
+  const arr = j.images_results || [];
+  serpSearch.raw = arr.slice(0, 3);
+  return mapSerp(arr);
+}
+// Photo searches: SerpApi when its key is set (Bright Data was too slow for menus), otherwise Bright Data.
+const photoSearch = (q, ms) => process.env.SERPAPI_KEY ? serpSearch(q, Math.min(ms || 15000, 20000)) : imgSearch(q, ms);
 async function imgSearch(q, bdMs) {
   if (!process.env.BRIGHTDATA_KEY) return null;
   const c = new AbortController(), tm = setTimeout(() => c.abort(), bdMs || 30000);
@@ -283,22 +305,22 @@ async function searchMode(b, res) {
     } catch (e) {}
   }
   let left = todo.filter(it => !found[norm(it)]);
-  const hasKey = !!process.env.BRIGHTDATA_KEY;
+  const serp = !!process.env.SERPAPI_KEY, hasKey = serp || !!process.env.BRIGHTDATA_KEY;
   if (!hasKey) left.length = 0;
   // 2) A handful of broad image searches, matched against the whole menu. Not finding an item this way is NOT recorded as a miss. Done at most once a month per restaurant.
   let bulk = "";
   if (left.length > 3 && !(cur.bk && now - Date.parse(cur.bk) < 30 * 864e5)) {
     const cands = [], seen = new Set(); let ok = 0;
     const qs = bulkQueries(left, name);
-    for (let i = 0; i < qs.length; i += 6) { // 6 at a time (tested: 6 at once is about 3x faster than one by one; 12 at once times out)
+    for (let i = 0; i < qs.length; i += 6) { // 6 at a time (SerpApi: at most 6 searches per restaurant, once a month) (tested: 6 at once is about 3x faster than one by one; 12 at once times out)
       await Promise.all(qs.slice(i, i + 6).map(async q => {
-        try { const l = await imgSearch(q, 40000); ok++; for (const x of l || []) if (x.img && !seen.has(x.img)) { seen.add(x.img); cands.push(x); } } catch (e) { fails++; lastErr = String(e.message || e); }
+        try { const l = await photoSearch(q, 40000); ok++; for (const x of l || []) if (x.img && !seen.has(x.img)) { seen.add(x.img); cands.push(x); } } catch (e) { fails++; lastErr = String(e.message || e); }
       }));
     }
     if (ok) { bulk = new Date().toISOString(); Object.assign(found, matchAll(cands, left, name, site)); left = left.filter(it => !found[norm(it)]); }
   }
   // 3) One search per leftover item, a few per open (these are the only ones recorded as misses).
-  left = left.slice(0, 12); // two rounds of 6
+  left = serp ? [] : left.slice(0, 12); // two rounds of 6 (none with SerpApi: its free plan is 250 searches a month, so only the broad searches run)
   for (let i = 0; i < left.length; i += 6) {
     // Stop early when the search service is failing (e.g. out of credits): nothing is marked as a miss, so these items are tried again later.
     if (fails >= 3 && !Object.keys(found).length) break;
@@ -339,8 +361,8 @@ async function reportMode(b, res) {
     delete p[k]; delete th[k]; delete miss[k];
     if (found === null) {
       found = false;
-      if (process.env.BRIGHTDATA_KEY) {
-        try { const list = (await imgSearch(`${name} ${it}`, 20000)).filter(x => !bad[k].includes(x.img)); const pk = pickImg(list, it, name, c.site || ""); if (pk) found = pk; else miss[k] = new Date().toISOString(); } catch (e) { found = null; }
+      if (process.env.SERPAPI_KEY || process.env.BRIGHTDATA_KEY) {
+        try { const list = (await photoSearch(`${name} ${it}`, 20000)).filter(x => !bad[k].includes(x.img)); const pk = pickImg(list, it, name, c.site || ""); if (pk) found = pk; else miss[k] = new Date().toISOString(); } catch (e) { found = null; }
       }
     }
     if (found) { p[k] = found.u; if (found.t) th[k] = found.t; }
@@ -360,6 +382,14 @@ module.exports = async (req, res) => {
       // Parallel-speed test: ?debug=1&n=Kneaders&par=1,6,12 runs groups of that many different searches at the same time, one group after another (1 credit each).
       // Spoonacular test: ?debug=1&spoon=Arby's[&pages=3] searches Spoonacular's menu items for that chain (about 2 points per page of 100).
       if (q.spoon) return res.status(200).json(await spoonTest(String(q.spoon).slice(0, 100), Math.min(5, Math.max(1, +q.pages || 3))));
+      if (q.bulk) {
+        const nm = String(q.bulk).slice(0, 100); let items = [];
+        try { const { menus } = await readMenus(), rec = menus[norm(nm)]; items = (rec && rec.items || []).map(x => x.n); } catch (e) {}
+        const qs = bulkQueries(items, nm), t0 = Date.now(), cands = [], seen = new Set(), errs = [];
+        const per = await Promise.all(qs.map(async qq => { const t1 = Date.now(); try { const l = await photoSearch(qq, 20000) || []; for (const x of l) if (!seen.has(x.img)) { seen.add(x.img); cands.push(x); } return { q: qq, ms: Date.now() - t1, images: l.length }; } catch (e) { errs.push(String(e.message || e)); return { q: qq, ms: Date.now() - t1, error: String(e.message || e).slice(0, 120) }; } }));
+        const m = items.length ? matchAll(cands, items, nm, "") : {};
+        return res.status(200).json({ service: process.env.SERPAPI_KEY ? "SerpApi" : "Bright Data", saved_menu_items: items.length, total_ms: Date.now() - t0, searches: per, unique_images: cands.length, matched: Object.keys(m).filter(k => k[0] !== "~").length, sample: Object.entries(m).filter(([k]) => k[0] !== "~").slice(0, 8).map(([k, u]) => k + "  |  " + u), first_images: cands.slice(0, 6).map(x => (x.host || "?") + " | " + x.title.slice(0, 60)) });
+      }
       if (q.par) {
         const W = ["pastrami", "turkey", "ham", "club", "salad", "cookie", "soup", "breakfast", "chicken", "bread", "wrap", "sandwich", "burger", "fries", "cinnamon", "bacon", "egg", "avocado", "roast", "beef"];
         const res2 = []; let wi = 0;
@@ -370,11 +400,11 @@ module.exports = async (req, res) => {
         }
         return res.status(200).json({ tests: res2 });
       }
-      const out = { keys: { brightdata: !!process.env.BRIGHTDATA_KEY, zone: process.env.BRIGHTDATA_ZONE || "serp_api1" } };
+      const out = { keys: { serpapi: !!process.env.SERPAPI_KEY, brightdata: !!process.env.BRIGHTDATA_KEY, zone: process.env.BRIGHTDATA_ZONE || "serp_api1" }, photo_search: process.env.SERPAPI_KEY ? "SerpApi" : "Bright Data" };
       try { const { menus } = await readPhotos(), c = menus[norm(n)]; out.record = c ? { photos: Object.keys(c.p || {}).length, misses: Object.keys(c.miss || {}).length, crawled: c.cr || "", site: c.site || "", saved: c.t } : "none saved"; } catch (e) { out.record = "read failed: " + String(e.message || e).slice(0, 100); }
       if (n && it) {
         const t0 = Date.now();
-        try { const list = await imgSearch(`${n} ${it}`, Math.min(55000, Math.max(5000, (+q.to || 15) * 1000))); out.rawKeys = Object.keys((imgSearch.raw || [])[0] || {}); out.raw = (imgSearch.raw || []).map(x => JSON.stringify(x).slice(0, 700)); out.mapped = (list || []).slice(0, 3).map(x => ({ title: x.title, host: x.host, img: String(x.img || "").slice(0, 100), w: x.w, h: x.h })); out.search = { ms: Date.now() - t0, results: list ? list.length : null, first: (list || []).slice(0, 5).map(x => (x.host || "?") + " | " + String(x.title || "").slice(0, 50)) }; const pk = list && pickImg(list, it, n, site); out.pick = pk ? { host: pk.h || "", url: String(pk.u || "").slice(0, 120) } : "no result passed the match check"; }
+        try { const list = await photoSearch(`${n} ${it}`, Math.min(55000, Math.max(5000, (+q.to || 15) * 1000))); const RAW = process.env.SERPAPI_KEY ? serpSearch.raw : imgSearch.raw; out.rawKeys = Object.keys((RAW || [])[0] || {}); out.raw = (RAW || []).map(x => JSON.stringify(x).slice(0, 700)); out.mapped = (list || []).slice(0, 3).map(x => ({ title: x.title, host: x.host, img: String(x.img || "").slice(0, 100), w: x.w, h: x.h })); out.search = { ms: Date.now() - t0, results: list ? list.length : null, first: (list || []).slice(0, 5).map(x => (x.host || "?") + " | " + String(x.title || "").slice(0, 50)) }; const pk = list && pickImg(list, it, n, site); out.pick = pk ? { host: pk.h || "", url: String(pk.u || "").slice(0, 120) } : "no result passed the match check"; }
         catch (e) { out.search = { ms: Date.now() - t0, error: String(e.message || e).slice(0, 400) }; }
       }
       if (site && q.crawl) { const t1 = Date.now(); try { const { cands, pages } = await crawl(["https://www." + site, "https://" + site], Date.now() - 20000); out.crawl = { ms: Date.now() - t1, pages: pages.length, photos: cands.length, sample: cands.slice(0, 5).map(c => c.label) }; } catch (e) { out.crawl = { error: String(e.message || e).slice(0, 200) }; } }
@@ -426,4 +456,4 @@ module.exports = async (req, res) => {
     return res.status(502).json({ error: String(e.message || e).slice(0, 200) });
   }
 };
-module.exports.mapBD = mapBD; module.exports.bulkQueries = bulkQueries; module.exports.matchAll = matchAll; module.exports.imgSearch = imgSearch; module.exports.extract = extract; module.exports.score = score; module.exports.pickImg = pickImg;
+module.exports.mapBD = mapBD; module.exports.bulkQueries = bulkQueries; module.exports.matchAll = matchAll; module.exports.imgSearch = imgSearch; module.exports.serpSearch = serpSearch; module.exports.mapSerp = mapSerp; module.exports.extract = extract; module.exports.score = score; module.exports.pickImg = pickImg;

@@ -1061,7 +1061,7 @@
  "chickfila": {
   "name": "Chick-fil-A",
   "site": "chick-fil-a.com",
-  "t": "2026-11-28T06:13:31.351Z",
+  "t": "2026-12-15T18:11:47.576Z",
   "n": 50,
   "p": {
    "5ctgrillednuggets": "https://www.chick-fil-a.com/wp-content/uploads/sites/2/2026/06/Grilled-Nuggets-Kids-Meal.png?w=1024",
@@ -1168,7 +1168,9 @@
    "barbequesauce": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHGX4rgd59dSsCH_YXxOivrreJqb_xMYukzgga3NhmIg&s=10"
   },
   "miss": {},
-  "src": "search"
+  "src": "search",
+  "cr": "2026-12-15T18:11:47.390Z",
+  "bk": ""
  },
  "blackbeardiner": {
   "name": "Black Bear Diner",
